@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geoportal IGT Pertanahan dan Ruang | Kementerian ATR/BPN</title>
+    <meta name="description" content="Geoportal IGT-PR: sistem kompilasi dan integrasi Informasi Geospasial Tematik Pertanahan dan Ruang Kementerian ATR/BPN untuk Kebijakan Satu Peta.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Geoportal IGT Pertanahan dan Ruang">
+    <meta property="og:description" content="Kompilasi dan integrasi Informasi Geospasial Tematik Pertanahan dan Ruang Kementerian ATR/BPN.">
+    <meta property="og:image" content="assets/img/landing/hero-peta.webp">
+    <link rel="icon" type="image/x-icon" href="assets/img/geoportalLogo.ico">
+
+    <!-- Semua aset lokal: tanpa CDN, versi terkunci -->
+    <link rel="stylesheet" href="assets/lib/remixicon/fonts/remixicon.css">
+    <link rel="stylesheet" href="assets/css/pages/landing.css?v=20261130a">
+</head>
+
+<body>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <!-- Penanda mockup + tombol catatan perbaikan -->
+    <div class="mockup-bar" role="note">
+        <span><i class="ri-information-line" aria-hidden="true"></i> Mockup landing page &middot; data contoh</span>
+        <button type="button" class="mockup-bar__toggle" id="toggle-catatan" aria-pressed="false">
+            Tampilkan catatan perbaikan
+        </button>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#beranda" class="brand" aria-label="Geoportal IGT-PR, ke beranda">
+                <img src="assets/img/landing/logo-atrbpn.png" width="32" height="32" alt="">
+                <img src="assets/img/landing/logo-geoportal.png" width="40" height="40" alt="">
+                <span class="brand__text">
+                    <strong>GEOPORTAL IGT-PR</strong>
+                    <small>Kementerian Agraria dan Tata Ruang / BPN</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Menu utama">
+                <ul class="main-nav__list">
+                    <li><a href="#beranda" class="is-active" aria-current="page">Beranda</a></li>
+                    <li><a href="#alur">Alur Kerja</a></li>
+                    <li class="has-dropdown">
+                        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="menu-publikasi">
+                            Publikasi <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown" id="menu-publikasi" hidden>
+                            <a href="#akses" data-route="/kamus-data">
+                                <i class="ri-book-2-line" aria-hidden="true"></i>
+                                <span><strong>Kamus Data</strong><small>Struktur atribut setiap IGT</small></span>
+                            </a>
+                            <a href="#akses" data-route="/metadata">
+                                <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                                <span><strong>Metadata</strong><small>Metadata IGT ATR/BPN</small></span>
+                            </a>
+                            <a href="https://igtpr.atrbpn.go.id/layanan" target="_blank" rel="noopener">
+                                <i class="ri-global-line" aria-hidden="true"></i>
+                                <span><strong>Layanan IGT</strong><small>WMS/WFS hasil integrasi</small></span>
+                            </a>
+                            <a href="https://bhumi.atrbpn.go.id/peta" target="_blank" rel="noopener">
+                                <i class="ri-map-2-line" aria-hidden="true"></i>
+                                <span><strong>Peta Bhumi</strong><small>Publikasi peta ATR/BPN</small></span>
+                            </a>
+                        </div>
+                    </li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#plugin" class="btn btn--ghost btn--sm hide-sm">
+                    <i class="ri-plug-line" aria-hidden="true"></i> Plugin QGIS
+                </a>
+                <a href="#" class="btn btn--primary btn--sm" data-route="/auth-sso">
+                    <i class="ri-login-box-line" aria-hidden="true"></i> Masuk
+                </a>
+                <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+                    <i class="ri-menu-line" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu mobile: semua item berupa link yang berfungsi -->
+    <div class="drawer" id="drawer" hidden>
+        <div class="drawer__backdrop" data-close-drawer></div>
+        <nav class="drawer__panel" aria-label="Menu mobile">
+            <div class="drawer__head">
+                <strong>Geoportal IGT-PR</strong>
+                <button type="button" class="icon-btn" data-close-drawer aria-label="Tutup menu"><i class="ri-close-line" aria-hidden="true"></i></button>
+            </div>
+            <a href="#beranda" data-close-drawer><i class="ri-home-4-line" aria-hidden="true"></i> Beranda</a>
+            <a href="#alur" data-close-drawer><i class="ri-git-merge-line" aria-hidden="true"></i> Alur Kerja</a>
+            <a href="#akses" data-close-drawer data-route="/kamus-data"><i class="ri-book-2-line" aria-hidden="true"></i> Kamus Data</a>
+            <a href="#akses" data-close-drawer data-route="/metadata"><i class="ri-file-list-3-line" aria-hidden="true"></i> Metadata</a>
+            <a href="https://igtpr.atrbpn.go.id/layanan" target="_blank" rel="noopener"><i class="ri-global-line" aria-hidden="true"></i> Layanan IGT</a>
+            <a href="#berita" data-close-drawer><i class="ri-newspaper-line" aria-hidden="true"></i> Berita</a>
+            <a href="#plugin" data-close-drawer><i class="ri-plug-line" aria-hidden="true"></i> Plugin QGIS</a>
+            <a href="#kontak" data-close-drawer><i class="ri-mail-line" aria-hidden="true"></i> Kontak</a>
+            <a href="#" class="btn btn--primary drawer__cta" data-route="/auth-sso"><i class="ri-login-box-line" aria-hidden="true"></i> Masuk</a>
+        </nav>
+    </div>
+
+    <main id="konten">
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="beranda">
+            <div class="container hero__grid">
+                <div class="hero__copy">
+                    <a href="#plugin" class="pill" data-note="Tautan unggulan diarahkan ke rilis terbaru (Plugin QGIS), bukan link produksi yang ditulis langsung.">
+                        <span class="pill__tag">Baru</span>
+                        Plugin QGIS IGT-PR v0.1 sudah tersedia
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </a>
+                    <h1>Geoportal IGT Pertanahan dan Ruang</h1>
+                    <p class="lead" data-note="Alur hanya menyebut Kompilasi dan Integrasi. Sinkronisasi sudah dinonaktifkan (issue #44), jadi tidak lagi ditawarkan.">
+                        Satu pintu pengumpulan dan pemeriksaan Informasi Geospasial Tematik (IGT) Kementerian ATR/BPN,
+                        melalui alur <strong>kompilasi</strong> dan <strong>integrasi</strong> untuk Kebijakan Satu Peta.
+                    </p>
+                    <div class="hero__cta">
+                        <a href="#" class="btn btn--primary btn--lg" data-route="/auth-sso">
+                            <i class="ri-login-box-line" aria-hidden="true"></i> Masuk dengan SSO
+                        </a>
+                        <a href="#akses" class="btn btn--outline btn--lg">
+                            Jelajahi data <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <figure class="hero__visual">
+                    <img src="assets/img/landing/hero-peta.webp" width="880" height="859"
+                        alt="Kolase peta bidang tanah dan tata ruang hasil integrasi IGT"
+                        data-note="Gambar dipotong ke area peta dan dikompres ke WebP 880px (95 KB). Sebelumnya PNG 2880px (368 KB) yang sebagian besar transparan.">
+                </figure>
+            </div>
+
+            <div class="container">
+                <ul class="mitra" aria-label="Ekosistem data geospasial">
+                    <li><a href="https://bhumi.atrbpn.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-bhumi.png" height="36" alt="Bhumi ATR/BPN"></a></li>
+                    <li><a href="https://satupeta.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-satupeta.png" height="40" alt="Satu Peta Indonesia"></a></li>
+                    <li><a href="https://data.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-satudata.png" height="36" alt="Satu Data Indonesia"></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ ALUR KERJA ============ -->
+        <section class="section" id="alur" aria-labelledby="judul-alur">
+            <div class="container">
+                <header class="section__head">
+                    <p class="eyebrow">Alur Kerja</p>
+                    <h2 id="judul-alur">Dari unggahan unit produksi sampai layanan peta</h2>
+                    <p class="section__lead">Setiap data IGT melewati dua tahap pemeriksaan otomatis sebelum dipublikasikan.</p>
+                </header>
+
+                <ol class="alur" data-note="Daftar pemeriksaan diambil dari blok fitur yang sebelumnya dikomentari (±340 baris). Kini tampil ringkas dan sesuai alur yang aktif.">
+                    <li class="alur__step">
+                        <div class="alur__num">1</div>
+                        <div class="alur__card">
+                            <div class="alur__icon"><i class="ri-stack-line" aria-hidden="true"></i></div>
+                            <h3>Kompilasi</h3>
+                            <p>Pengumpulan IGT dari unit produksi, lalu diperiksa kelengkapan dan kesesuaiannya.</p>
+                            <ul class="checklist">
+                                <li>Sistem proyeksi</li>
+                                <li>Batas wilayah administratif</li>
+                                <li>Kode referensi</li>
+                                <li>Metadata</li>
+                                <li>Atribut data</li>
+                                <li>NSPK dan dokumen penetapan</li>
+                            </ul>
+                            <p class="alur__out"><i class="ri-file-list-3-line" aria-hidden="true"></i> Hasil: Berita Acara Kompilasi</p>
+                        </div>
+                    </li>
+                    <li class="alur__arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></li>
+                    <li class="alur__step">
+                        <div class="alur__num">2</div>
+                        <div class="alur__card">
+                            <div class="alur__icon"><i class="ri-git-merge-line" aria-hidden="true"></i></div>
+                            <h3>Integrasi</h3>
+                            <p>IGT yang lolos kompilasi diselaraskan ke dalam basis data terpadu.</p>
+                            <ul class="checklist">
+                                <li>Aspek legal</li>
+                                <li>Kesesuaian unsur IGD</li>
+                                <li>Konsistensi atribut</li>
+                                <li>Konsistensi topologi</li>
+                                <li>Kelengkapan metadata</li>
+                                <li>Cakupan wilayah</li>
+                            </ul>
+                            <p class="alur__out"><i class="ri-global-line" aria-hidden="true"></i> Hasil: layer di Layanan IGT</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ AKSES DATA ============ -->
+        <section class="section section--tint" id="akses" aria-labelledby="judul-akses">
+            <div class="container">
+                <header class="section__head">
+                    <p class="eyebrow">Akses Data</p>
+                    <h2 id="judul-akses">Gunakan data IGT yang sudah terintegrasi</h2>
+                </header>
+                <div class="akses" data-note="Menu Kamus Data dan Metadata kini benar-benar mengarah ke halamannya. Sebelumnya ke '/' dan '#_'.">
+                    <a class="akses__item" href="#" data-route="/kamus-data">
+                        <i class="ri-book-2-line" aria-hidden="true"></i>
+                        <h3>Kamus Data</h3>
+                        <p>Struktur dan definisi atribut setiap IGT.</p>
+                        <span class="akses__link">Buka kamus <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="akses__item" href="#" data-route="/metadata">
+                        <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                        <h3>Metadata</h3>
+                        <p>Metadata IGT sesuai standar ISO 19115.</p>
+                        <span class="akses__link">Lihat metadata <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="akses__item" href="https://igtpr.atrbpn.go.id/layanan" target="_blank" rel="noopener">
+                        <i class="ri-global-line" aria-hidden="true"></i>
+                        <h3>Layanan IGT</h3>
+                        <p>Layanan WMS dan WFS berstandar OGC.</p>
+                        <span class="akses__link">Buka layanan <i class="ri-external-link-line" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="akses__item" href="https://bhumi.atrbpn.go.id/peta" target="_blank" rel="noopener">
+                        <i class="ri-map-2-line" aria-hidden="true"></i>
+                        <h3>Peta Bhumi</h3>
+                        <p>Penampil peta publik Kementerian ATR/BPN.</p>
+                        <span class="akses__link">Buka peta <i class="ri-external-link-line" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BERITA ============ -->
+        <section class="section" id="berita" aria-labelledby="judul-berita">
+            <div class="container">
+                <header class="section__head section__head--row">
+                    <div>
+                        <p class="eyebrow">Berita</p>
+                        <h2 id="judul-berita">Berita pengelolaan IGT</h2>
+                    </div>
+                    <div class="carousel-ctrl" data-note="Tombol geser dipindah ke luar kartu, jadi tidak lagi menutupi judul berita. Slider memakai CSS scroll-snap, tanpa library Swiper dari CDN.">
+                        <button type="button" class="icon-btn icon-btn--outline" id="berita-prev" aria-label="Berita sebelumnya"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
+                        <button type="button" class="icon-btn icon-btn--outline" id="berita-next" aria-label="Berita berikutnya"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                    </div>
+                </header>
+                <div class="carousel" id="berita-list" tabindex="0" aria-label="Daftar berita, geser untuk melihat lainnya">
+                    <!-- Diisi assets/js/pages/landing/main.js dari data contoh -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PLUGIN QGIS ============ -->
+        <section class="section section--dark" id="plugin" aria-labelledby="judul-plugin">
+            <div class="container plugin">
+                <div>
+                    <p class="eyebrow eyebrow--light">Plugin QGIS</p>
+                    <h2 id="judul-plugin">Unggah dan periksa IGT langsung dari QGIS</h2>
+                    <p>Ajukan kompilasi, perbaiki revisi, dan pilih SLD tanpa berpindah aplikasi.</p>
+                    <dl class="plugin__meta">
+                        <div><dt>Versi</dt><dd>0.1</dd></div>
+                        <div><dt>QGIS minimum</dt><dd>3.0</dd></div>
+                        <div><dt>Format</dt><dd>.zip</dd></div>
+                    </dl>
+                    <a href="#" class="btn btn--light btn--lg" data-route="/downloads/IGTPR-PLUGIN-QGIS.zip"
+                        data-note="Satu tombol unduh dengan versi yang jelas. Info versi diambil dari igt_pr.json.">
+                        <i class="ri-download-2-line" aria-hidden="true"></i> Unduh Plugin QGIS
+                    </a>
+                </div>
+                <ol class="langkah">
+                    <li><span><strong>Unduh</strong> berkas zip plugin.</span></li>
+                    <li><span>Di QGIS, buka <strong>Plugins &rsaquo; Manage and Install Plugins &rsaquo; Install from ZIP</strong>.</span></li>
+                    <li><span>Masuk memakai akun Geoportal IGT-PR Anda.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ STATISTIK ============ -->
+        <section class="section" aria-labelledby="judul-statistik">
+            <div class="container">
+                <div class="statistik" data-note="Angka mengikuti StatistikPengunjung di origin/dev (kunjungan sebenarnya). Yang diubah hanya tampilannya: pemisah ribuan, keterangan rentang waktu, dan satu judul h2 alih-alih h1.">
+                    <div class="statistik__head">
+                        <h2 id="judul-statistik">Statistik pengunjung</h2>
+                        <p>Satu pengunjung dihitung sekali per hari</p>
+                    </div>
+                    <dl class="statistik__grid">
+                        <div><dt>Pengunjung online</dt><dd data-angka="6">6</dd><span>5 menit terakhir</span></div>
+                        <div><dt>Pengunjung hari ini</dt><dd data-angka="28">28</dd><span>30 Nov 2026</span></div>
+                        <div><dt>Total pengunjung</dt><dd data-angka="16624">16.624</dd><span>termasuk data sistem lama</span></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SURVEI ============ -->
+        <section class="survei" aria-labelledby="judul-survei">
+            <div class="container survei__grid">
+                <div>
+                    <h2 id="judul-survei">Bantu kami meningkatkan layanan</h2>
+                    <p>Isi survei kepuasan singkat (± 3 menit) tentang pengalaman Anda memakai Geoportal IGT-PR.</p>
+                    <a href="https://forms.gle/o7BNz42zvDLetegn9" target="_blank" rel="noopener" class="btn btn--dark">
+                        <i class="ri-survey-line" aria-hidden="true"></i> Isi survei
+                    </a>
+                </div>
+                <img src="assets/img/landing/maskot.webp" width="840" height="297" loading="lazy" alt="">
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer" id="kontak">
+        <div class="container footer__grid">
+            <div class="footer__about">
+                <strong>GEOPORTAL IGT-PR</strong>
+                <p>Diselenggarakan oleh Direktorat Survei dan Pemetaan Tematik bersama unit kerja eselon II
+                    Kementerian ATR/BPN sebagai produsen data, dan terintegrasi dengan Jaringan Informasi Geospasial.</p>
+            </div>
+            <div>
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#alur">Alur kerja</a></li>
+                    <li><a href="#" data-route="/kamus-data">Kamus data</a></li>
+                    <li><a href="#" data-route="/metadata">Metadata</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Kontak</h3>
+                <ul>
+                    <li><a href="mailto:dit.spt@atrbpn.go.id"><i class="ri-mail-line" aria-hidden="true"></i> dit.spt@atrbpn.go.id</a></li>
+                    <li><a href="mailto:surat@atrbpn.go.id"><i class="ri-mail-line" aria-hidden="true"></i> surat@atrbpn.go.id</a></li>
+                    <li><i class="ri-time-line" aria-hidden="true"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Alamat</h3>
+                <address>
+                    <a href="https://maps.app.goo.gl/9HKYyCFaiBitpoEF9" target="_blank" rel="noopener">
+                        <i class="ri-map-pin-line" aria-hidden="true"></i>
+                        Jl. Kuningan Barat No. 1, Mampang Prapatan, Jakarta Selatan 12710
+                    </a>
+                </address>
+            </div>
+        </div>
+        <div class="container"><div class="footer__bottom">
+            <span>&copy; 2026 Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional</span>
+            <span class="sosmed">
+                <a href="https://www.youtube.com/@atrbpntematik3072" target="_blank" rel="noopener" aria-label="YouTube ATR/BPN Tematik"><i class="ri-youtube-line" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/p/C1tc4_ZJ3WJ/" target="_blank" rel="noopener" aria-label="Instagram ATR/BPN Tematik"><i class="ri-instagram-line" aria-hidden="true"></i></a>
+                <a href="https://github.com/tematik-dev" target="_blank" rel="noopener" aria-label="GitHub tematik-dev"><i class="ri-github-line" aria-hidden="true"></i></a>
+            </span>
+        </div></div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="assets/js/pages/landing/main.js?v=20261130a"></script>
+</body>
+</html>

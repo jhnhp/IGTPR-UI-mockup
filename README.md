@@ -35,6 +35,8 @@ Mockup antarmuka pengguna (UI) statis berbasis **Pure HTML, CSS, dan JavaScript*
 
 ```text
 index.html                      # Beranda (Dashboard)
+landing.html                    # Landing page publik: replika persis produksi (aset di assets/*/landing-asli/)
+landing-perbaikan.html          # Landing page publik: usulan perbaikan (tanpa Bootstrap/CDN)
 *.html                          # 26 halaman menu (Kompilasi, Integrasi, Peta IGT, Layer IGT, User, CMS, dst.)
 _template.html                  # Kerangka halaman kosong
 tools/buat-halaman.py           # Generator kerangka HTML seluruh halaman menu
@@ -45,7 +47,8 @@ assets/
 │   ├── layout.css                      # Sidebar navbar, header, ganti role
 │   ├── data-saya.css                   # Warna status & kartu Data Saya
 │   ├── halaman.css                     # Halaman tabel/CMS, modal form, akordeon
-│   └── pages/beranda.css               # CSS khusus Beranda
+│   ├── pages/beranda.css               # CSS khusus Beranda
+│   └── pages/landing.css               # CSS landing page
 ├── js/
 │   ├── core/layout.js                  # Layout bersama + konfigurasi role (ROLE_CONFIG) & menu (NAV_PER_ROLE)
 │   ├── core/data-saya.js               # Status data unggahan & tujuan link per status
@@ -53,6 +56,7 @@ assets/
 │   ├── data/halaman.js                 # Konfigurasi tiap halaman tabel/CMS (kolom, data, tombol, form)
 │   ├── pages/data/kompilasi.js         # Kompilasi Data & Integrasi Data (akordeon per IGT)
 │   ├── pages/derivatif/atribut-layer.js# Atribut Layer Derivatif (tabel skema dapat diedit)
+│   ├── pages/landing/main.js           # Landing: dropdown, menu mobile, slider berita, catatan perbaikan
 │   ├── pages/beranda/                  # JS khusus Beranda (main, peta, filter, ringkasan,
 │   │                                   #   leaderboard, tabel, grafik, data-saya)
 │   └── dummy-data.js                   # Data dummy
@@ -98,3 +102,19 @@ Rincian lengkap semua perbaikan dari mockup awal dapat dilihat di file [CATATAN_
 - **Data Tabel & Statistik**: Buka dan ubah objek data di [`assets/js/dummy-data.js`](assets/js/dummy-data.js).
 - **Tata Letak & Komponen HTML**: Buka dan ubah struktur di [`index.html`](index.html).
 - **Styling**: Penyesuaian tampilan dapat dilakukan di [`assets/css/igt-components.css`](assets/css/igt-components.css) atau style tag di `index.html`.
+
+## 🌐 Landing Page
+
+- **`landing.html`**: replika persis landing produksi per 30 Nov 2026. Dibuat dari HTML hasil render `igtpr.atrbpn.go.id/`; hanya alamat aset yang diarahkan ke salinan lokal (`assets/css/landing-asli/app.css`, `assets/img/landing-asli/`). Link aplikasi dan CDN (Alpine, AOS, Swiper) dibiarkan apa adanya, jadi perlu koneksi internet.
+- **`landing-perbaikan.html`**: usulan perbaikan, dijelaskan di bawah.
+
+Usulan perbaikan landing page publik (`resources/views/landing/index.blade.php` di Geoportal-IGT-2026), hasil analisis 30 Nov 2026.
+Klik **Tampilkan catatan perbaikan** di bar kuning untuk melihat alasan setiap perubahan langsung di halaman.
+
+- Alur hanya Kompilasi → Integrasi (Sinkronisasi dinonaktifkan, issue #44).
+- Semua menu desktop dan mobile berfungsi (Kamus Data, Metadata, Layanan IGT, Peta Bhumi, Berita, Kontak).
+- Dropdown Publikasi bisa dibuka dengan klik, sentuh, dan keyboard (Esc, panah atas/bawah).
+- Slider berita memakai CSS scroll-snap; tombol geser tidak lagi menutupi judul.
+- Tanpa CDN (Alpine, AOS, Swiper dihapus); gambar dikompres ke `assets/img/landing/` (±490 KB, sebelumnya ±2,4 MB).
+- `lang="id"`, meta description, dan Open Graph.
+- Tautan ke halaman aplikasi asli diberi `data-route` dan hanya memunculkan toast tujuan.

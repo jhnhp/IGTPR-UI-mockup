@@ -1,0 +1,894 @@
+<!doctype html>
+<!--
+  Replika landing page Geoportal IGT-PR, sama persis dengan produksi (igtpr.atrbpn.go.id) per 30 Nov 2026.
+  Sumber: HTML hasil render resources/views/landing/index.blade.php (origin/dev).
+  Hanya alamat aset (css/img/storage) yang diubah ke salinan lokal di assets/*/landing-asli/.
+  Link ke halaman aplikasi, CDN (Alpine, AOS, Swiper), dan teks dibiarkan apa adanya.
+  Satu-satunya perubahan skrip: //unpkg.com/alpinejs diberi https: agar Alpine tetap termuat
+  saat file dibuka langsung (file://); tanpa itu dropdown Publikasi selalu terbuka.
+-->
+
+<html class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <title>Geoportal IGT-PR ATR/BPN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/img/landing-asli/geoportalLogo.ico">
+    <link href="assets/css/landing-asli/app.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        .beritaSwiper {
+            padding: 15px 15px 40px 15px !important;
+        }
+        .beritaSwiper .swiper-slide {
+            height: auto !important;
+            display: flex !important;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            background-color: white !important;
+            width: 44px !important;
+            height: 44px !important;
+            border-radius: 50% !important;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+            border: 1px solid #f3f4f6 !important;
+        }
+        .swiper-button-next::after, .swiper-button-prev::after {
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            color: #2563eb !important;
+        }
+        .swiper-pagination-bullet-active {
+            background: #2563eb !important;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="assets/img/landing-asli/hero-shape-1.svg" alt=""
+        class="absolute bottom-0 left-0 -z-10 h-auto -scale-y-100">
+    <img src="assets/img/landing-asli/bg-derivatif.png" alt=""
+        class="absolute bottom-0 right-0 -z-10 h-[90%] opacity-80 hidden lg:block">
+    <img src="assets/img/landing-asli/hero-shape-2.svg" alt="" class="absolute top-0 right-0 -z-20 h-auto">
+    <header x-data="{ atTop: false }" class="fixed w-full z-50 bg-white/10">
+    <nav class="border-gray-200 py-2 dark:bg-gray-900 z-50"
+        :class="{ 'border-b': atTop, 'bg-white/60': atTop, 'backdrop-blur-md': atTop }"
+        @scroll.window="atTop = (window.pageYOffset < 50) ? false: true">
+        <div class="flex flex-wrap items-center justify-between px-4 mx-auto max-w-screen-xl">
+            <a href="landing.html" class="flex items-center">
+                <img src="assets/img/landing-asli/logo.png" class="h-8" alt="Logo ATR/BPN" />
+                <img src="assets/img/landing-asli/geoportalLogo.png" class="h-11" alt="Logo Geoportal IGT" />
+                <div class="flex-col"></div>
+                <span class="self-center text-md font-semibold whitespace-nowrap dark:text-white leading-none">
+                    GEOPORTAL IGT-PR
+                    <p class="text-xs hidden md:block font-normal">Kementerian Agraria dan Tata Ruang / Badan
+                        Pertanahan
+                        Nasional</p>
+                </span>
+            </a>
+            <div class="flex items-center lg:order-2">
+                <a href="https://igtpr.atrbpn.go.id/auth-sso"
+                    class="cursor-pointer hidden lg:block text-white font-bold relative text-[14px] w-[9em] h-[2em] text-center bg-gradient-to-r from-violet-500 from-10% via-sky-500 via-30% to-amber-500 to-90% bg-[length:400%] rounded-[30px] z-10 hover:animate-gradient-xy hover:bg-[length:100%] before:content-[''] before:absolute before:-top-[5px] before:-bottom-[5px] before:-left-[5px] before:-right-[5px] before:bg-gradient-to-r before:from-amber-500 before:from-10% before:via-sky-500 before:via-30% before:to-pink-500 before:bg-[length:400%] before:-z-10 before:rounded-[35px] before:hover:blur-xl before:transition-all before:ease-in-out before:duration-[1s] before:hover:bg-[length:10%] active:bg-violet-700 focus:ring-violet-700">
+                    <p class="mt-1">Login</p>
+                </a>
+                
+                <div x-data="{
+                    slideOverOpen: false
+                }" class="relative z-50 w-auto h-auto">
+                    <button @click="slideOverOpen=true" data-collapse-toggle="mobile-menu-2" type="button"
+                        class="inline-flex items-center p-2 ml-1 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                        aria-controls="mobile-menu-2" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        <svg class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                    <template x-teleport="body">
+                        <div x-show="slideOverOpen" @keydown.window.escape="slideOverOpen=false"
+                            class="relative z-[99]">
+                            <div x-show="slideOverOpen" x-transition.opacity.duration.600ms
+                                @click="slideOverOpen = false" class="fixed inset-0 bg-black bg-opacity-10"></div>
+                            <div class="fixed inset-0 overflow-hidden">
+                                <div class="absolute inset-0 overflow-hidden">
+                                    <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+                                        <div x-show="slideOverOpen" @click.away="slideOverOpen = false"
+                                            x-transition:enter="transform transition ease-in-out duration-500 sm:duration-700"
+                                            x-transition:enter-start="translate-x-full"
+                                            x-transition:enter-end="translate-x-0"
+                                            x-transition:leave="transform transition ease-in-out duration-500 sm:duration-700"
+                                            x-transition:leave-start="translate-x-0"
+                                            x-transition:leave-end="translate-x-full" class="w-screen max-w-md">
+                                            <div
+                                                class="flex flex-col h-full py-5 overflow-y-scroll bg-white border-l shadow-lg border-neutral-100/70">
+                                                <div class="px-4 sm:px-5">
+                                                    <div class="flex items-start justify-between pb-1">
+                                                        <h2 class="text-base font-semibold leading-6 text-gray-900"
+                                                            id="slide-over-title">Geoportal IGT-PR</h2>
+                                                        <div class="flex items-center h-auto ml-3">
+                                                            <button @click="slideOverOpen=false"
+                                                                class="absolute top-0 right-0 z-30 flex items-center justify-center px-3 py-2 mt-4 mr-5 space-x-1 text-xs font-medium uppercase border rounded-md border-neutral-200 text-neutral-600 hover:bg-neutral-100">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                                    viewBox="0 0 24 24" stroke-width="1.5"
+                                                                    stroke="currentColor" class="w-4 h-4">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        d="M6 18L18 6M6 6l12 12"></path>
+                                                                </svg>
+                                                                <span>Kembali</span>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="relative flex-1 px-4 mt-5 sm:px-5">
+                                                    <div class="absolute inset-0 px-4 sm:px-5">
+                                                        <div
+                                                            class="relative h-full overflow-hidden border border-dashed rounded-md border-neutral-300">
+                                                            <div class="grid grid-cols-2 gap-2 m-2">
+                                                                <div
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <a class="font-bold mt-4"
+                                                                        href="landing.html">
+                                                                        Beranda
+                                                                    </a>
+                                                                </div>
+                                                                <div
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <a class="font-bold mt-4"
+                                                                        href="https://igtpr.atrbpn.go.id/auth-sso">
+                                                                        Login
+                                                                    </a>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <p class="font-bold mt-4">Profil</p>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <p class="font-bold mt-4">Berita</p>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <p class="font-bold mt-4">Kamus Data</p>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <p class="font-bold mt-4">Metadata</p>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <p class="font-bold mt-4">Kontak</p>
+                                                                </div>
+                                                                <div @click="slideOverOpen=false"
+                                                                    class="rounded-lg py-5 flex flex-col items-center justify-center shadow-sm border border-gray-200">
+                                                                    <a class="font-bold mt-4"
+                                                                        href="https://igtpr.atrbpn.go.id/downloads/IGTPR-PLUGIN-QGIS.zip">
+                                                                        Download Plugin QGIS
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                
+            </div>
+            <div class="items-center justify-between hidden lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+                <div x-data="{
+                    navigationMenuOpen: false,
+                    navigationMenu: '',
+                    navigationMenuCloseDelay: 200,
+                    navigationMenuCloseTimeout: null,
+                    navigationMenuLeave() {
+                        let that = this;
+                        this.navigationMenuCloseTimeout = setTimeout(() => {
+                            that.navigationMenuClose();
+                        }, this.navigationMenuCloseDelay);
+                    },
+                    navigationMenuReposition(navElement) {
+                        this.navigationMenuClearCloseTimeout();
+                        this.$refs.navigationDropdown.style.left = navElement.offsetLeft + 'px';
+                        this.$refs.navigationDropdown.style.marginLeft = (navElement.offsetWidth / 2) + 'px';
+                    },
+                    navigationMenuClearCloseTimeout() {
+                        clearTimeout(this.navigationMenuCloseTimeout);
+                    },
+                    navigationMenuClose() {
+                        this.navigationMenuOpen = false;
+                        this.navigationMenu = '';
+                    }
+                }" class="relative z-10 w-auto">
+                    <div class="relative">
+                        <ul
+                            class="flex items-center justify-center flex-1 p-1 space-x-1 list-none text-neutral-700 group">
+                            <li>
+                                <a href="landing.html"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-extrabold text-sky-800 transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group w-max">
+                                    Beranda
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#_"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-semibold transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group w-max">
+                                    Profil
+                                </a>
+                            </li>
+                            <li>
+                                <button
+                                    :class="{ 'bg-neutral-100': navigationMenu=='getting-started', 'hover:bg-neutral-100': navigationMenu!='getting-started' }"
+                                    @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu='getting-started'"
+                                    @mouseleave="navigationMenuLeave()"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-semibold transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none group w-max">
+                                    <span>Publikasi</span>
+                                    <svg :class="{
+                                        '-rotate-180': navigationMenuOpen == true && navigationMenu ==
+                                            'getting-started'
+                                    }"
+                                        class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                            </li>
+                            <li>
+                                <a href="#berita"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-semibold transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group w-max">
+                                    Berita
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#kontak"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-semibold transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group w-max">
+                                    Kontak
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://igtpr.atrbpn.go.id/downloads/IGTPR-PLUGIN-QGIS.zip"
+                                    class="inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-semibold transition-colors rounded-md hover:text-sky-800 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group w-max">
+                                    Download Plugin QGIS
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div x-ref="navigationDropdown" x-show="navigationMenuOpen"
+                        x-transition:enter="transition ease-out duration-100"
+                        x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"
+                        x-transition:leave="transition ease-in duration-100"
+                        x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-90"
+                        @mouseover="navigationMenuClearCloseTimeout()" @mouseleave="navigationMenuLeave()"
+                        class="absolute top-0 pt-3 duration-200 ease-out -translate-x-1/2 translate-y-11" x-cloak>
+
+                        <div
+                            class="flex justify-center w-auto h-auto overflow-hidden bg-white border rounded-md shadow-sm border-neutral-200/70">
+
+                            <div x-show="navigationMenu == 'getting-started'"
+                                class="flex items-stretch justify-center w-full max-w-2xl p-6 gap-x-3">
+                                <div
+                                    class="flex-shrink-0 w-48 rounded pt-28 pb-7 bg-gradient-to-b from-sky-950 to-sky-950">
+                                    <div class="relative px-7 space-y-1.5 text-white">
+                                        <svg class="h-12 text-white" xmlns="http://www.w3.org/2000/svg"
+                                            xml:space="preserve" viewBox="-6.31 0 122.88 122.88">
+                                            <path
+                                                d="M10.69 55.55C5.74 57 3.64 62.09 3.71 67.87c.03 2.61.5 5.35 1.35 8 .85 2.64 2.07 5.15 3.62 7.31 3.52 4.93 8.76 7.94 14.9 5.83.46-.16.95-.12 1.36.07.1-.04.2-.07.31-.11 1.53-.5 2.95-.93 4.24-1.32 1.44-.43 2.8-.82 4.08-1.16.99-.27 2.01.32 2.28 1.31.02.07.03.14.04.21.18.81.37 1.62.55 2.43 1.41 6.28 2.77 12.34 4.59 17.26.03.09.27.76.52 1.43 1.12 3.1 2.33 6.41 3.88 8.36 1.37 1.71 3.26 2.22 6.2-.08.55-.52 1.11-1 1.68-1.49 1.75-1.51 3.51-3.01 4.15-5.27-.4-.55-1.17-.88-1.94-1.21-2.57-1.09-5.14-2.19-4.45-7.59.03-.28.07-.53.1-.78.2-1.58.31-2.39.21-2.74-.05-.19-.44-.54-1.21-1.25l-.28-.26c-1.52-1.39-2.06-3.38-2.04-5.53.02-2.53.85-5.31 1.68-7.31.26-.63.83-1.04 1.46-1.13 19.22-2.66 30.94.68 40.26 3.34.4.11.8.23 1.19.34-8.32-8.58-15.14-21.58-19.81-34.9-4.93-14.07-7.46-28.61-6.8-38.79C58.21 24.1 44.84 41.98 12.97 53.7l-.09.03-.25.09c-.33.12-.38.09-.43.13-.07.06 0 .06-.13.27-.02.03.04-.07-.34.53-.24.4-.62.67-1.04.8zm79.38-2.73c0 4.61-4.52 12.9-7.35 13.06 4.82 9.44 10.74 17.61 17.41 22.49.39.05.75.08 1.09.06.65-.02 1.29-.2 1.99-.64 1.52-1.53 2.48-3.93 2.97-6.96 1.5-9.34-1.56-23.97-6.69-38.05-5.14-14.11-12.32-27.56-19.03-34.52-2.46-2.55-4.78-4.15-6.79-4.48-.51-.08-.8-.1-.94-.05-.17.06-.43.3-.84.71-.2.2-.4.42-.61.66-.02.06-.05.12-.07.17-3.14 6.48-2.12 20.47 1.95 35.47 3.07-1.44 16.91.2 16.91 12.08zm9.87 39.26c-.4.08-.83.02-1.21-.18-.35-.06-.7-.14-1.07-.21-2.42-.5-4.83-1.19-7.43-1.93-8.81-2.51-19.86-5.66-37.66-3.38-.55 1.52-1.01 3.33-1.02 4.94-.01 1.16.21 2.18.83 2.75l.28.26c1.32 1.2 1.97 1.79 2.3 3.04.28 1.04.14 2.09-.13 4.17-.03.24-.06.5-.1.78-.33 2.62.95 3.17 2.23 3.71 1.66.71 3.33 1.42 4.15 3.69.14.33.19.71.12 1.09-.75 3.84-3.13 5.89-5.52 7.94-.53.46-1.06.91-1.56 1.38-.04.04-.08.07-.12.11-5.2 4.16-8.77 2.99-11.5-.42-1.95-2.44-3.26-6.04-4.48-9.41-.1-.29-.21-.57-.52-1.42-1.89-5.1-3.28-11.31-4.72-17.73l-.15-.65c-.72.2-1.43.41-2.13.62-1.45.43-2.84.86-4.17 1.29-.17.05-.28.1-.37.14-.87.35-1.26.5-2.04.14-7.65 2.23-14.04-1.46-18.32-7.45-1.74-2.49-3.14-5.36-4.1-8.35C.57 74.01.04 70.89 0 67.9c-.08-7.1 2.62-13.44 8.94-15.68.31-.51.49-.79.88-1.12.44-.37.8-.5 1.55-.77l.24-.09.09-.03C44.41 38.17 56.97 19.42 64.11 8.75c2-2.98 3.59-5.36 5.16-6.93.77-.77 1.36-1.26 2.16-1.56.83-.31 1.64-.33 2.82-.14 2.86.46 5.87 2.45 8.88 5.57 7.06 7.32 14.55 21.28 19.85 35.84 5.31 14.6 8.47 29.91 6.86 39.89-.62 3.88-1.96 7.03-4.16 9.15-.07.07-.16.14-.25.2-1.4.95-2.72 1.32-4.08 1.38-.47.01-.94-.02-1.41-.07z"
+                                                style="fill:white;;clip-rule:evenodd" />
+                                        </svg>
+                                        <span class="block font-bold">Publikasi</span>
+                                        <span class="block text-sm opacity-60">
+                                            Publikasi Informasi Geoportal IGT Pertanahan dan Ruang
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="w-72">
+                                    <a href="landing.html" @click="navigationMenuClose()"
+                                        class="block px-3.5 py-3 text-sm rounded hover:bg-neutral-100">
+                                        <span class="block mb-1 font-bold text-black text-lg">Kamus Data</span>
+                                        <span class="block font-light leading-5 opacity-50">
+                                            Kamus data Informasi Geospasial Tematik (IGT) Kementerian ATR/BPN.
+                                        </span>
+                                    </a>
+                                    <a href="#_" @click="navigationMenuClose()"
+                                        class="block px-3.5 py-3 text-sm rounded hover:bg-neutral-100">
+                                        <span class="block mb-1 font-bold text-black text-lg">Metadata</span>
+                                        <span class="block leading-5 opacity-50">
+                                            Metadata Informasi Geospasial Tematik (IGT) Kementerian ATR/BPN.
+                                        </span>
+                                    </a>
+                                    <a href="https://bhumi.atrbpn.go.id/peta" target="_blank"
+                                        @click="navigationMenuClose()"
+                                        class="block px-3.5 py-3 text-sm rounded hover:bg-neutral-100">
+                                        <span class="block mb-1 font-bold text-black text-lg">Peta Bhumi</span>
+                                        <span class="block leading-5 opacity-50">
+                                            Platform Publikasi Informasi Geospasial Tematik (IGT) Kementerian
+                                            ATR/BPN.
+                                        </span>
+                                    </a>
+                                    <a href="https://igtpr.atrbpn.go.id/layanan" target="_blank"
+                                        @click="navigationMenuClose()"
+                                        class="block px-3.5 py-3 text-sm rounded hover:bg-neutral-100">
+                                        <span class="block mb-1 font-bold text-black text-lg">Layanan IGT</span>
+                                        <span class="block leading-5 opacity-50">
+                                            Platform Layanan Informasi Geospasial Tematik (IGT) Kementerian
+                                            ATR/BPN.
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <!-- Start block -->
+    <section class="bg-transparent">
+        <div
+            class="grid max-w-screen-xl min-h-[55vh] sm:min-h-[calc(100vh-140px)] px-4 pt-20 pb-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12 lg:pt-28">
+            <div class="mr-auto place-self-center lg:col-span-7">
+                <a href="https://igtpr.atrbpn.go.id/layanan"
+                    class="inline-flex group relative py-1 px-1 pr-4 mb-4 text-sm text-gray-700 bg-gray-200 rounded-full dark:bg-gray-800 dark:text-white hover:bg-blue-200 dark:hover:bg-gray-700 duration-200 transition-colors"
+                    role="alert">
+                    <div class="z-20 w-full inline-flex items-center">
+                        <span
+                            class="text-xs bg-primary-600 rounded-full font-bold text-white px-4 py-1.5 mr-3">Terbaru</span>
+                        <span class="text-sm font-semibold leading-none">Kunjungi Layanan Informasi Geospasial
+                            Tematik</span>
+                        <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="currentColor"
+                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <span>
+                        <span
+                            class="mask-gradient animate-flip before:animate-rotate absolute inset-0 h-[100%] w-[100%] overflow-hidden rounded-full [mask:linear-gradient(blue,_transparent_50%)] before:absolute before:aspect-square before:w-[200%] before:rotate-[-90deg] before:bg-[conic-gradient(from_0deg,transparent_0_340deg,#2563EB_360deg)] before:content-[''] before:[inset:0_auto_auto_50%] before:[translate:-50%_-15%]" />
+                    </span>
+                    <span class="z-10 absolute inset-[1px] rounded-full bg-gray-200 transition-colors duration-200" />
+                </a>
+                <h1
+                    class="max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl dark:text-white">
+                    Geoportal
+                    IGT Pertanahan dan Ruang</h1>
+                <p class="max-w-2xl mb-6 font-light text-gray-800 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">
+                    Sistem Informasi untuk percepatan pengelolaan data dan
+                    Informasi Geospasial Tematik dengan mengadopsi
+                    alur kerja <b class="font-bold">kompilasi</b>,
+                    <b class="font-bold">integrasi</b>, dan
+                    <b class="font-bold">sinkronisasi</b>
+                    kebijakan satu peta.
+                </p>
+                <div class="grid grid-cols-3 gap-4 text-gray-500 dark:text-gray-400">
+                    <a href="https://bhumi.atrbpn.go.id/" target="_blank" class="flex items-center lg:justify-center">
+                        <img data-aos-delay="300" data-aos="fade-down" src="assets/img/landing-asli/bhumi.png" class="h-10"
+                            alt="Logo Bhumi ATR/BPN" />
+                    </a>
+                    <a href="https://satupeta.go.id/" target="_blank" class="flex items-center lg:justify-center">
+                        <img data-aos-delay="100" data-aos="fade-down" src="assets/img/landing-asli/omp.png" class="h-28"
+                            alt="Logo Satu Peta Indonesia" />
+                    </a>
+                    <a href="https://data.go.id/" target="_blank" class="flex items-center lg:justify-center">
+                        <img data-aos-delay="200" data-aos="fade-down" src="assets/img/landing-asli/satudata.png"
+                            class="h-14" alt="Logo Satu Data Indonesia" />
+                    </a>
+                </div>
+            </div>
+            <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
+                
+            </div>
+        </div>
+    </section>
+    <!-- component -->
+    <section>
+        <div class="py-2">
+            <div class="mx-auto px-6 max-w-6xl text-gray-500">
+                <div class="relative">
+                    <div class="relative z-10 grid gap-3 grid-cols-6">
+                        <div
+                            class="col-span-full lg:col-span-2 overflow-hidden flex relative p-8 rounded-xl bg-white border border-gray-200 dark:border-gray-800 dark:bg-gray-900">
+                            <div>
+                                <div
+                                    class="relative aspect-square rounded-full size-32 flex border mx-auto dark:bg-white/5 dark:border-white/10 before:absolute before:-inset-2 before:border dark:before:border-white/5 dark:before:bg-white/5 before:rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-24 m-auto h-fit" fill="none"
+                                        viewBox="0 0 64 64">
+                                        <g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"
+                                            clip-path="url(#a)">
+                                            <path stroke="#000"
+                                                d="M25.545 8H11a3 3 0 0 0-3 3v17.931a3 3 0 0 0 3 3h14.545a3 3 0 0 0 3-3V11a3 3 0 0 0-3-3Z" />
+                                            <path stroke="#426AB2"
+                                                d="M52.94 8H38.395a3 3 0 0 0-3 3v4.272a3 3 0 0 0 3 3H52.94a3 3 0 0 0 3-3V11a3 3 0 0 0-3-3Z" />
+                                            <path stroke="#000"
+                                                d="M52.94 25.121H38.395a3 3 0 0 0-3 3V52.94a3 3 0 0 0 3 3H52.94a3 3 0 0 0 3-3V28.121a3 3 0 0 0-3-3Z" />
+                                            <path stroke="#426AB2"
+                                                d="M25.545 38.818H11a3 3 0 0 0-3 3v11.121a3 3 0 0 0 3 3h14.545a3 3 0 0 0 3-3V41.818a3 3 0 0 0-3-3Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="a">
+                                                <path fill="#fff" d="M6 6h51.94v51.939H6z" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div class="mt-6 text-center relative z-10 space-y-2">
+                                    <h2
+                                        class="text-xl font-bold text-gray-800 transition group-hover:text-purple-950 dark:text-white">
+                                        Kompilasi
+                                    </h2>
+                                    <p class="dark:text-gray-300 text-gray-700 text-sm text-justify indent-5">
+                                        Kompilasi IGT Pertanahan dan Ruang merupakan kegiatan pengumpulan data IGT Pertanahan dan Ruang yang dimiliki oleh Unit Produksi di Kementerian ATR/BPN.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-span-full sm:col-span-3 lg:col-span-2 overflow-hidden relative p-8 rounded-xl bg-white border border-gray-200 dark:border-gray-800 dark:bg-gray-900">
+                            <div>
+                                <div
+                                    class="relative aspect-square rounded-full size-32 flex border mx-auto dark:bg-white/5 dark:border-white/10 before:absolute before:-inset-2 before:border dark:before:border-white/5 dark:before:bg-white/5 before:rounded-full">
+                                    
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-24 m-auto h-fit"
+                                        viewBox="0 0 1024 1024">
+                                        <path fill="#2F4BFF"
+                                            d="m416 425.6 78.4 44.8c9.6 6.4 16 16 16 27.2v91.2c0 11.2-6.4 22.4-16 27.2L416 662.4c-9.6 6.4-22.4 6.4-32 0l-78.4-44.8c-9.6-6.4-16-16-16-27.2v-91.2c0-11.2 6.4-22.4 16-27.2l78.4-44.8c9.6-8 22.4-8 32-1.6z" />
+                                        <path fill="#050D42"
+                                            d="M643.2 267.2c-3.2-1.6-4.8-1.6-8 0L568 305.6c-3.2 1.6-3.2 4.8-3.2 6.4v76.8c0 3.2 1.6 4.8 3.2 6.4l67.2 38.4c3.2 1.6 4.8 1.6 8 0l67.2-38.4c3.2-1.6 3.2-4.8 3.2-6.4V312c0-3.2-1.6-4.8-3.2-6.4l-67.2-38.4zm9.6-12.8 67.2 38.4c8 4.8 12.8 12.8 12.8 20.8v76.8c0 8-4.8 16-12.8 20.8l-67.2 38.4c-8 4.8-16 4.8-24 0l-67.2-38.4c-8-4.8-12.8-12.8-12.8-20.8v-76.8c0-8 4.8-16 12.8-20.8l67.2-38.4c6.4-4.8 16-4.8 24 0zM688 691.2l-67.2 38.4v76.8l67.2 38.4 67.2-38.4v-76.8L688 691.2zm83.2 9.6c9.6 6.4 16 16 16 27.2v76.8c0 11.2-6.4 22.4-16 27.2L704 873.6c-9.6 6.4-22.4 6.4-32 0l-67.2-38.4c-9.6-6.4-16-16-16-27.2v-76.8c0-11.2 6.4-22.4 16-27.2l67.2-38.4c9.6-6.4 22.4-6.4 32 0l67.2 35.2zM176 169.6v44.8l40 22.4 40-22.4v-44.8l-40-22.4-40 22.4zm99.2-25.6c8 4.8 12.8 12.8 12.8 20.8v54.4c0 8-4.8 16-12.8 20.8l-48 27.2c-8 4.8-16 4.8-24 0l-48-27.2c-6.4-4.8-11.2-12.8-11.2-20.8v-54.4c0-8 4.8-16 12.8-20.8l48-27.2c8-4.8 16-4.8 24 0l46.4 27.2zM192 777.6l-48 27.2v54.4l48 27.2 48-27.2v-54.4l-48-27.2zm8-14.4 48 27.2c4.8 3.2 8 8 8 14.4v54.4c0 6.4-3.2 11.2-8 14.4l-48 27.2c-4.8 3.2-11.2 3.2-16 0l-48-27.2c-4.8-3.2-8-8-8-14.4v-54.4c0-6.4 3.2-11.2 8-14.4l48-27.2c4.8-3.2 11.2-3.2 16 0z" />
+                                        <path fill="#050D42"
+                                            d="m403.2 776-62.4 62.4c-1.6 1.6-3.2 1.6-6.4 1.6h-88c-4.8 0-8-3.2-8-8s3.2-8 8-8h84.8l59.2-59.2V696c0-4.8 3.2-8 8-8s8 3.2 8 8v64H576c4.8 0 8 3.2 8 8s-3.2 8-8 8H403.2zM392 339.2l-108.8-94.4c-3.2-3.2-3.2-8-1.6-11.2 3.2-3.2 8-3.2 11.2-1.6l110.4 94.4H528c4.8 0 8 3.2 8 8s-3.2 8-8 8H408V400c0 4.8-3.2 8-8 8s-8-3.2-8-8v-60.8zM800 728c-4.8 0-8-3.2-8-8s3.2-8 8-8h88c4.8 0 8 3.2 8 8s-3.2 8-8 8h-88zm-49.6-435.2c-3.2 3.2-8 3.2-11.2 1.6-3.2-3.2-3.2-8-1.6-11.2l96-112c3.2-3.2 8-3.2 11.2-1.6 3.2 3.2 3.2 8 1.6 11.2l-96 112zM160 504c-4.8 0-8-3.2-8-8s3.2-8 8-8h112c4.8 0 8 3.2 8 8s-3.2 8-8 8H160zm536 144c0 4.8-3.2 8-8 8s-8-3.2-8-8V544c0-4.8 3.2-8 8-8s8 3.2 8 8v104z" />
+                                    </svg>
+                                </div>
+                                <div class="mt-6 text-center relative z-10 space-y-2">
+                                    <h2
+                                        class="text-xl font-bold text-gray-800 transition group-hover:text-purple-950 dark:text-white">
+                                        Integrasi
+                                    </h2>
+                                    <p class="dark:text-gray-300 text-gray-700 text-sm text-justify indent-5">
+                                        Integrasi IGT Pertanahan dan Ruang dilaksanakan setelah IGT Pertanahan dan Ruang dinyatakan sesuai berdasarkan Berita Acara kompilasi IGT Pertanahan dan Ruang.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-span-full sm:col-span-3 lg:col-span-2 overflow-hidden relative p-8 rounded-xl bg-white border border-gray-200 dark:border-gray-800 dark:bg-gray-900">
+                            <div>
+                                <div
+                                    class="relative aspect-square rounded-full size-32 flex border mx-auto dark:bg-white/5 dark:border-white/10 before:absolute before:-inset-2 before:border dark:before:border-white/5 dark:before:bg-white/5 before:rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-24 m-auto h-fit"
+                                        viewBox="0 0 64 64" fill="none">
+                                        <g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"
+                                            clip-path="url(#a)">
+                                            <path stroke="#426AB2"
+                                                d="m48.718 37.163 6.046 3.023a2.229 2.229 0 0 1 0 3.988L33 55.062a2.223 2.223 0 0 1-2 0L9.236 44.174a2.23 2.23 0 0 1 0-3.988l6.046-3.023" />
+                                            <path stroke="#000"
+                                                d="m48.718 27.129 6.045 3.02a2.229 2.229 0 0 1 0 3.988l-6.045 3.023L33 45.029a2.231 2.231 0 0 1-2 0l-15.72-7.866-6.045-3.023a2.23 2.23 0 0 1 0-3.988l6.045-3.023" />
+                                            <path stroke="#426AB2"
+                                                d="M31 9.235 9.233 20.12a2.23 2.23 0 0 0 0 3.989L31 34.994a2.23 2.23 0 0 0 1.995 0l21.772-10.885a2.23 2.23 0 0 0 0-3.989L33 9.235a2.228 2.228 0 0 0-2 0Z" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="a">
+                                                <path fill="#fff" d="M6 7h51.999v50.298H6z" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div class="mt-6 text-center relative z-10 space-y-2">
+                                    <h2
+                                        class="text-xl font-bold text-gray-800 transition group-hover:text-purple-950 dark:text-white">
+                                        Sinkronisasi
+                                    </h2>
+                                    <p class="dark:text-gray-300 text-gray-700 text-sm text-justify indent-5">
+                                        Sinkronisasi bertujuan menyelaraskan IGT di Kementerian ATR/BPN. Proses ini meliputi tiga tahap: identifikasi, klarifikasi, dan validasi.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </section>
+    <section id="berita">
+        <div class="px-8 py-16 mx-auto md:px-12 lg:px-24 max-w-7xl">
+            <div>
+                <h1 data-aos="fade-right"
+                    class="text-4xl font-semibold tracking-tighter text-gray-900 lg:text-6xl text-balance">
+                    Berita Pengelolaan IGT
+                    <span class="text-gray-600">Kementerian <span
+                            class="font-semibold text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-amber-600">ATR/BPN</span></span>
+                </h1>
+                <p data-aos="fade-right" class="mt-4 text-base font-medium text-gray-500 text-balance">
+                    Informasi terkini tentang pengelolaan Informasi Geospasial Tematik (IGT) yang dilakukan oleh
+                    Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN).
+                </p>
+                <section data-aos="zoom-in" class="mt-10 overflow-hidden relative px-4">
+                    <!-- Swiper -->
+                    <div class="swiper beritaSwiper">
+                        <div class="swiper-wrapper py-4">
+                                                            <div class="swiper-slide h-auto flex">
+                                    <div class="bg-white border border-gray-150 rounded-2xl shadow-sm p-4 w-full h-full flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+                                        <div class="relative rounded-xl overflow-hidden bg-gray-50 mb-4 w-full" style="aspect-ratio: 16/10;">
+                                                                                            <img src="assets/img/landing-asli/berita/xUmgTJ8cDVXLbIG4hLTrerzG3zMj7r9VoytZh6Cg.jpg" onerror="this.onerror=null;this.src='assets/img/landing-asli/blog3.jpg'"
+                                                    alt="Pembinaan dan Pelatihan, Pengelolaan Pemanfaatan Informasi Geospasial Tematik (IGT) Kantor Wilayah BPN Jawa Tengah" class="w-full h-full object-cover" />
+                                                                                    </div>
+                                        <div class="flex-grow flex flex-col justify-between">
+                                            <div>
+                                                <p class="text-xs font-bold text-blue-600 mb-2">Berita Pengelolaan IGT</p>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/pembinaan-dan-pelatihan-pengelolaan-pemanfaatan-informasi-geospasial-tematik-igt-kantor-wilayah-bpn-jawa-tengah-1796014451"
+                                                    class="block text-lg font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    Pembinaan dan Pelatihan, Pengelolaan Pemanfaatan Informasi Geospasial Tematik (IGT) Kantor Wilayah BPN Jawa Tengah
+                                                </a>
+                                                <p class="text-sm text-gray-500 line-clamp-3 mb-4">
+                                                    Semarang – Dalam rangka memperkuat Pengelolaan dan Pemanfaatan Informasi Geospasial Tematik (IGT) Pertanahan dan Ruang,...
+                                                </p>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-4">
+                                                <span class="text-xs text-gray-400">
+                                                    8 Aug 2026
+                                                </span>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/pembinaan-dan-pelatihan-pengelolaan-pemanfaatan-informasi-geospasial-tematik-igt-kantor-wilayah-bpn-jawa-tengah-1796014451"
+                                                    class="inline-flex items-center text-xs font-bold text-black duration-200 hover:text-blue-500 focus:outline-none">
+                                                    <span>Selengkapnya</span>
+                                                    <svg class="ml-1 size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                            <div class="swiper-slide h-auto flex">
+                                    <div class="bg-white border border-gray-150 rounded-2xl shadow-sm p-4 w-full h-full flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+                                        <div class="relative rounded-xl overflow-hidden bg-gray-50 mb-4 w-full" style="aspect-ratio: 16/10;">
+                                                                                            <img src="assets/img/landing-asli/berita/UsGNB6Nmuk2XllXdxgaRbEltV0vWtFEWynYPWnwa.jpg" onerror="this.onerror=null;this.src='assets/img/landing-asli/blog3.jpg'"
+                                                    alt="Komersialisasi Data IGT sebagai Agenda Transformasi Layanan Kementerian ATR/BPN" class="w-full h-full object-cover" />
+                                                                                    </div>
+                                        <div class="flex-grow flex flex-col justify-between">
+                                            <div>
+                                                <p class="text-xs font-bold text-blue-600 mb-2">Berita Pengelolaan IGT</p>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/komersialisasi-data-igt-sebagai-agenda-transformasi-layanan-kementerian-atrbpn-1796014299"
+                                                    class="block text-lg font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    Komersialisasi Data IGT sebagai Agenda Transformasi Layanan Kementerian ATR/BPN
+                                                </a>
+                                                <p class="text-sm text-gray-500 line-clamp-3 mb-4">
+                                                    Jakarta (16/12) – Dalam upaya komersialisasi data Informasi Geospasial Tematik (IGT), Direktorat Survei dan Pemetaan Tem...
+                                                </p>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-4">
+                                                <span class="text-xs text-gray-400">
+                                                    7 Aug 2026
+                                                </span>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/komersialisasi-data-igt-sebagai-agenda-transformasi-layanan-kementerian-atrbpn-1796014299"
+                                                    class="inline-flex items-center text-xs font-bold text-black duration-200 hover:text-blue-500 focus:outline-none">
+                                                    <span>Selengkapnya</span>
+                                                    <svg class="ml-1 size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                            <div class="swiper-slide h-auto flex">
+                                    <div class="bg-white border border-gray-150 rounded-2xl shadow-sm p-4 w-full h-full flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+                                        <div class="relative rounded-xl overflow-hidden bg-gray-50 mb-4 w-full" style="aspect-ratio: 16/10;">
+                                                                                            <img src="assets/img/landing-asli/berita/sZ9SZUerf2Y1RTv80fU1Xs0oOVlRKWYP55zTIHui.jpg" onerror="this.onerror=null;this.src='assets/img/landing-asli/blog3.jpg'"
+                                                    alt="Dirjen SPPR Kementerian ATR/BPN di ICI 2025: Dukung Pembangunan Melalui Teknologi Pengukuran untuk Percepat Pemetaan Infrastruktur" class="w-full h-full object-cover" />
+                                                                                    </div>
+                                        <div class="flex-grow flex flex-col justify-between">
+                                            <div>
+                                                <p class="text-xs font-bold text-blue-600 mb-2">Berita Pengelolaan IGT</p>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/dirjen-sppr-kementerian-atrbpn-di-ici-2025-dukung-pembangunan-melalui-teknologi-pengukuran-untuk-percepat-pemetaan-infrastruktur-1786145490"
+                                                    class="block text-lg font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    Dirjen SPPR Kementerian ATR/BPN di ICI 2025: Dukung Pembangunan Melalui Teknologi Pengukuran untuk Percepat Pemetaan Infrastruktur
+                                                </a>
+                                                <p class="text-sm text-gray-500 line-clamp-3 mb-4">
+                                                    Jakarta - Kemajuan teknologi pengukuran menjadi salah satu kunci percepatan pembangunan infrastruktur pertanahan. Direkt...
+                                                </p>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-4">
+                                                <span class="text-xs text-gray-400">
+                                                    7 Aug 2026
+                                                </span>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/dirjen-sppr-kementerian-atrbpn-di-ici-2025-dukung-pembangunan-melalui-teknologi-pengukuran-untuk-percepat-pemetaan-infrastruktur-1786145490"
+                                                    class="inline-flex items-center text-xs font-bold text-black duration-200 hover:text-blue-500 focus:outline-none">
+                                                    <span>Selengkapnya</span>
+                                                    <svg class="ml-1 size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                            <div class="swiper-slide h-auto flex">
+                                    <div class="bg-white border border-gray-150 rounded-2xl shadow-sm p-4 w-full h-full flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+                                        <div class="relative rounded-xl overflow-hidden bg-gray-50 mb-4 w-full" style="aspect-ratio: 16/10;">
+                                                                                            <img src="assets/img/landing-asli/berita/DyNmy4LraYoSADuoNkhOiy1lZRSL2665nUahPCZl.jpg" onerror="this.onerror=null;this.src='assets/img/landing-asli/blog3.jpg'"
+                                                    alt="Optimalisasi Pemanfaatan Data Pertanahan dan Ruang melalui Diseminasi RPMK IGT-PR Dari Data Menjadi Nilai: Langkah ATR/BPN Membuka Akses Informasi Geospasial untuk Pembangunan" class="w-full h-full object-cover" />
+                                                                                    </div>
+                                        <div class="flex-grow flex flex-col justify-between">
+                                            <div>
+                                                <p class="text-xs font-bold text-blue-600 mb-2">Berita Pengelolaan IGT</p>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/optimalisasi-pemanfaatan-data-pertanahan-dan-ruang-melalui-diseminasi-rpmk-igt-pr-dari-data-menjadi-nilai-langkah-atrbpn-membuka-akses-informasi-geospasial-untuk-pembangunan-1796014078"
+                                                    class="block text-lg font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    Optimalisasi Pemanfaatan Data Pertanahan dan Ruang melalui Diseminasi RPMK IGT-PR Dari Data Menjadi Nilai: Langkah ATR/BPN Membuka Akses Informasi Geospasial untuk Pembangunan
+                                                </a>
+                                                <p class="text-sm text-gray-500 line-clamp-3 mb-4">
+                                                    Jakarta - Di tengah meningkatnya kebutuhan akan data yang akurat dan terintegrasi, pemanfaatan informasi geospasial menj...
+                                                </p>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-4">
+                                                <span class="text-xs text-gray-400">
+                                                    7 Aug 2026
+                                                </span>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/optimalisasi-pemanfaatan-data-pertanahan-dan-ruang-melalui-diseminasi-rpmk-igt-pr-dari-data-menjadi-nilai-langkah-atrbpn-membuka-akses-informasi-geospasial-untuk-pembangunan-1796014078"
+                                                    class="inline-flex items-center text-xs font-bold text-black duration-200 hover:text-blue-500 focus:outline-none">
+                                                    <span>Selengkapnya</span>
+                                                    <svg class="ml-1 size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                            <div class="swiper-slide h-auto flex">
+                                    <div class="bg-white border border-gray-150 rounded-2xl shadow-sm p-4 w-full h-full flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+                                        <div class="relative rounded-xl overflow-hidden bg-gray-50 mb-4 w-full" style="aspect-ratio: 16/10;">
+                                                                                            <img src="assets/img/landing-asli/berita/ly9j0iGgy3PTh6wY0zk8lBcVk8f5tIE9LBZo5Nl6.jpg" onerror="this.onerror=null;this.src='assets/img/landing-asli/blog3.jpg'"
+                                                    alt="Penyelenggaraan IGT Pertanahan dan Ruang  Dalam Rangka Percepatan Transformasi Digital  di Kementerian ATR/BPN" class="w-full h-full object-cover" />
+                                                                                    </div>
+                                        <div class="flex-grow flex flex-col justify-between">
+                                            <div>
+                                                <p class="text-xs font-bold text-blue-600 mb-2">Berita Pengelolaan IGT</p>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/penyelenggaraan-igt-pertanahan-dan-ruang-dalam-rangka-percepatan-transformasi-digital-di-kementerian-atrbpn-1786109451"
+                                                    class="block text-lg font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    Penyelenggaraan IGT Pertanahan dan Ruang  Dalam Rangka Percepatan Transformasi Digital  di Kementerian ATR/BPN
+                                                </a>
+                                                <p class="text-sm text-gray-500 line-clamp-3 mb-4">
+                                                    JAKARTA – Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN) terus mengakselerasi transformasi digit...
+                                                </p>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-4">
+                                                <span class="text-xs text-gray-400">
+                                                    7 Aug 2026
+                                                </span>
+                                                <a href="https://igtpr.atrbpn.go.id/berita/penyelenggaraan-igt-pertanahan-dan-ruang-dalam-rangka-percepatan-transformasi-digital-di-kementerian-atrbpn-1786109451"
+                                                    class="inline-flex items-center text-xs font-bold text-black duration-200 hover:text-blue-500 focus:outline-none">
+                                                    <span>Selengkapnya</span>
+                                                    <svg class="ml-1 size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                    </div>
+                        <!-- Add Pagination -->
+                        <div class="swiper-pagination"></div>
+                        
+                        <!-- Add Navigation Buttons -->
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section>
+        <div class="px-8 py-24 mx-auto md:px-12 lg:px-32 max-w-7xl">
+            <div
+                class="grid items-center grid-cols-1 py-12 lg:grid-cols-4 border-y md:grid-cols-2 border-onyx-800 lg:gap-24">
+                <div class="mx-auto col-span-full lg:col-span-1 lg:max-w-none lg:mr-auto">
+                    <h1 class="text-2xl font-semibold tracking-tighter text-gray-900 lg:text-2xl text-balance">
+                        Statistik Pengunjung
+                    </h1>
+                </div>
+                <div class="flex flex-wrap justify-between mt-12 lg:mt-0 md:col-span-3">
+                    <div class="flex flex-col space-x-3 items-center">
+                        <span class="text-4xl font-bold" x-text="currentValue">6</span>
+                        <p>Pengunjung Online</p>
+                    </div>
+                    <div class="flex flex-col space-x-3 items-center">
+                        <span class="text-4xl font-bold" x-text="currentValue">28</span>
+                        <p>Pengunjung Hari Ini</p>
+                    </div>
+                    <div class="flex flex-col space-x-3 items-center">
+                        <span class="text-4xl font-bold" x-text="currentValue">16624</span>
+                        <p>Total Pengunjung</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Start block -->
+    <section class="bg-slate-100 dark:bg-gray-800 min-h-64">
+        <div class="max-w-screen-xl px-4 py-8 mx-auto lg:py-8 lg:px-6">
+
+            <section>
+                <div class="relative items-center w-full px-8 py-2 mx-auto overflow-hidden md:px-8 lg:px-24 max-w-7xl">
+                    <div class="grid items-start grid-cols-1 gap-12 md:grid-cols-2">
+                        <div>
+                            <div class="max-w-xl mx-auto lg:mx-0">
+                                <h1
+                                    class="text-4xl font-semibold tracking-tighter text-gray-900 lg:text-4xl text-balance">
+                                    Survei Kepuasan Pelayanan
+                                </h1>
+                                <p class="mt-4 text-sm font-ligt text-gray-500">
+                                    Survei ini bertujuan mengukur kepuasan pengguna terhadap layanan
+                                    Geoportal IGT yang disediakan oleh Kementerian Agraria dan Tata Ruang/Badan
+                                    Pertanahan Nasional (ATR/BPN).
+                                </p>
+                                <div class="flex flex-col items-center gap-2 mx-auto mt-8 md:flex-row">
+                                    <a href="https://forms.gle/o7BNz42zvDLetegn9" target="_blank"
+                                        class="inline-flex items-center justify-center w-full h-12 gap-3 px-5 py-3 font-medium text-white duration-200 bg-gray-900 md:w-auto rounded-xl hover:bg-gray-700 focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                                        aria-label="Primary action">
+                                        Buka Survei
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:mt-0 lg:ml-auto">
+                            <img src="assets/img/landing-asli/maskot.png" alt="Maskot ATR/BPN" class="h-fit">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- End block -->
+
+
+    <footer>
+        <div id="kontak" class="px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl">
+            <div class="w-full xl:grid xl:grid-cols-3 xl:gap-8">
+                <div>
+                    <p class="text-2xl font-bold uppercase">Geoportal IGT-PR</p>
+                    <p class="mt-2 text-sm font-medium text-gray-500 lg:ml-auto text-justify">
+                        Geoportal IGT-PR diselenggarakan oleh Direktorat Survei dan Pemetaan Tematik selaku Unit
+                        Pengelola bekerja sama dengan
+                        Unit Kerja eselon II lingkup ATR/BPN selaku
+                        Produsen Data Geospasial serta terintegrasi dengan JIG Kementerian ATR/BPN.
+                    </p>
+                </div>
+                <div
+                    class="grid grid-cols-2 gap-8 mt-12 text-sm font-medium text-gray-500 lg:grid-cols-3 lg:mt-0 xl:col-span-2">
+                    <div>
+                        <h3 class="text-base text-black">Informasi</h3>
+                        <ul role="list" class="mt-4 space-y-2">
+                            <li>
+                                <a href="#_" class="hover:text-black">
+                                    Profil
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#_" class="hover:text-black">
+                                    Publikasi
+                                </a>
+                            </li>
+                            <li>
+                                <a href="landing.html#berita" class="hover:text-black">
+                                    Berita
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-base text-black">Kontak</h3>
+                        <ul role="list" class="mt-4 space-y-2">
+                            <li>
+                                <a href="mailto:dit.spt@atrbpn.go.id" class="hover:text-black">
+                                    dit.spt@atrbpn.go.id
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:surat@atrbpn.go.id" class="hover:text-black">
+                                    surat@atrbpn.go.id
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-12 md:mt-0">
+                        <h3 class="text-base text-black">Alamat</h3>
+                        <ul role="list" class="mt-4 space-y-2">
+                            <li>
+                                <a href="https://maps.app.goo.gl/9HKYyCFaiBitpoEF9" target="_blank"
+                                    class="hover:text-black">
+                                    Jl. Kuningan Bar. 1 No.1, RT.1/RW.1, Kuningan Bar., Kec. Mampang Prpt., Kota
+                                    Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12710
+                                </a>
+                                <p>Senin - Jumat 08:00 - 15:00</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col pt-12 mt-12 border-t md:flex-row md:items-center md:justify-between">
+                <span class="text-sm font-medium text-gray-500 text-balance">
+                    Copyright © <span x-text="year">2023</span> Kementerian Agraria dan Tata Ruang / Badan Pertanahan
+                    Nasional
+                </span>
+                <div class="flex justify-center">
+                    <span class="inline-flex justify-center w-full gap-3 m-auto md:justify-start md:w-auto">
+                        <a href="https://www.youtube.com/@atrbpntematik3072" target="_blank"
+                            class="flex items-center lg:justify-center">
+                            <img src="assets/img/landing-asli/youtube.png" class="h-8" alt="Logo Bhumi ATR/BPN" />
+                        </a>
+                        <a href="https://www.instagram.com/p/C1tc4_ZJ3WJ/?igsh=MW92Z3pkODk2djFocw%3D%3D&img_index=1"
+                            target="_blank" class="flex items-center lg:justify-center">
+                            <img src="assets/img/landing-asli/instagram.png" class="h-6" alt="Logo Bhumi ATR/BPN" />
+                        </a>
+                        <a href="https://github.com/tematik-dev" target="_blank"
+                            class="flex items-center lg:justify-center">
+                            <img src="assets/img/landing-asli/github.png" class="h-6" alt="Logo Bhumi ATR/BPN" />
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init();
+
+        var swiper = new Swiper(".beritaSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 24,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                },
+            },
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            loop: true
+        });
+    </script>
+</body>
+
+</html>
