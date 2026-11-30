@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Geoportal IGT-PR | Kementerian ATR/BPN</title>
     <meta name="description" content="Geoportal IGT Pertanahan dan Ruang: sistem informasi untuk percepatan pengelolaan data dan Informasi Geospasial Tematik melalui alur kompilasi, integrasi, dan sinkronisasi Kebijakan Satu Peta.">
-    <meta name="theme-color" content="#0b4fb3">
+    <meta name="theme-color" content="#0a2342">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Geoportal IGT Pertanahan dan Ruang">
     <meta property="og:description" content="Kompilasi, integrasi, dan sinkronisasi Informasi Geospasial Tematik Kementerian ATR/BPN.">
@@ -564,118 +564,79 @@
 
 
         /* =========================================================
-           Tema liquid glass biru
+           Liquid glass: warna tetap v2, elemen menjadi kaca transparan
            ========================================================= */
         :root {
-            --kaca-isi: linear-gradient(160deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / .09) 38%, rgb(255 255 255 / .05) 62%, rgb(255 255 255 / .14) 100%);
-            --kaca-tepi: 1px solid rgb(255 255 255 / .34);
-            --kaca-kilap: inset 0 1px 1px rgb(255 255 255 / .75), inset 0 -1px 1px rgb(255 255 255 / .12), inset 0 0 22px rgb(255 255 255 / .06);
-            --kaca-bayang: 0 18px 50px rgb(3 25 75 / .28);
-            --teks-kaca: rgb(236 246 255 / .82);
-            --cyan: #7dd3fc;
-        }
-        body { background: #0b3f93; color: #fff; }
-        .latar-kaca { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
-            background: radial-gradient(120% 80% at 10% 0%, #1d6fe0 0%, transparent 55%),
-                        radial-gradient(90% 70% at 100% 30%, #0ea5e9 0%, transparent 55%),
-                        radial-gradient(100% 80% at 50% 100%, #1e40af 0%, transparent 60%),
-                        linear-gradient(180deg, #0a3a8c, #0b4fb3 45%, #0a3d91); }
-        .latar-kaca span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
-        .latar-kaca span:nth-child(1) { width: 42vw; height: 42vw; left: -8vw; top: 10vh; background: #38bdf8; animation: hanyut-1 24s ease-in-out infinite alternate; }
-        .latar-kaca span:nth-child(2) { width: 36vw; height: 36vw; right: -6vw; top: 45vh; background: #6366f1; opacity: .4; animation: hanyut-2 28s ease-in-out infinite alternate; }
-        .latar-kaca span:nth-child(3) { width: 30vw; height: 30vw; left: 35vw; bottom: -10vh; background: #22d3ee; opacity: .35; animation: hanyut-3 32s ease-in-out infinite alternate; }
-
-        .kaca, .langkah, .berita, .statistik, .survei, .angka > div, .volatil, .lencana-peta li, .mitra a, .tombol-menu, .laci__tutup {
-            background: var(--kaca-isi); border: var(--kaca-tepi);
-            box-shadow: var(--kaca-kilap), var(--kaca-bayang);
-            backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
-        }
-        /* Distorsi kaca cair (Chromium); browser lain jatuh ke blur biasa */
-        .kepala.digulir, .lencana-peta li, .tbl--kaca, .tombol-menu {
-            backdrop-filter: blur(14px) saturate(180%);
-            backdrop-filter: url(#kaca-cair) blur(10px) saturate(180%);
+            --kaca-terang: linear-gradient(160deg, rgb(255 255 255 / .78) 0%, rgb(255 255 255 / .42) 45%, rgb(255 255 255 / .3) 65%, rgb(255 255 255 / .55) 100%);
+            --kaca-gelap: linear-gradient(160deg, rgb(255 255 255 / .2) 0%, rgb(255 255 255 / .07) 40%, rgb(255 255 255 / .04) 65%, rgb(255 255 255 / .12) 100%);
+            --kilap-terang: inset 0 1px 1px #fff, inset 0 -1px 1px rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .35);
+            --kilap-gelap: inset 0 1px 1px rgb(255 255 255 / .55), inset 0 -1px 1px rgb(255 255 255 / .1), inset 0 0 0 1px rgb(255 255 255 / .08);
+            --blur-kaca: blur(18px) saturate(180%);
         }
 
-        .hero { background: transparent; }
-        .hero__mitra { background: rgb(255 255 255 / .05); border-top: 1px solid rgb(255 255 255 / .16); }
-        .mitra a { background: rgb(255 255 255 / .88); }
-        .bagian--abu, .bagian { background: transparent; }
-        .label-kecil { color: var(--cyan); }
-        .kepala-bagian h2 em { color: var(--cyan); }
-        .kepala-bagian p, .langkah p, .berita p, .statistik__kepala p, .survei p, .volatil > div > p { color: var(--teks-kaca); }
+        /* Latar bagian terang diberi gumpalan biru agar transparansi kaca terlihat */
+        .bagian { position: relative; isolation: isolate; overflow: hidden; }
+        .bagian::before, .bagian::after {
+            content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none;
+        }
+        .bagian::before { width: 520px; height: 520px; left: -140px; top: 8%; background: rgb(79 155 232 / .35); animation: hanyut-1 22s ease-in-out infinite alternate; }
+        .bagian::after { width: 440px; height: 440px; right: -120px; bottom: 4%; background: rgb(24 96 169 / .25); animation: hanyut-2 26s ease-in-out infinite alternate; }
+        .bagian:nth-of-type(even)::after { background: rgb(243 162 11 / .16); }
 
-        /* Header */
-        .kepala, .kepala.digulir { color: #fff; }
-        .kepala.digulir { background: rgb(14 60 150 / .32); border-bottom-color: rgb(255 255 255 / .2); box-shadow: var(--kaca-kilap), 0 10px 30px rgb(3 25 75 / .25); }
-        .kepala.digulir .navigasi a:hover, .kepala.digulir .menu-turun__tombol:hover,
-        .kepala.digulir .menu-turun__tombol[aria-expanded="true"], .navigasi a:hover { background: rgb(255 255 255 / .16); }
-        .kepala.digulir .tombol-menu { background: var(--kaca-isi); }
-        .menu-turun__panel { background: rgb(16 58 140 / .55); border: var(--kaca-tepi); color: #fff; box-shadow: var(--kaca-kilap), var(--bayang-lg);
-            backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); }
-        .menu-turun__daftar a:hover, .menu-turun__daftar a:focus-visible { background: rgb(255 255 255 / .12) !important; }
-        .menu-turun__daftar i { background: rgb(255 255 255 / .14); color: var(--cyan); }
-        .menu-turun__daftar small { color: rgb(236 246 255 / .7); }
-        .laci__panel { background: rgb(16 58 140 / .62); color: #fff; backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); border-left: var(--kaca-tepi); }
-        .laci__panel > a:not(.tbl), .laci__grup a, .laci__tutup { color: #fff; }
-        .laci__panel > a:not(.tbl):hover, .laci__grup a:hover { background: rgb(255 255 255 / .12); }
-        .laci__panel i { color: var(--cyan); }
-        .laci__grup { background: rgb(255 255 255 / .08); }
-        .laci__grup p { color: rgb(236 246 255 / .6); }
+        /* Kaca terang */
+        .langkah, .berita, .statistik, .survei, .angka > div {
+            background: var(--kaca-terang); border: 1px solid rgb(255 255 255 / .75);
+            box-shadow: var(--kilap-terang), 0 14px 40px rgb(18 57 109 / .12);
+            backdrop-filter: var(--blur-kaca); -webkit-backdrop-filter: var(--blur-kaca);
+        }
+        .angka > div { background: rgb(255 255 255 / .4); }
+        .statistik::after { display: none; }
+        .langkah:hover, .berita:hover { border-color: #fff; box-shadow: var(--kilap-terang), 0 24px 60px rgb(18 57 109 / .2); }
+        .langkah__ikon { background: rgb(255 255 255 / .7); box-shadow: var(--kilap-terang); backdrop-filter: blur(8px); }
+        .berita__meta b { background: rgb(24 96 169 / .12); }
+
+        /* Header kaca dengan distorsi (Chromium); browser lain memakai blur biasa */
+        .kepala.digulir {
+            background: rgb(255 255 255 / .45); border-bottom-color: rgb(255 255 255 / .7);
+            box-shadow: var(--kilap-terang), 0 10px 30px rgb(13 27 46 / .08);
+            backdrop-filter: blur(16px) saturate(180%);
+            backdrop-filter: url(#kaca-cair) blur(8px) saturate(190%);
+        }
+        .menu-turun__panel, .laci__panel {
+            background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .8);
+            box-shadow: var(--kilap-terang), var(--bayang-lg);
+            backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+        }
+        .laci__grup { background: rgb(255 255 255 / .45); }
+
+        /* Hero gelap: chip dan tombol kaca bening */
+        .lencana-peta li, .tbl--kaca, .tombol-menu {
+            background: var(--kaca-gelap); border: 1px solid rgb(255 255 255 / .26); box-shadow: var(--kilap-gelap);
+            backdrop-filter: blur(12px) saturate(180%);
+            backdrop-filter: url(#kaca-cair) blur(6px) saturate(180%);
+        }
+        .kepala.digulir .tombol-menu { background: var(--kaca-terang); box-shadow: var(--kilap-terang); }
+        .hero__mitra { background: rgb(255 255 255 / .04); }
+        .mitra a { background: rgb(255 255 255 / .82); border: 1px solid rgb(255 255 255 / .9); box-shadow: var(--kilap-terang), 0 8px 24px rgb(0 0 0 / .18); backdrop-filter: blur(10px); }
 
         /* Tombol */
-        .tbl--kaca, .tbl--garis, .tbl--biru, .tbl--putih { background: var(--kaca-isi); color: #fff; border: var(--kaca-tepi); box-shadow: var(--kaca-kilap); }
-        .tbl--kaca:hover, .tbl--garis:hover, .tbl--biru:hover, .tbl--putih:hover { background: rgb(255 255 255 / .24); color: #fff; border-color: rgb(255 255 255 / .6); }
-        .survei .tbl--biru { animation: none; }
+        .tbl--biru { background: linear-gradient(160deg, rgb(43 123 208 / .92), rgb(24 96 169 / .78)); box-shadow: var(--kilap-gelap), 0 10px 24px rgb(24 96 169 / .3); backdrop-filter: blur(10px); }
+        .tbl--garis { background: var(--kaca-terang); border-color: rgb(255 255 255 / .8); box-shadow: var(--kilap-terang); backdrop-filter: blur(10px); }
+        .tbl--amber { box-shadow: inset 0 1px 1px rgb(255 255 255 / .7), 0 8px 24px rgb(243 162 11 / .35); }
 
-        /* Peta: kepingan kaca */
-        .peta .t0 { --isi: rgb(255 255 255 / .07); }
-        .peta .t1 { --isi: rgb(255 255 255 / .11); }
-        .peta .t2 { --isi: rgb(255 255 255 / .15); }
-        .peta .t3 { --isi: rgb(255 255 255 / .2); }
-        .peta .t4 { --isi: rgb(255 255 255 / .25); }
-        .peta .prov { --tepi: rgb(255 255 255 / .55); filter: drop-shadow(0 1px 0 rgb(255 255 255 / .18)); }
-        .peta .prov:hover { --isi: rgb(255 255 255 / .5); --tepi: #fff; }
-        @keyframes gelombang {
-            0%, 12%, 100% { fill: var(--isi); stroke: var(--tepi); }
-            5% { fill: rgb(125 211 252 / .55); stroke: #fff; }
+        /* Kartu Jasa Akses IGT: navy semi-transparan di atas gumpalan latar */
+        .volatil {
+            background:
+                radial-gradient(60% 80% at 100% 0%, rgb(243 162 11 / .2), transparent 60%),
+                linear-gradient(135deg, rgb(5 19 39 / .86), rgb(18 57 109 / .74));
+            border: 1px solid rgb(255 255 255 / .18); box-shadow: var(--kilap-gelap), 0 30px 70px rgb(5 19 39 / .3);
+            backdrop-filter: var(--blur-kaca); -webkit-backdrop-filter: var(--blur-kaca);
         }
-        .peta .kilat { stroke: #e0f2fe; filter: drop-shadow(0 0 4px rgb(125 211 252 / .95)); }
-        .peta .simpul { fill: #e0f2fe; stroke: rgb(3 25 75 / .5); }
-        .peta .simpul-denyut { stroke: var(--cyan); }
-        .lencana-peta li { color: #fff; }
-        .lencana-peta i { color: var(--cyan); }
-
-        /* Alur kerja */
-        .alur::before { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 8px, transparent 8px 16px) !important; }
-        .langkah:hover { border-color: rgb(255 255 255 / .6); box-shadow: var(--kaca-kilap), 0 24px 60px rgb(3 25 75 / .38); }
-        .langkah__ikon { background: rgb(255 255 255 / .9); box-shadow: var(--kaca-kilap), 0 6px 16px rgb(3 25 75 / .2); }
-        .langkah__no { -webkit-text-stroke: 1.5px rgb(255 255 255 / .45); }
-        .langkah__kaki { color: var(--cyan); border-top-color: rgb(255 255 255 / .22); }
-
-        /* Jasa Akses IGT */
-        .volatil { background: linear-gradient(140deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 50%, rgb(125 211 252 / .14)); }
-        .volatil::before { opacity: .18; }
-        .volatil .label-kecil, .volatil h2 span { color: var(--cyan); }
-
-        /* Berita */
-        .berita:hover { border-color: rgb(255 255 255 / .6); }
-        .berita__gambar { background: rgb(255 255 255 / .08); }
-        .berita__meta { color: rgb(236 246 255 / .65); }
-        .berita__meta b { background: rgb(255 255 255 / .16); color: #fff; }
-        .berita h3 a:hover, .berita__lagi { color: var(--cyan); }
-
-        /* Statistik & survei */
-        .statistik::after { display: none; }
-        .angka > div { background: rgb(255 255 255 / .08); }
-        .angka dt { color: rgb(236 246 255 / .78); }
-        .angka dd { color: #fff; }
-        .survei { background: linear-gradient(120deg, rgb(255 255 255 / .22), rgb(255 255 255 / .06) 55%, rgb(125 211 252 / .14)); border: var(--kaca-tepi); }
+        .fitur i, .chip { box-shadow: var(--kilap-gelap); backdrop-filter: blur(10px); }
+        .chip { background: rgb(255 255 255 / .72); border: 1px solid rgb(255 255 255 / .85); }
 
         /* Footer */
-        .kaki { background: rgb(4 24 70 / .45); border-top: 1px solid rgb(255 255 255 / .16);
-            backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); }
-        .kaki li i { color: var(--cyan); }
-        .sosmed a { background: var(--kaca-isi); border: var(--kaca-tepi); box-shadow: var(--kaca-kilap); }
+        .sosmed a { background: var(--kaca-gelap); border: 1px solid rgb(255 255 255 / .2); box-shadow: var(--kilap-gelap); }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -686,12 +647,11 @@
 </head>
 
 <body>
-    <div class="latar-kaca" aria-hidden="true"><span></span><span></span><span></span></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <filter id="kaca-cair" x="0" y="0" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="7" result="riak"/>
             <feGaussianBlur in="riak" stdDeviation="2.5" result="riak-halus"/>
-            <feDisplacementMap in="SourceGraphic" in2="riak-halus" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+            <feDisplacementMap in="SourceGraphic" in2="riak-halus" scale="24" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
     </svg>
     <div class="progres-gulir" aria-hidden="true"></div>
