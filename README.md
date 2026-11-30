@@ -37,6 +37,7 @@ Mockup antarmuka pengguna (UI) statis berbasis **Pure HTML, CSS, dan JavaScript*
 index.html                      # Beranda (Dashboard)
 landing.html                    # Landing page publik: replika persis produksi (aset di assets/*/landing-asli/)
 landing-perbaikan.html          # Landing page publik: usulan perbaikan (tanpa Bootstrap/CDN)
+landingpage2.html               # Landing page publik v2: tampilan baru, elemen sama + tombol Volatil
 *.html                          # 26 halaman menu (Kompilasi, Integrasi, Peta IGT, Layer IGT, User, CMS, dst.)
 _template.html                  # Kerangka halaman kosong
 tools/buat-halaman.py           # Generator kerangka HTML seluruh halaman menu
@@ -107,6 +108,7 @@ Rincian lengkap semua perbaikan dari mockup awal dapat dilihat di file [CATATAN_
 
 - **`landing.html`**: replika persis landing produksi per 30 Nov 2026. Dibuat dari HTML hasil render `igtpr.atrbpn.go.id/`; hanya alamat aset yang diarahkan ke salinan lokal (`assets/css/landing-asli/app.css`, `assets/img/landing-asli/`). Link aplikasi dan CDN (Alpine, AOS, Swiper) dibiarkan apa adanya, jadi perlu koneksi internet.
 - **`landing-perbaikan.html`**: usulan perbaikan, dijelaskan di bawah.
+- **`landingpage2.html`**: rombakan total tampilan dengan elemen yang sama seperti produksi, ditambah akses Volatil (Jasa Akses IGT). Peta 38 provinsi dibuat dari `assets/data/indonesia-provinsi.geojson`; tangkapan pola ruang Bundaran HI diambil dari Peta Bhumi (30 Nov 2026). Aset di `assets/img/landingpage2/`.
 
 Usulan perbaikan landing page publik (`resources/views/landing/index.blade.php` di Geoportal-IGT-2026), hasil analisis 30 Nov 2026.
 Klik **Tampilkan catatan perbaikan** di bar kuning untuk melihat alasan setiap perubahan langsung di halaman.
