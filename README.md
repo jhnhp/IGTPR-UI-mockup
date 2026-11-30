@@ -38,9 +38,10 @@ index.html                      # Beranda (Dashboard)
 landing.html                    # Landing page publik: replika persis produksi (aset di assets/*/landing-asli/)
 landing-perbaikan.html          # Landing page publik: usulan perbaikan (tanpa Bootstrap/CDN)
 landingpage2.html               # Landing page publik v2: tampilan baru + Jasa Akses IGT
-landingpage3.html               # Varian v2: peta hero berupa lapisan IGT yang menyatu (kompilasi → integrasi → satu peta)
+landingpage3.html               # Varian v2: lapisan IGT isometrik ala logo Satu Peta yang menyatu (kompilasi → integrasi → satu peta)
 landingpage4.html               # Varian v2: potongan provinsi tersusun menjadi satu peta
 landingpage5.html               # Varian v2: jaring 514 kabupaten/kota yang terisi bertahap
+landingpage6.html               # Varian v2: jaringan antarprovinsi dengan tema liquid glass biru
 *.html                          # 26 halaman menu (Kompilasi, Integrasi, Peta IGT, Layer IGT, User, CMS, dst.)
 _template.html                  # Kerangka halaman kosong
 tools/buat-halaman.py           # Generator kerangka HTML seluruh halaman menu
