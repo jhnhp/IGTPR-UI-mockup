@@ -42,6 +42,7 @@ landingpage3.html               # Varian v2: lapisan IGT isometrik ala logo Satu
 landingpage4.html               # Varian v2: potongan provinsi tersusun menjadi satu peta
 landingpage5.html               # Varian v2: jaring 514 kabupaten/kota yang terisi bertahap
 landingpage6.html               # Varian v2: warna v2 dengan efek liquid glass (elemen kaca transparan)
+landingpage7.html               # Varian v4 dengan tema dominan putih (hero, Jasa Akses, dan footer terang)
 *.html                          # 26 halaman menu (Kompilasi, Integrasi, Peta IGT, Layer IGT, User, CMS, dst.)
 _template.html                  # Kerangka halaman kosong
 tools/buat-halaman.py           # Generator kerangka HTML seluruh halaman menu
