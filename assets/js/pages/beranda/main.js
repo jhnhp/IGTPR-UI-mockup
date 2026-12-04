@@ -60,9 +60,12 @@ function applyRoleFilterToLeaderboard(rawData, kategori) {
 
 // Bagian tampilan (tanpa peta): kartu yang tampil per role & kartu Data Saya
 function terapkanTampilanRole(role) {
-    // Operator & Umum: tampilan sama, tetapi hanya peta, Data Saya, dan Statistik IGT
+    // Operator: hanya peta, Data Saya, Statistik IGT, dan Statistik Derivatif
+    // Umum: hanya peta, Data Saya, dan Statistik Derivatif (statistik IGT disembunyikan,
+    // peta & Detail Informasi mengikuti data derivatif — lihat petaModeDerivatif())
     var isTerbatas = role === 'operator' || role === 'umum';
-    $('.igt-ringkas-row, #leader-board, #statistik-derivatif, #aktivitas-log').toggle(!isTerbatas);
+    $('.igt-ringkas-row, #leader-board, #aktivitas-log').toggle(!isTerbatas);
+    $('#statistik-igt').toggle(role !== 'umum');
     renderDataSaya(role);
 }
 

@@ -682,8 +682,33 @@ window.MOCKUP_DATA = {
         };
     },
 
+    /**
+     * Sebaran layer derivatif per wilayah. Jumlah layer diturunkan secara
+     * deterministik dari nama wilayah agar tabel Statistik Derivatif, gradasi
+     * peta, dan Detail Informasi role Umum memakai sumber yang sama.
+     * D.I. Yogyakarta & Gunungkidul (data contoh lengkap) tetap utuh.
+     */
+    saringDerivatifWilayah: function(res, namaProvinsi, namaKabupaten) {
+        var list = (res && res.statistikDerivatif) || [];
+        if (!list.length || res === this.nasional || res === this.sppr) return list;
+        var s = String(namaKabupaten || namaProvinsi || '').toLowerCase()
+            .replace(/^(provinsi|kabupaten|kota)\s+/, '').trim();
+        if (/yogyakarta|gunung\s*kidul/.test(s)) return list;
+        var h = 0;
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0xffffffff;
+        // Provinsi: minimal 2 layer; Kabupaten/Kota: boleh 0 (belum ada derivatif)
+        var jumlah = namaKabupaten
+            ? Math.abs(h) % (list.length + 1)
+            : 2 + (Math.abs(h) % (list.length - 1));
+        return list.slice(0, jumlah);
+    },
+
     getDataByWilayah: function(namaProvinsi, namaKabupaten, tahun) {
         var res = this.getRawDataByWilayah(namaProvinsi, namaKabupaten);
+        var derivatif = this.saringDerivatifWilayah(res, namaProvinsi, namaKabupaten);
+        if (derivatif !== res.statistikDerivatif) {
+            res = Object.assign({}, res, { statistikDerivatif: derivatif });
+        }
         var t = (tahun && tahun !== 'all') ? String(tahun) : 'all';
         if (t === 'all') return res;
 

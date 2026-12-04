@@ -93,6 +93,39 @@ function formatNamaKabupaten(nama) {
 var GRADASI_OPACITY = 1;
 var PROV_GRADASI_WARNA = ['interpolate', ['linear'], ['get', 'tema'], 0, '#eff6ff', 1, '#bfdbfe', 2, '#93c5fd', 3, '#3b82f6', 4, '#1d4ed8'];
 var KAB_GRADASI_WARNA = ['interpolate', ['linear'], ['get', 'jumlahData'], 0, '#eff6ff', 1, '#bfdbfe', 3, '#93c5fd', 5, '#3b82f6', 7, '#1d4ed8'];
+// Role Umum: gradasi berdasarkan jumlah layer derivatif (sumber sama dengan tabel Statistik Derivatif)
+var DERIVATIF_GRADASI_WARNA = ['interpolate', ['linear'], ['get', 'jumlahDerivatif'], 0, '#eff6ff', 2, '#bfdbfe', 4, '#93c5fd', 7, '#3b82f6', 10, '#1d4ed8'];
+
+function petaModeDerivatif() {
+    return currentActiveRole === 'umum';
+}
+function gradasiProvinsi() {
+    return petaModeDerivatif() ? DERIVATIF_GRADASI_WARNA : PROV_GRADASI_WARNA;
+}
+function gradasiKabupaten() {
+    return petaModeDerivatif() ? DERIVATIF_GRADASI_WARNA : KAB_GRADASI_WARNA;
+}
+
+function infoDerivatifHover(feature) {
+    if (!petaModeDerivatif()) return '';
+    return ((feature.properties && feature.properties.jumlahDerivatif) || 0) + ' layer derivatif &bull; ';
+}
+
+function siapkanJumlahDerivatif() {
+    var data = window.MOCKUP_DATA;
+    if (!data || !data.getDataByWilayah) return;
+    function hitung(prov, kab) {
+        var res = data.getDataByWilayah(prov, kab);
+        return (res && res.statistikDerivatif) ? res.statistikDerivatif.length : 0;
+    }
+    [window.INDONESIA_GEOJSON, window.INDONESIA_KABUPATEN_GEOJSON].forEach(function (gj) {
+        if (!gj || !gj.features) return;
+        gj.features.forEach(function (f) {
+            var p = f.properties || {};
+            p.jumlahDerivatif = p.kabupaten ? hitung(p.provinsi, p.kabupaten) : hitung(p.nama, null);
+        });
+    });
+}
 function siapkanJumlahDataKabupaten() {
     var gj = window.INDONESIA_KABUPATEN_GEOJSON;
     if (!gj || !gj.features) return;
@@ -117,6 +150,7 @@ function siapkanJumlahDataKabupaten() {
 
 function initHeroMap() {
     siapkanJumlahDataKabupaten();
+    siapkanJumlahDerivatif();
     var container = document.getElementById('beranda-peta');
     if (!container) return;
 
@@ -148,7 +182,7 @@ function initHeroMap() {
                             type: 'fill',
                             source: 'indonesia',
                             paint: {
-                                'fill-color': PROV_GRADASI_WARNA,
+                                'fill-color': gradasiProvinsi(),
                                 'fill-opacity': GRADASI_OPACITY
                             }
                         },
@@ -189,7 +223,7 @@ function initHeroMap() {
                             type: 'fill',
                             source: 'kabupaten',
                             paint: {
-                                'fill-color': KAB_GRADASI_WARNA,
+                                'fill-color': gradasiKabupaten(),
                                 'fill-opacity': GRADASI_OPACITY
                             },
                             filter: ['==', 'provinsi', ''] // initially hidden
@@ -264,7 +298,7 @@ function initHeroMap() {
                     popup.setLngLat(e.lngLat)
                         .setHTML('<div style="padding:4px 8px; font-size:12px; font-weight:600; color:#0f172a;">' +
                             f.properties.nama +
-                            '<div style="font-weight:400; color:#64748b; font-size:11px;">Klik untuk lihat kabupaten/kota</div></div>')
+                            '<div style="font-weight:400; color:#64748b; font-size:11px;">' + infoDerivatifHover(f) + 'Klik untuk lihat kabupaten/kota</div></div>')
                         .addTo(mapInstance);
                 }
             });
@@ -309,7 +343,7 @@ function initHeroMap() {
                     popup.setLngLat(e.lngLat)
                         .setHTML('<div style="padding:4px 8px; font-size:12px; font-weight:600; color:#0f172a;">' +
                             formatNamaKabupaten(kabName) +
-                            '<div style="font-weight:400; color:#64748b; font-size:11px;">' + currentProvince + ' &bull; Klik untuk filter data</div></div>')
+                            '<div style="font-weight:400; color:#64748b; font-size:11px;">' + infoDerivatifHover(f) + currentProvince + ' &bull; Klik untuk filter data</div></div>')
                         .addTo(mapInstance);
                 }
             });
@@ -652,13 +686,20 @@ function bukaDetailInformasi(namaWilayah, jenisWilayah, indukProvinsi) {
     }
     $('#beranda-detail-nama').text(displayTitle).attr('title', displayTitle);
 
-    // Fetch themes for this region
-    detailState.themes = (window.MOCKUP_DATA && window.MOCKUP_DATA.getDetailThemes)
-        ? window.MOCKUP_DATA.getDetailThemes(
-            jenisWilayah === 'nasional' ? 'nasional' : (indukProvinsi || namaWilayah),
-            jenisWilayah === 'kabupaten' ? namaWilayah : null
-          )
-        : [];
+    // Fetch themes for this region (role Umum: layer derivatif, sama dengan tabel Statistik Derivatif)
+    var provDetail = jenisWilayah === 'nasional' ? null : (indukProvinsi || namaWilayah);
+    var kabDetail = jenisWilayah === 'kabupaten' ? namaWilayah : null;
+    if (petaModeDerivatif()) {
+        var dataDerivatif = window.MOCKUP_DATA ? window.MOCKUP_DATA.getDataByWilayah(provDetail, kabDetail) : null;
+        detailState.themes = ((dataDerivatif && dataDerivatif.statistikDerivatif) || []).map(function(item) {
+            return { nama: item.layer, jenis: 'derivatif' };
+        });
+    } else {
+        detailState.themes = (window.MOCKUP_DATA && window.MOCKUP_DATA.getDetailThemes)
+            ? window.MOCKUP_DATA.getDetailThemes(provDetail || 'nasional', kabDetail)
+            : [];
+    }
+    $('#beranda-detail-jenis').closest('label').toggle(!petaModeDerivatif());
 
     // Update Wilayah dropdown (Pilih Provinsi or Pilih Kabupaten)
     updateWilayahDropdown(
@@ -693,7 +734,9 @@ function renderDetailChips() {
     var jenis = $('#beranda-detail-jenis').val();
     var tahun = $('#beranda-detail-tahun').val();
 
+    var derivatif = petaModeDerivatif();
     var filtered = detailState.themes.filter(function(item) {
+        if (derivatif) return !q || item.nama.toLowerCase().indexOf(q) !== -1;
         var matchQ = !q || item.nama.toLowerCase().indexOf(q) !== -1 || ('igt ' + item.nama.toLowerCase()).indexOf(q) !== -1;
         var itemJenis = item.jenis || item.basis;
         var matchJenis = !jenis || itemJenis === jenis || (jenis === 'pertanahan' && itemJenis === 'bidang') || (jenis === 'tataruang' && itemJenis === 'kawasan');
@@ -708,11 +751,28 @@ function renderDetailChips() {
         });
     }
 
-    $('#beranda-detail-tema').text(filtered.length);
+    $('.igt-detail__tema').html('<strong id="beranda-detail-tema">' + filtered.length + '</strong> ' +
+        (derivatif ? 'layer derivatif' : 'tema'));
 
     var container = $('#beranda-detail-daftar');
     if (!filtered.length) {
-        container.html('<p class="igt-detail__kosong text-muted small my-2">Tidak ada IGT yang cocok dengan filter.</p>');
+        container.html('<p class="igt-detail__kosong text-muted small my-2">' +
+            (derivatif ? 'Tidak ada layer derivatif di wilayah ini.' : 'Tidak ada IGT yang cocok dengan filter.') + '</p>');
+        return;
+    }
+
+    if (derivatif) {
+        var htmlDerivatif = '<div class="igt-detail__kolom">' +
+            '<div class="igt-detail__baris-label">' +
+            '    <div class="igt-detail__legenda">' +
+            '        <span class="igt-detail__legenda-item"><span class="igt-detail__legenda-titik igt-detail__legenda-titik--pertanahan"></span> Layer Derivatif</span>' +
+            '    </div>' +
+            '</div>' +
+            '<div class="igt-detail__chips">';
+        filtered.forEach(function(item) {
+            htmlDerivatif += '<span class="igt-tag igt-tag--pertanahan" title="Layer Derivatif">' + item.nama + '</span>';
+        });
+        container.html(htmlDerivatif + '</div></div>');
         return;
     }
 
@@ -779,7 +839,7 @@ function zoomKeProvinsi(feature, namaProvinsi) {
         mapInstance.setFilter('kabupaten-garis', kabFilter);
 
         // Reset kabupaten styling to default province level
-        mapInstance.setPaintProperty('kabupaten-isi', 'fill-color', KAB_GRADASI_WARNA);
+        mapInstance.setPaintProperty('kabupaten-isi', 'fill-color', gradasiKabupaten());
         mapInstance.setPaintProperty('kabupaten-isi', 'fill-opacity', GRADASI_OPACITY);
         mapInstance.setPaintProperty('kabupaten-garis', 'line-color', '#3b82f6');
         mapInstance.setPaintProperty('kabupaten-garis', 'line-width', 1.0);
@@ -866,7 +926,7 @@ function kembaliKeProvinsi() {
             });
 
             // Restore all kabupaten in this province
-            mapInstance.setPaintProperty('kabupaten-isi', 'fill-color', KAB_GRADASI_WARNA);
+            mapInstance.setPaintProperty('kabupaten-isi', 'fill-color', gradasiKabupaten());
             mapInstance.setPaintProperty('kabupaten-isi', 'fill-opacity', GRADASI_OPACITY);
             mapInstance.setPaintProperty('kabupaten-garis', 'line-color', '#3b82f6');
             mapInstance.setPaintProperty('kabupaten-garis', 'line-width', 1.0);
@@ -918,7 +978,7 @@ function resetKeSeluruhIndonesia() {
         mapInstance.setFilter('provinsi-sorot', ['==', 'nama', '']);
 
         // Restore province theme styling
-        mapInstance.setPaintProperty('provinsi-isi', 'fill-color', PROV_GRADASI_WARNA);
+        mapInstance.setPaintProperty('provinsi-isi', 'fill-color', gradasiProvinsi());
         mapInstance.setPaintProperty('provinsi-isi', 'fill-opacity', GRADASI_OPACITY);
         mapInstance.setPaintProperty('provinsi-garis', 'line-color', '#3b82f6');
         mapInstance.setPaintProperty('provinsi-garis', 'line-opacity', 0.85);

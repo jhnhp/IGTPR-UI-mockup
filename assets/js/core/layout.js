@@ -70,7 +70,7 @@ var ROLE_CONFIG = {
         roleTitle: 'Operator',
         badgeText: 'Operator',
         badgeClass: 'bg-secondary text-white',
-        desc: 'Akses Operator: Dashboard menampilkan peta, Data Saya (status unggahan IGT & derivatif), dan Statistik IGT.',
+        desc: 'Akses Operator: Dashboard menampilkan peta, Data Saya (status unggahan IGT & derivatif), Statistik IGT, dan Statistik Derivatif.',
         lockText: 'Data Milik Sendiri',
         alertBarClass: 'is-operator',
         avatar: 'assets/img/profile.png'
@@ -80,7 +80,7 @@ var ROLE_CONFIG = {
         roleTitle: 'Umum',
         badgeText: 'Umum',
         badgeClass: 'bg-dark text-white',
-        desc: 'Akses Umum: Dashboard menampilkan peta, Data Saya (status unggahan derivatif), dan Statistik IGT.',
+        desc: 'Akses Umum: Dashboard menampilkan peta sebaran derivatif, Data Saya (status unggahan derivatif), dan Statistik Derivatif.',
         lockText: 'Data Milik Sendiri',
         alertBarClass: 'is-umum',
         avatar: 'assets/img/profile.png'

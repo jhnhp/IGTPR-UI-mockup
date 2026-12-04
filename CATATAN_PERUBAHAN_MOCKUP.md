@@ -1342,3 +1342,25 @@ IGTPR-UI-mockup/
 - **Perubahan**: Kolom Aksi pada tabel **Rincian Sub Layer** (Layer IGT) kini memiliki tombol **Edit** (popup *Ubah Sublayer*: Layer IGT Induk + Nama Sublayer) dan **Hapus** (konfirmasi hapus). Tautan *Kelola Atribut / Kelola SLD* tetap muncul untuk sublayer yang atribut & SLD-nya terpisah.
 - Perubahan langsung terlihat di tabel (nama sublayer berganti, jumlah "n sublayer" berkurang saat dihapus) selama halaman belum dimuat ulang (simulasi).
 - **Cache-busting**: `?v=20261027g`.
+
+### 91. Dashboard Role Umum: Statistik Hanya Data Derivatif
+
+- **Perubahan**: Beranda role **Umum** kini menyembunyikan kartu **Statistik IGT** dan menampilkan **Statistik Derivatif** sebagai gantinya. Susunannya: peta, Data Saya (status unggahan derivatif), lalu Statistik Derivatif.
+- Keterangan role Umum di banner ikut diperbarui.
+- **Teknis**: `terapkanTampilanRole()` di `assets/js/pages/beranda/main.js`; `ROLE_CONFIG.umum.desc` di `assets/js/core/layout.js`.
+- **Cache-busting**: `?v=20261204a`.
+
+### 92. Dashboard: Peta Umum Mengikuti Derivatif & Statistik Derivatif untuk Operator
+
+- **Role Umum, peta**:
+  - Gradasi warna provinsi dan kabupaten/kota kini dihitung dari **jumlah layer derivatif** per wilayah, bukan data IGT.
+  - Popup hover menampilkan "n layer derivatif".
+  - Kartu **Detail Informasi** menampilkan daftar layer derivatif wilayah terpilih, isinya sama dengan tabel Statistik Derivatif di bawahnya. Pilihan *Jenis IGT* disembunyikan.
+- **Role Operator**: kartu **Statistik Derivatif** kini tampil di bawah Statistik IGT.
+- Data contoh: sebaran derivatif per wilayah dibuat deterministik dari nama wilayah (`MOCKUP_DATA.saringDerivatifWilayah`), sehingga tabel, gradasi peta, dan Detail Informasi selalu konsisten. D.I. Yogyakarta dan Gunungkidul tetap memakai data contoh lengkap.
+- **Teknis**:
+  - `petaModeDerivatif()`, `gradasiProvinsi()`/`gradasiKabupaten()`, dan `siapkanJumlahDerivatif()` di `assets/js/pages/beranda/peta.js`.
+  - `getDataByWilayah()` di `assets/js/dummy-data.js`.
+  - `terapkanTampilanRole()` di `assets/js/pages/beranda/main.js`.
+  - Keterangan role di `assets/js/core/layout.js`.
+- **Cache-busting**: `?v=20261204b`.
