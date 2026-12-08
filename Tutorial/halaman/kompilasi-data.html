@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <!-- Salinan tutorial dari kompilasi-data.html, dibuat oleh Tutorial/buat-tutorial.py. Jangan diubah manual. -->
+    <base href="../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" type="image/x-icon" href="assets/img/geoportalLogo.ico">
+    <title>Tutorial · Geoportal IGT-PR - Kompilasi Data</title>
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="assets/lib/remixicon/fonts/remixicon.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261204b">
+    <link rel="stylesheet" href="assets/css/igt-components.css?v=20261204b">
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261204b">
+    <link rel="stylesheet" href="assets/css/data-saya.css?v=20261204b">
+    <link rel="stylesheet" href="assets/css/halaman.css?v=20261204b">
+    <link rel="stylesheet" href="Tutorial/assets/tutorial.css?v=20261208c">
+</head>
+
+<body data-title="Kompilasi Data" data-halaman="kompilasi">
+    <!-- Layout bersama dirender oleh assets/js/core/layout.js -->
+    <div id="app-sidebar"></div>
+    <div id="app-header"></div>
+
+    <div class="main main-app p-3 p-lg-4">
+        <div id="app-role-banner"></div>
+
+        <div class="igt-halaman-kepala"><div>
+            <nav class="igt-breadcrumb"><a href="index.html">Dashboard</a><span>/</span><span>Data</span></nav>
+            <h4 class="igt-halaman-judul">Data Kompilasi</h4>
+        </div></div>
+        <div class="igt-card igt-crud-kartu">
+            <div class="igt-komp-alat">
+                <div class="igt-segment" role="group" id="komp-tab">
+                    <button type="button" class="igt-segment__item is-active">Renaksi</button>
+                    <button type="button" class="igt-segment__item">Service</button>
+                    <button type="button" class="igt-segment__item">Monev</button>
+                    <button type="button" class="igt-segment__item">Khusus</button>
+                </div>
+                <select id="komp-status" aria-label="Filter status"></select>
+                <div class="igt-komp-alat__cari"><input type="search" id="komp-cari" placeholder="Cari IGT..."><button type="button"><i class="ri-search-line"></i></button></div>
+                <select id="komp-tahun" aria-label="Tahun renaksi"><option>2026</option><option>2024</option><option>2023</option><option>Tanpa Tahun Renaksi</option></select>
+            </div>
+            <div id="komp-daftar"></div>
+        </div>
+
+        <div id="app-footer"></div>
+    </div>
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/dummy-data.js?v=20261204b"></script>
+    <script src="assets/js/core/layout.js?v=20261204b"></script>
+    <!-- Tutorial: skenario & role (sebelum JS halaman) -->
+    <script src="Tutorial/assets/skenario.js?v=20261208c"></script>
+    <script src="Tutorial/assets/peran.js?v=20261208c"></script>
+    <script src="assets/js/core/data-saya.js?v=20261204b"></script>
+    <script src="assets/js/core/crud.js?v=20261204b"></script>
+    <script src="assets/js/pages/data/kompilasi.js?v=20261204b"></script>
+    <!-- Tutorial: penyesuaian per role & mesin panduan -->
+    <script src="Tutorial/assets/tambahan.js?v=20261208c"></script>
+    <script src="Tutorial/assets/tutorial.js?v=20261208c"></script>
+</body>
+</html>

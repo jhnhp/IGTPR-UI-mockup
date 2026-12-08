@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tutorial interaktif mockup Geoportal IGT-PR untuk role Umum, Operator, dan Admin.">
+    <link rel="icon" type="image/x-icon" href="../assets/img/geoportalLogo.ico">
+    <title>Tutorial Geoportal IGT-PR · Pilih Role</title>
+    <link rel="stylesheet" href="../assets/lib/remixicon/fonts/remixicon.css">
+    <link rel="stylesheet" href="assets/shell.css?v=20261208c">
+</head>
+<body class="tut-hub">
+    <header class="tut-hub__atas">
+        <a class="tut-merek" href="index.html">
+            <img src="../assets/img/geoportalLogo.png" alt="" width="36" height="36">
+            <span><strong>Geoportal IGT-PR</strong><small>Tutorial mockup per role</small></span>
+        </a>
+        <a class="tut-tautan" href="../index.html"><i class="ri-external-link-line"></i> Buka mockup tanpa panduan</a>
+    </header>
+
+    <main class="tut-hub__isi">
+        <section class="tut-hub__pembuka">
+            <p class="tut-eyebrow"><i class="ri-guide-line"></i> Panduan interaktif</p>
+            <h1>Pelajari Geoportal IGT-PR sesuai role Anda</h1>
+            <p class="tut-lead">Pilih role untuk membuka mockup dengan panduan langkah demi langkah. Setiap langkah menyorot bagian layar yang dibahas
+                dan menjelaskan fungsinya, mengacu pada User Manual Pengembangan Lanjutan Geoportal IGT-PR. Anda tetap bisa mengklik dan mencoba mockup di sela-sela panduan.</p>
+        </section>
+
+        <section aria-label="Pilihan role" id="tut-role-grid"></section>
+
+        <section class="tut-hub__info">
+            <div class="tut-info-kartu">
+                <h2><i class="ri-shield-user-line"></i> Belum tahu role Anda?</h2>
+                <p>Semua pegawai ATR/BPN otomatis menjadi <strong>Umum</strong> saat pertama kali login dengan akun SSO; Anda tidak perlu didaftarkan lebih dulu.
+                    Super Admin kemudian mengubah role menjadi Admin atau Operator sesuai direktorat/kanwil/kantah yang terdeteksi dari akun SSO.</p>
+                <dl class="tut-akun">
+                    <dt>Umum</dt><dd>Melihat informasi umum dan mengajukan data derivatif, tanpa akses pengelolaan data IGT.</dd>
+                    <dt>Operator</dt><dd>Mengunggah dan mengajukan data sesuai kewenangan satuan kerjanya, lalu menunggu validasi.</dd>
+                    <dt>Admin</dt><dd>Setara Super Admin, tetapi hanya untuk data kewenangan direktorat/kanwil/kantah-nya, tanpa menu CMS.</dd>
+                    <dt class="is-luar">Super Admin</dt><dd class="is-luar">Akses penuh dan pengaturan konten sistem. Tidak dibahas di tutorial ini (User Manual Bagian IV).</dd>
+                </dl>
+            </div>
+            <div class="tut-info-kartu">
+                <h2><i class="ri-route-line"></i> Alur data IGT</h2>
+                <ol class="tut-langkah-hub">
+                    <li><span><strong>Operator</strong> mengunggah data melalui menu Kompilasi Data.</span></li>
+                    <li><span><strong>Admin/Super Admin</strong> memeriksa dan memvalidasi data hingga berstatus <em>Terkompilasi</em>.</span></li>
+                    <li><span>Data terkompilasi otomatis masuk <strong>Integrasi Data</strong> dan diperiksa 5 poin kesesuaian hingga <em>Terintegrasi</em>.</span></li>
+                    <li><span>Data terintegrasi dapat diolah menjadi <strong>Data Derivatif</strong> untuk analisis dan kebijakan.</span></li>
+                    <li><span><strong>Super Admin</strong> mengelola konten dan data acuan sistem melalui CMS.</span></li>
+                </ol>
+            </div>
+            <div class="tut-info-kartu">
+                <h2><i class="ri-login-box-line"></i> Cara masuk</h2>
+                <ol class="tut-langkah-hub">
+                    <li><span>Buka <strong>igtpr.atrbpn.go.id</strong>, lalu klik <strong>Login</strong> di halaman utama.</span></li>
+                    <li><span>Masuk dengan akun <strong>SSO Kementerian ATR/BPN</strong>, yaitu akun ASN yang sama dengan aplikasi internal lainnya.</span></li>
+                    <li><span>Setelah berhasil, Anda diarahkan ke Dashboard sesuai role akun.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <p class="tut-hub__kaki">Sumber materi: User Manual Pengembangan Lanjutan Geoportal IGT-PR (Termin II), Bagian I–III.
+            Mockup bersifat statis: tombol simpan, unggah, dan hapus hanya simulasi dan tidak mengirim data ke server.
+            Kemajuan tutorial tersimpan di peramban ini.</p>
+    </main>
+
+    <script src="assets/skenario.js?v=20261208c"></script>
+    <script src="assets/shell.js?v=20261208c"></script>
+</body>
+</html>
