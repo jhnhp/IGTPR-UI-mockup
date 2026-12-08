@@ -34,9 +34,11 @@
        Notifikasi contoh per role
     ---------------------------------------------------- */
     if (tur && tur.notifikasi) {
+        /* Struktur item sama dengan notifikasi asli (lihat templateNotifItem di layout.js) */
+        var logo = $('.dropdown-notification .avatar img').first().attr('src') || 'assets/img/geoportalLogo.png';
         $('#notif').html(tur.notifikasi.map(function(n) {
-            return '<li class="list-group-item tut-notif"><i class="' + n[0] + ' tut-notif__ikon is-' + n[1] + '"></i>'
-                + '<div><span>' + n[2] + '</span><small>' + esc(n[3]) + '</small></div></li>';
+            return '<li class="list-group-item"><div class="avatar online"><img src="' + logo + '" alt=""></div>'
+                + '<div class="list-group-body"><p>' + n[2] + '</p><span>' + esc(n[3]) + '</span></div></li>';
         }).join(''));
         $('.igt-header-badge').text(tur.notifikasi.length);
     }

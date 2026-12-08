@@ -289,20 +289,39 @@ function templateSidebar() {
         + '</div>';
 }
 
+/* Contoh isi notifikasi, mengikuti format di igtpr.atrbpn.go.id/admin:
+   [teks sebelum nama, nama user (tebal), waktu] */
+var NOTIF_CONTOH = [
+    ['Proses Pengajuan Kompilasi oleh User', 'Syavi', '2026-12-08 05:05:00'],
+    ['Proses Pengajuan Kompilasi oleh User', 'Syavi', '2026-12-08 04:58:02'],
+    ['Proses Pengajuan Kompilasi oleh User', 'Syavi', '2026-12-08 04:51:29'],
+    ['Proses Pengajuan Kompilasi oleh User', 'Syavi', '2026-12-08 04:02:11'],
+    ['Proses Pengajuan Kompilasi oleh User', 'Syavi', '2026-12-08 03:53:17']
+];
+
+/* Satu item notifikasi: logo Geoportal (avatar online), teks dengan nama tebal, waktu kecil */
+function templateNotifItem(n) {
+    return '<li class="list-group-item">'
+        + '<div class="avatar online"><img src="assets/img/geoportalLogo.png" alt=""></div>'
+        + '<div class="list-group-body"><p>' + n[0] + ' <strong>' + n[1] + '</strong></p><span>' + n[2] + '</span></div>'
+        + '</li>';
+}
+
 function templateHeader(judul) {
     var opsi = ROLE_PILIHAN.map(function(r) {
         return '<a href="#" class="igt-role-opsi" data-role="' + r[0] + '"><i class="' + r[1] + ' igt-role-opsi__ikon"></i>'
             + '<span><strong>' + r[2] + '</strong><small>' + r[3] + '</small></span><i class="ri-check-line igt-role-opsi__cek"></i></a>';
     }).join('');
+    var notif = NOTIF_CONTOH.map(templateNotifItem).join('');
     return '<div class="header-main px-3 px-lg-4">'
         + '<a id="menuSidebar" href="#" class="menu-link me-3 me-lg-4"><i class="ri-menu-2-fill"></i></a>'
         + '<div class="me-auto d-flex align-items-center"><h4 class="igt-header-judul mb-0 fw-bold text-dark d-none d-md-block">' + judul + '</h4></div>'
         + '<div class="dropdown dropdown-notification ms-3 ms-xl-4 position-relative">'
         + '<a href="#" class="dropdown-link position-relative" data-bs-toggle="dropdown" data-bs-auto-close="outside">'
-        + '<i class="ri-notification-3-line igt-header-ikon"></i><span class="badge bg-primary rounded-pill position-absolute igt-header-badge">10</span></a>'
-        + '<div class="dropdown-menu dropdown-menu-end mt-2">'
-        + '<div class="dropdown-menu-header p-3 border-bottom"><h6 class="dropdown-menu-title mb-0 fw-bold">Notifikasi</h6></div>'
-        + '<ul class="list-group list-group-flush" id="notif"><li class="list-group-item p-3 text-muted small">10 notifikasi baru pada sistem.</li></ul>'
+        + '<i class="ri-notification-3-line igt-header-ikon"></i><span class="badge bg-primary rounded-pill position-absolute igt-header-badge" id="notif-badge">' + NOTIF_CONTOH.length + '</span></a>'
+        + '<div class="dropdown-menu dropdown-menu-end mt-10-f me--10-f">'
+        + '<div class="dropdown-menu-header"><h6 class="dropdown-menu-title">Notifications</h6></div>'
+        + '<ul class="list-group" id="notif">' + notif + '</ul>'
         + '</div></div>'
         + '<div class="dropdown dropdown-profile ms-3 ms-xl-4">'
         + '<a href="#" class="dropdown-link" data-bs-toggle="dropdown" data-bs-auto-close="outside"><div class="avatar online"><img id="topbar-user-avatar" src="assets/img/profile.png" alt="Avatar"></div></a>'
