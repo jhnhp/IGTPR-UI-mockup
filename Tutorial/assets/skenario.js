@@ -25,7 +25,7 @@
 // Halaman mockup yang disalin ke Tutorial/halaman/ (lihat Tutorial/buat-tutorial.py)
 var TUTORIAL_HALAMAN = [
     'index.html', 'kompilasi-data.html', 'integrasi-data.html', 'self-assessment.html',
-    'unggah-derivatif.html', 'list-data-derivatif.html', 'verifikasi-derivatif.html'
+    'unggah-derivatif.html', 'list-data-derivatif.html', 'verifikasi-derivatif.html', 'peta-igt.html'
 ];
 
 /* ----------------------------------------------------
@@ -166,6 +166,102 @@ function langkahNotifikasi() {
         isi: TUT_TEKS.notifikasi, sebelum: function() { tutBukaDropdown('.dropdown-notification'); } };
 }
 
+// Peta IGT (mockup Layanan Peta, peta-igt.html). Analysis & Geoprocessing sengaja tidak dibahas.
+function tutPeta(nama) {
+    var arg = [].slice.call(arguments, 1);
+    return function() {
+        if (!window.PetaIgt) return;
+        PetaIgt.tutupSemua();
+        if (nama) PetaIgt[nama].apply(null, arg);
+    };
+}
+function langkahPetaIgt(dari) {
+    var h = 'peta-igt.html';
+    return [
+        langkahMenu(dari, h, 'Buka Peta IGT',
+            '<p><strong>Peta IGT</strong> membuka Layanan Peta Geoportal IGT-PR: tempat menampilkan, menelusuri, dan membandingkan data IGT langsung di peta.</p>'
+            + '<p class="tut-kecil">Di aplikasi asli, menu ini membuka <strong>igtpr.atrbpn.go.id/layanan</strong> di tab baru. Di tutorial, yang dibuka adalah tiruannya.</p>'),
+        { h: h, t: '#pm-header > div:first', pos: 'bawah', sebelum: tutPeta(), j: 'Layanan Peta IGT-PR',
+            isi: '<p>Halaman ini memakai akun SSO yang sama dengan Dashboard, jadi Anda tidak perlu login lagi.</p>'
+                + '<p>Tautan <strong>Dashboard</strong> di header membawa Anda kembali ke halaman pengelolaan data.</p>' },
+        { h: h, t: '#pm-cari-wrap', pos: 'kiri', sebelum: tutPeta(), j: 'Cari lokasi',
+            isi: '<p>Ketik nama provinsi, kabupaten/kota, desa, atau dusun di kolom <strong>Cari lokasi</strong>, lalu pilih salah satu saran. Peta langsung diperbesar ke lokasi itu dan diberi penanda.</p>'
+                + '<p class="tut-kecil">Di mockup, pencarian terbatas pada nama provinsi dan kabupaten/kota. Coba ketik “Sleman”.</p>' },
+        { h: h, t: ['#pm-btn-filter', '#pm-filter-panel'], pos: 'kiri', sebelum: tutPeta('bukaFilter'), j: 'Filter Wilayah Administrasi',
+            isi: '<p>Klik ikon di kiri kolom pencarian untuk membuka filter. Pilih <strong>Provinsi</strong> lalu <strong>Kota/Kabupaten</strong> (opsional), kemudian klik <strong>Terapkan Filter</strong>.</p>'
+                + '<p>Peta diperbesar ke wilayah itu dan layer hanya menampilkan data di dalamnya. <strong>Reset Filter</strong> mengembalikan tampilan seluruh Indonesia.</p>' },
+        { h: h, t: '#pm-layer', pos: 'kanan', sebelum: tutPeta('aturLayerMgmt', true), j: 'Layer Management',
+            isi: '<p>Daftar layer yang sedang tampil di peta, dikelompokkan per kategori (<strong>IGT Pertanahan</strong>, <strong>IGT Tata Ruang</strong>, dan seterusnya). '
+                + 'Angka di samping nama kategori menunjukkan jumlah layernya; klik judul kategori untuk melipat atau membukanya.</p>'
+                + '<ul class="tut-daftar"><li><strong>Filter Layer</strong> menyaring daftar berdasarkan nama.</li>'
+                + '<li>Tombol di kanan atas panel menyembunyikan Layer Management. Buka lagi lewat ikon layer di sebelah panel.</li></ul>' },
+        { h: h, t: '#pm-layer-daftar .pm-item:first', pos: 'kanan', sebelum: tutPeta('aturLayerMgmt', true), j: 'Mengatur satu layer',
+            isi: '<ul class="tut-daftar">'
+                + '<li><strong>Panah atas/bawah</strong> di kiri mengubah urutan layer. Layer paling atas di daftar tampil paling atas di peta.</li>'
+                + '<li><strong>Ikon gaya</strong> membuka pengaturan tampilan layer.</li>'
+                + '<li><strong>Ikon mata</strong> menyembunyikan atau menampilkan layer tanpa menghapusnya.</li>'
+                + '<li><strong>Ikon titik tiga (⋮)</strong> membuka menu layer.</li></ul>' },
+        { h: h, t: ['#pm-layer-daftar .pm-item:first [data-menu]', '#pm-pop-layer'], pos: 'kanan', sebelum: tutPeta('bukaMenuLayer'), j: 'Menu layer',
+            isi: '<ul class="tut-daftar">'
+                + '<li><strong>Zoom to Fit</strong>: memperbesar peta ke seluruh cakupan data layer.</li>'
+                + '<li><strong>View Data Table</strong>: membuka tabel atribut layer.</li>'
+                + '<li><strong>Lihat Metadata</strong>: menampilkan keterangan data, seperti penanggung jawab dan tahun pemutakhiran.</li>'
+                + '<li><strong>Delete Data Layer</strong>: mengeluarkan layer dari peta. Data aslinya tidak terhapus dan dapat ditambahkan lagi dari katalog.</li></ul>' },
+        { h: h, t: '#pm-tabel', pos: 'kanan', sebelum: tutPeta('bukaTabel'), j: 'Data Table',
+            isi: '<p>Tabel atribut layer. Setiap layer di peta punya tab sendiri di bagian atas.</p><ul class="tut-daftar">'
+                + '<li><strong>Tampilkan Semua</strong> memunculkan seluruh kolom atribut.</li>'
+                + '<li><strong>Filter</strong> menyaring baris berdasarkan kolom dan nilai.</li>'
+                + '<li>Centang baris untuk menyorot objeknya di peta. Jumlahnya tampil di bawah tabel, misalnya “2 dari 39 terpilih”.</li>'
+                + '<li>Ikon di kanan atas memperbesar tabel.</li></ul>' },
+        { h: h, t: '#pm-btn-katalog', pos: 'kanan', klik: true, sebelum: tutPeta('aturLayerMgmt', true), j: 'Data Catalogue',
+            isi: '<p>Klik <strong>Data Catalogue</strong> untuk memilih data IGT yang ingin ditampilkan di peta.</p>' },
+        { h: h, t: '#pm-katalog-kategori', pos: 'kanan', sebelum: tutPeta('bukaKatalog'), j: 'Katalog Data',
+            isi: '<p>Katalog berisi data IGT yang tersedia sesuai kewenangan satuan kerja Anda.</p><ul class="tut-daftar">'
+                + '<li>Kolom kiri memuat <strong>kategori</strong> beserta jumlah datanya.</li>'
+                + '<li>Di atas daftar ada pilihan <strong>urutan</strong> dan kolom <strong>pencarian</strong> nama IGT atau ditjen.</li>'
+                + '<li>Tombol <strong>Semua / Basis bidang / Basis kawasan</strong> menyaring daftar menurut basis datanya.</li>'
+                + '<li>Data dikelompokkan per ditjen penanggung jawab.</li></ul>' },
+        { h: h, t: function() {
+                var $k = $('.mk-kartu').filter(function() { return $.trim($(this).find('.mk-nama').text()) === 'Pemanfaatan Tanah'; });
+                return $k.length && !$k.hasClass('di-peta') ? $k : $('.mk-kartu:not(.di-peta)').first();
+            }, pos: 'bawah', klik: true, sebelum: tutPeta('bukaKatalog'), j: 'Tambahkan pada Peta',
+            isi: '<p>Klik <strong>Tambahkan pada Peta</strong> untuk menampilkan data ini. Tombolnya berubah menjadi <strong>Hapus dari Peta</strong>, dan layernya muncul di Layer Management.</p>'
+                + '<p class="tut-kecil">Data berbasis bidang baru tampil saat peta diperbesar hingga tingkat zoom 14.</p>' },
+        { h: h, t: ['#pm-btn-legend', '#mkLegend'], pos: 'kanan',
+            sebelum: function() { tutPeta('pastikanLayer', 'Pemanfaatan Tanah')(); PetaIgt.aturLegend(true); }, j: 'Legend',
+            isi: '<p>Ikon di samping Layer Management membuka <strong>Legend</strong>: arti warna dan simbol setiap layer yang tampil.</p>'
+                + '<p class="tut-kecil">Klik nama layer untuk melipat kelasnya. Layer dengan banyak kelas dilengkapi kolom pencarian.</p>' },
+        { h: h, t: ['#pm-btn-aoi', '#pm-pop-aoi'], pos: 'kanan', sebelum: tutPeta('bukaPop', 'pm-btn-aoi'), j: 'Create AOI',
+            isi: '<p>AOI (<em>Area of Interest</em>) adalah area milik Anda yang ditampilkan sebagai overlay di atas peta, misalnya batas lokasi kegiatan.</p><ul class="tut-daftar">'
+                + '<li><strong>Upload AOI</strong>: unggah Shapefile (ZIP), GeoJSON, atau GeoPackage.</li>'
+                + '<li><strong>Digitasi AOI</strong>: gambar area langsung di peta.</li></ul>'
+                + '<p class="tut-kecil">Overlay hanya tampil di browser Anda dan tidak dikirim ke server.</p>' },
+        { h: h, t: '#pm-aoi-upload', pos: 'atas', sebelum: tutPeta('mulaiAlat', 'upload'), j: 'Upload AOI',
+            isi: '<p>Klik area unggah atau tarik berkas ke sana. Format yang didukung:</p><ul class="tut-daftar">'
+                + '<li><strong>Shapefile</strong>: satu berkas .zip, atau .shp + .dbf + .prj dipilih sekaligus.</li>'
+                + '<li><strong>GeoJSON</strong> (.geojson/.json) atau <strong>GeoPackage</strong> (.gpkg).</li></ul>'
+                + '<p>Setelah diunggah, area tampil di peta dan masuk grup <strong>Overlay</strong> pada Layer Management dengan nama berkasnya. '
+                + 'Dari sana overlay dapat disembunyikan, di-zoom, atau dihapus lewat menu ⋮.</p>'
+                + '<p class="tut-kecil">Di mockup, isi berkas tidak dibaca: yang tampil adalah area contoh di tengah peta.</p>' },
+        { h: h, t: '#pm-aoi-digitasi', pos: 'atas', sebelum: function() { tutPeta('mulaiAlat', 'digitasi')(); PetaIgt.contohGambar(); }, j: 'Digitasi AOI',
+            isi: '<p>Klik peta untuk menambah titik (minimal 3). Klik titik yang sudah ada untuk menghapusnya. Beri nama, lalu klik <strong>Simpan Overlay</strong>: '
+                + 'area tersimpan di grup <strong>Overlay</strong> pada Layer Management.</p><p class="tut-kecil">Contoh area sudah digambar. Tekan <kbd>Esc</kbd> untuk menyembunyikan panduan dan mencoba sendiri.</p>' },
+        { h: h, t: ['#pm-btn-ukur', '#pm-pop-ukur'], pos: 'kanan', sebelum: tutPeta('bukaPop', 'pm-btn-ukur'), j: 'Pengukuran',
+            isi: '<ul class="tut-daftar"><li><strong>Panjang</strong>: klik titik-titik di peta untuk mengukur panjang garis.</li>'
+                + '<li><strong>Luas</strong>: gambar area untuk mengukur luasnya.</li></ul>'
+                + '<p>Hasilnya tampil di panel bawah, dengan pilihan satuan (meter, kilometer, hektar). Klik <strong>Reset</strong> untuk mengukur ulang.</p>' },
+        { h: h, t: ['#pm-btn-basemap', '#pm-pop-basemap'], pos: 'kiri', sebelum: tutPeta('bukaPop', 'pm-btn-basemap'), j: 'Change Basemap',
+            isi: '<p>Ganti peta dasar sesuai kebutuhan: <strong>Light</strong>, <strong>Liberty</strong>, <strong>Dark</strong>, <strong>Satellite</strong> (citra satelit), '
+                + '<strong>Peta Dasar WMS</strong>, atau <strong>Peta Dasar TMI</strong>. Layer data tetap tampil saat basemap diganti.</p>' },
+        { h: h, t: '#pm-kontrol', pos: 'atas', sebelum: tutPeta(), j: 'Kontrol peta',
+            isi: '<ul class="tut-daftar"><li>Tombol kiri menampilkan <strong>seluruh Indonesia</strong>; tombol berikutnya ke <strong>lokasi Anda</strong>.</li>'
+                + '<li>Kotak angka menunjukkan <strong>tingkat zoom</strong>; perkecil atau perbesar dengan tombol <strong>−</strong> dan <strong>+</strong>.</li>'
+                + '<li>Di kiri bawah, ikon kompas mengembalikan arah peta ke utara, dan <strong>Lat/Long</strong> menunjukkan koordinat posisi kursor.</li></ul>' },
+        { h: h, t: '#pm-dashboard', pos: 'bawah', klik: true, sebelum: tutPeta(), j: 'Kembali ke Dashboard',
+            isi: '<p>Klik <strong>Dashboard</strong> untuk kembali ke halaman pengelolaan data.</p>' }
+    ];
+}
+
 // Pengajuan data derivatif (Umum & Operator): daftar, form, dan pengiriman
 function langkahPengajuanDerivatif(lengkap) {
     var h = 'unggah-derivatif.html';
@@ -235,7 +331,7 @@ var TUT_UMUM = [
         { h: 'index.html', t: '#sidebarMenu', pos: 'kanan', sebelum: tutBukaSidebar, sesudah: tutTutupSidebar, j: 'Menu untuk role Umum',
             isi: '<ul class="tut-daftar">'
                 + '<li><strong>Dashboard</strong>: peta sebaran, Data Saya, dan Statistik Derivatif.</li>'
-                + '<li><strong>Peta IGT</strong>: membuka Layanan Peta Geoportal di tab baru.</li>'
+                + '<li><strong>Peta IGT</strong>: Layanan Peta untuk menampilkan dan menelusuri data IGT (dibuka di tab baru).</li>'
                 + '<li><strong>Self Assessment</strong>: menilai sendiri kualitas data IGT.</li>'
                 + '<li><strong>Unggah Data Derivatif</strong>: mengajukan data derivatif dan memantau statusnya.</li></ul>'
                 + '<p class="tut-kecil">Menu pengelolaan data (Kompilasi, Integrasi, Verifikasi) tidak tampil karena bukan kewenangan role Umum.</p>' }
@@ -256,6 +352,7 @@ var TUT_UMUM = [
             sebelum: function() { tutBukaDropdown('.dropdown-profile'); },
             isi: '<p>Klik foto profil untuk melihat nama dan role akun, serta tombol <strong>Log Out</strong> untuk keluar dari Geoportal.</p>' }
     ] },
+    { judul: 'Peta IGT', langkah: langkahPetaIgt('index.html') },
     { judul: 'Unggah Data Derivatif', langkah: [
         langkahMenu('index.html', 'unggah-derivatif.html', 'Buka menu Unggah Data Derivatif',
             '<p>Data derivatif adalah data turunan hasil pengolahan atau analisis lanjut terhadap data IGT, misalnya kawasan rawan bencana atau sebaran lahan tertentu. '
@@ -264,6 +361,7 @@ var TUT_UMUM = [
     { judul: 'Selesai', langkah: [
         { h: 'unggah-derivatif.html', lebar: true, j: 'Tutorial selesai',
             isi: tutAkhir(['Membaca peta sebaran dan Statistik Derivatif di Dashboard.', 'Memantau status pengajuan lewat kartu Data Saya dan notifikasi.',
+                'Menampilkan data IGT di Peta IGT: Data Catalogue, Legend, AOI, dan pengukuran.',
                 'Mengajukan data derivatif beserta pemetaan atributnya.']) }
     ] }
 ];
@@ -282,7 +380,7 @@ var TUT_OPERATOR = [
                 + '<li><strong>Dashboard</strong>: peta, Data Saya, Statistik IGT, dan Statistik Derivatif.</li>'
                 + '<li><strong>Kompilasi Data</strong>: mengunggah data IGT dan memantau verifikasinya.</li>'
                 + '<li><strong>Integrasi Data</strong>: memantau pemeriksaan integrasi dan mengunduh data terintegrasi.</li>'
-                + '<li><strong>Peta IGT</strong>: membuka Layanan Peta di tab baru.</li>'
+                + '<li><strong>Peta IGT</strong>: Layanan Peta untuk menampilkan dan menelusuri data IGT (dibuka di tab baru).</li>'
                 + '<li><strong>Self Assessment</strong>: menilai sendiri kualitas data.</li>'
                 + '<li><strong>Unggah Data Derivatif</strong>: mengajukan data derivatif.</li></ul>' }
     ] },
@@ -387,14 +485,16 @@ var TUT_OPERATOR = [
         { h: 'integrasi-data.html', modal: 'riwayat', buka: function() { tutKlikAksi('Bidang Tanah', 'Terintegrasi', 'riwayat'); }, t: '#crud-modal .igt-riwayat', j: 'Riwayat Integrasi',
             isi: '<p>Riwayat mencatat setiap tahap data, dari diunggah sampai diproses Admin. Dari sini pula Berita Acara yang sudah ditandatangani dapat diunduh.</p>' }
     ] },
+    { judul: 'Peta IGT', langkah: langkahPetaIgt('integrasi-data.html') },
     { judul: 'Data Derivatif', langkah: [
-        langkahMenu('integrasi-data.html', 'unggah-derivatif.html', 'Buka Unggah Data Derivatif',
+        langkahMenu('index.html', 'unggah-derivatif.html', 'Buka Unggah Data Derivatif',
             '<p>Sebagai Operator, Anda dapat mengajukan data derivatif untuk diverifikasi Admin/Super Admin, serta melihat data derivatif yang sudah disetujui.</p>')
     ].concat(langkahPengajuanDerivatif(false)) },
     { judul: 'Selesai', langkah: [
         { h: 'unggah-derivatif.html', lebar: true, j: 'Tutorial selesai',
             isi: tutAkhir(['Memantau data lewat Dashboard, Data Saya, dan notifikasi.', 'Mengunggah data IGT melalui Kompilasi Data, dari Jenis IGT sampai Simpan Data.',
-                'Menindaklanjuti data berstatus Revisi Perbaikan.', 'Mengunduh data dan Berita Acara dari Integrasi Data.', 'Mengajukan data derivatif.']) }
+                'Menindaklanjuti data berstatus Revisi Perbaikan.', 'Mengunduh data dan Berita Acara dari Integrasi Data.',
+                'Menampilkan data IGT di Peta IGT: Data Catalogue, Legend, AOI, dan pengukuran.', 'Mengajukan data derivatif.']) }
     ] }
 ];
 

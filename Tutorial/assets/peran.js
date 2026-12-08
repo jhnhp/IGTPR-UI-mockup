@@ -17,6 +17,9 @@
     currentActiveRole = peran;
     $('.igt-role-opsi').removeClass('is-active').filter('[data-role="' + peran + '"]').addClass('is-active');
     renderSidebarNav(peran);
+    // Di tutorial, menu Peta IGT membuka mockup Layanan Peta (aplikasi asli: tab baru)
+    $('a.igt-nav__item').filter(function() { return $(this).attr('href') === URL_PETA_IGT; })
+        .attr('href', 'peta-igt.html').removeAttr('target rel').find('.igt-nav__luar').remove();
     updateSidebarProfile(peran);
     updateRoleAlertBanner(peran);
     // Selesaikan animasi banner agar posisi sorotan langkah pertama tidak bergeser

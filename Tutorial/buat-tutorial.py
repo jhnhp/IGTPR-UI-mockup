@@ -21,11 +21,14 @@ import re
 TUTORIAL = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TUTORIAL)
 KELUARAN = os.path.join(TUTORIAL, 'halaman')
-VERSI = '20261208f'  # cache-busting aset tutorial (naikkan bila CSS/JS tutorial berubah)
+VERSI = '20261208h'  # cache-busting aset tutorial (naikkan bila CSS/JS tutorial berubah)
 
 # Halaman yang dapat dibuka role non-superadmin (samakan dengan TUTORIAL_HALAMAN di assets/skenario.js)
 HALAMAN = ['index.html', 'kompilasi-data.html', 'integrasi-data.html', 'self-assessment.html',
-           'unggah-derivatif.html', 'list-data-derivatif.html', 'verifikasi-derivatif.html']
+           'unggah-derivatif.html', 'list-data-derivatif.html', 'verifikasi-derivatif.html', 'peta-igt.html']
+
+# Halaman tanpa layout bersama (sidebar/header): hanya skenario.js + tutorial.js yang disisipkan
+HALAMAN_MANDIRI = ['peta-igt.html']
 
 # (kunci = nama berkas, judul, lencana) - samakan dengan TUTORIAL_TUR di assets/skenario.js
 ROLE = [
@@ -56,8 +59,25 @@ def salin_halaman(nama):
     html, n = re.subn(r'<title>(.*?)</title>', r'<title>Tutorial · \1</title>', html, count=1)
     if n != 1:
         raise SystemExit('Judul tidak ditemukan di %s' % nama)
+    if nama in HALAMAN_MANDIRI:
+        # Kartu tutorial memakai ikon Remix Icon, yang tidak dimuat halaman ini
+        html = ganti_sekali(html, '</head>',
+                            '    <link rel="stylesheet" href="assets/lib/remixicon/fonts/remixicon.css">\n</head>', nama)
     html = ganti_sekali(html, '</head>',
                         '    <link rel="stylesheet" href="Tutorial/assets/tutorial.css?v=%s">\n</head>' % VERSI, nama)
+    if nama in HALAMAN_MANDIRI:
+        # skenario.js sebelum JS halaman (JS halaman membaca role dari TUTORIAL_TUR)
+        html, n = re.subn(r'(\n(\s*)<script src="assets/js/pages/)',
+                          r'\n\2<!-- Tutorial: skenario (sebelum JS halaman) -->'
+                          r'\n\2<script src="Tutorial/assets/skenario.js?v=%s"></script>\1' % VERSI, html, count=1)
+        if n != 1:
+            raise SystemExit('Script halaman tidak ditemukan di %s' % nama)
+        html = ganti_sekali(html, '</body>',
+                            '<!-- Tutorial: mesin panduan -->\n'
+                            '<script src="Tutorial/assets/tutorial.js?v=%s"></script>\n</body>' % VERSI, nama)
+        with open(os.path.join(KELUARAN, nama), 'w', encoding='utf-8') as f:
+            f.write(html)
+        return
     html, n = re.subn(r'(<script src="assets/js/core/layout\.js[^"]*"></script>)',
                       r'\1\n    <!-- Tutorial: skenario & role (sebelum JS halaman) -->'
                       r'\n    <script src="Tutorial/assets/skenario.js?v=%s"></script>'
