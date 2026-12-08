@@ -87,6 +87,7 @@ function tutContoh(kunci) {
 ---------------------------------------------------- */
 var TUT_TEKS = {
     tombol: '<p class="tut-kecil">Pindah langkah dengan tombol <strong>Lanjut</strong> atau tombol panah <kbd>&larr;</kbd> <kbd>&rarr;</kbd>. '
+        + 'Sudah paham? Klik <strong>Lewati tutorial</strong> untuk mengakhiri panduan dan langsung memakai mockup. '
         + 'Tekan <kbd>Esc</kbd> untuk menyembunyikan panduan sementara dan mencoba mockup sendiri.</p>',
     caraMasuk: '<ol class="tut-daftar-angka">'
         + '<li>Buka <strong>igtpr.atrbpn.go.id</strong>, lalu klik <strong>Login</strong> di halaman utama.</li>'
@@ -231,10 +232,6 @@ var TUT_UMUM = [
                 + 'untuk mengelola data Informasi Geospasial Tematik (IGT) Pertanahan dan Ruang, dari pengumpulan dan pemeriksaan berjenjang hingga data turunan (derivatif).</p>'
                 + '<div class="tut-catatan"><strong>Semua pegawai ATR/BPN otomatis menjadi “Umum” saat pertama kali login.</strong> Jika pekerjaan Anda perlu mengunggah atau memverifikasi data IGT, '
                 + 'minta Super Admin atau Admin di satuan kerja Anda mengubah role akun menjadi Operator atau Admin.</div>' + TUT_TEKS.tombol },
-        { h: 'index.html', j: 'Cara masuk', isi: TUT_TEKS.caraMasuk },
-        { h: 'index.html', t: '#igt-role-alert-bar', pos: 'bawah', j: 'Penanda role aktif',
-            isi: '<p>Bilah ini menunjukkan role akun yang sedang dipakai dan cakupan datanya. Sebagai Umum, Anda melihat <strong>data milik sendiri</strong>: '
-                + 'status pengajuan data derivatif Anda, sebaran derivatif, dan statistik derivatif.</p>' },
         { h: 'index.html', t: '#sidebarMenu', pos: 'kanan', sebelum: tutBukaSidebar, sesudah: tutTutupSidebar, j: 'Menu untuk role Umum',
             isi: '<ul class="tut-daftar">'
                 + '<li><strong>Dashboard</strong>: peta sebaran, Data Saya, dan Statistik Derivatif.</li>'
@@ -264,14 +261,10 @@ var TUT_UMUM = [
             '<p>Data derivatif adalah data turunan hasil pengolahan atau analisis lanjut terhadap data IGT, misalnya kawasan rawan bencana atau sebaran lahan tertentu. '
             + 'Sebagai Umum, Anda dapat <strong>mengajukan</strong> data derivatif untuk diverifikasi Admin/Super Admin, serta melihat data derivatif yang sudah disetujui.</p>')
     ].concat(langkahPengajuanDerivatif(true)) },
-    { judul: 'Self Assessment', langkah: [
-        langkahMenu('unggah-derivatif.html', 'self-assessment.html', 'Buka Self Assessment',
-            '<p>Self Assessment membantu Anda menilai sendiri kualitas data IGT sebelum data itu diajukan oleh satuan kerja Anda.</p>')
-    ].concat(langkahSelfAssessment(true)) },
     { judul: 'Selesai', langkah: [
-        { h: 'self-assessment.html', lebar: true, j: 'Tutorial selesai',
+        { h: 'unggah-derivatif.html', lebar: true, j: 'Tutorial selesai',
             isi: tutAkhir(['Membaca peta sebaran dan Statistik Derivatif di Dashboard.', 'Memantau status pengajuan lewat kartu Data Saya dan notifikasi.',
-                'Mengajukan data derivatif beserta pemetaan atributnya.', 'Menilai kualitas data dengan Self Assessment.']) }
+                'Mengajukan data derivatif beserta pemetaan atributnya.']) }
     ] }
 ];
 
@@ -284,9 +277,6 @@ var TUT_OPERATOR = [
             isi: '<p>Panduan ini untuk role <strong>Operator</strong>. Tugas Anda: mengunggah dan mengajukan data IGT sesuai kewenangan direktorat/kanwil/kantah Anda, '
                 + 'lalu memantau hasil validasi dari Admin/Super Admin. Anda juga dapat mengajukan data derivatif.</p>' + TUT_TEKS.tombol },
         { h: 'index.html', lebar: true, j: 'Alur data IGT', isi: '<p>Gambaran alur sebelum masuk ke menu. Peran Anda ada di tahap yang ditandai.</p>' + TUT_TEKS.alur('operator') },
-        { h: 'index.html', j: 'Cara masuk', isi: TUT_TEKS.caraMasuk },
-        { h: 'index.html', t: '#igt-role-alert-bar', pos: 'bawah', j: 'Penanda role aktif',
-            isi: '<p>Bilah ini menandai role yang sedang dipakai. Dashboard Operator hanya menampilkan ringkasan data sesuai kewenangan akun Anda.</p>' },
         { h: 'index.html', t: '#sidebarMenu', pos: 'kanan', sebelum: tutBukaSidebar, sesudah: tutTutupSidebar, j: 'Menu untuk Operator',
             isi: '<ul class="tut-daftar">'
                 + '<li><strong>Dashboard</strong>: peta, Data Saya, Statistik IGT, dan Statistik Derivatif.</li>'
@@ -401,14 +391,10 @@ var TUT_OPERATOR = [
         langkahMenu('integrasi-data.html', 'unggah-derivatif.html', 'Buka Unggah Data Derivatif',
             '<p>Sebagai Operator, Anda dapat mengajukan data derivatif untuk diverifikasi Admin/Super Admin, serta melihat data derivatif yang sudah disetujui.</p>')
     ].concat(langkahPengajuanDerivatif(false)) },
-    { judul: 'Self Assessment', langkah: [
-        langkahMenu('unggah-derivatif.html', 'self-assessment.html', 'Buka Self Assessment',
-            '<p>Gunakan Self Assessment untuk menguji kualitas data secara mandiri sebelum diunggah melalui Kompilasi Data.</p>')
-    ].concat(langkahSelfAssessment(false)) },
     { judul: 'Selesai', langkah: [
-        { h: 'self-assessment.html', lebar: true, j: 'Tutorial selesai',
+        { h: 'unggah-derivatif.html', lebar: true, j: 'Tutorial selesai',
             isi: tutAkhir(['Memantau data lewat Dashboard, Data Saya, dan notifikasi.', 'Mengunggah data IGT melalui Kompilasi Data, dari Jenis IGT sampai Simpan Data.',
-                'Menindaklanjuti data berstatus Revisi Perbaikan.', 'Mengunduh data dan Berita Acara dari Integrasi Data.', 'Mengajukan data derivatif dan menjalankan Self Assessment.']) }
+                'Menindaklanjuti data berstatus Revisi Perbaikan.', 'Mengunduh data dan Berita Acara dari Integrasi Data.', 'Mengajukan data derivatif.']) }
     ] }
 ];
 

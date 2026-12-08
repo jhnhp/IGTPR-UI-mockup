@@ -237,6 +237,22 @@
 
 .tut-kartu__baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .tut-kartu__hitung { font-size: 12px; color: var(--tut-redup); font-variant-numeric: tabular-nums; }
+.tut-kartu__kiri { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tut-lewati {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--tut-redup);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.tut-lewati:hover { color: var(--tut-teks); text-decoration: underline; }
+.tut-lewati:focus-visible { outline: 2px solid var(--tut-aksen); outline-offset: 2px; border-radius: 4px; }
+.tut-lewati i { font-size: 14px; }
 .tut-kartu__tombol { display: flex; gap: 8px; margin-left: auto; }
 
 .tut-tombol {

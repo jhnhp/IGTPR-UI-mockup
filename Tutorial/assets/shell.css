@@ -141,34 +141,6 @@ a { color: var(--tut-biru); }
 .tut-role__progres { height: 4px; border-radius: 4px; background: #eef2f7; overflow: hidden; }
 .tut-role__progres span { display: block; height: 100%; background: var(--warna); border-radius: 4px; }
 
-.tut-hub__info { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 36px; }
-.tut-info-kartu { padding: 22px; border: 1px solid var(--tut-garis); border-radius: 14px; background: #fff; }
-.tut-info-kartu h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 16px; }
-.tut-info-kartu h2 i { color: var(--tut-biru); font-size: 20px; }
-.tut-info-kartu p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: #475569; }
-
-.tut-akun { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 0; font-size: 13px; line-height: 1.5; }
-.tut-akun dt { font-weight: 700; }
-.tut-akun dd { margin: 0; color: #475569; }
-.tut-akun .is-luar { color: #94a3b8; }
-
-.tut-langkah-hub { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: langkah; }
-.tut-langkah-hub li { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #475569; counter-increment: langkah; }
-.tut-langkah-hub li::before {
-    content: counter(langkah);
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #eef2f7;
-    color: var(--tut-navy);
-    font-size: 12px;
-    font-weight: 700;
-}
-.tut-langkah-hub strong { color: var(--tut-teks); }
-
 .tut-hub__kaki { margin: 32px 0 0; font-size: 12.5px; color: var(--tut-redup); line-height: 1.6; }
 
 /* ================= Berkas per role ================= */

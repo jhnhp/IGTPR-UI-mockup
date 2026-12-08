@@ -247,7 +247,9 @@
             + '<div class="tut-kartu__kaki">'
             + '<div class="tut-kartu__progres" aria-hidden="true"><span style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></span></div>'
             + '<div class="tut-kartu__baris">'
-            + '<span class="tut-kartu__hitung">Langkah ' + (i + 1) + ' / ' + n + '</span>'
+            + '<div class="tut-kartu__kiri"><span class="tut-kartu__hitung">Langkah ' + (i + 1) + ' / ' + n + '</span>'
+            + (!akhir ? '<button type="button" class="tut-lewati" data-tut="lewati" title="Akhiri tutorial dan gunakan mockup secara bebas">Lewati tutorial <i class="ri-skip-forward-line"></i></button>' : '')
+            + '</div>'
             + '<div class="tut-kartu__tombol">'
             + (i > 0 ? '<button type="button" class="tut-tombol" data-tut="mundur"><i class="ri-arrow-left-line"></i> Sebelumnya</button>' : '')
             + '<button type="button" class="tut-tombol tut-tombol--utama" data-tut="' + (akhir ? 'selesai' : 'maju') + '">' + tombolUtama + '</button>'
@@ -410,6 +412,16 @@
         keLangkah(idx - 1);
     }
 
+    // Pengguna merasa sudah paham: akhiri tutorial (dianggap selesai), mockup bebas dipakai
+    function lewatiTutorial() {
+        token++;
+        if (aktif) jalankan(aktif.sesudah);
+        aktif = null;
+        sembunyikanLapisan();
+        kirimInduk({ tipe: 'lewati', idx: idx, total: daftar.length, halaman: halamanIni });
+        tampilkanPil('<i class="ri-skip-forward-line"></i> Tutorial dilewati &middot; <u>Mulai dari awal</u>', function() { keLangkah(0); });
+    }
+
     function selesai() {
         token++;
         if (aktif) jalankan(aktif.sesudah);
@@ -522,6 +534,7 @@
         else if (aksi === 'mundur') mundur();
         else if (aksi === 'selesai') selesai();
         else if (aksi === 'tutup') sembunyikan();
+        else if (aksi === 'lewati') lewatiTutorial();
         else if (aksi === 'ulang') keLangkah(0);
     });
 

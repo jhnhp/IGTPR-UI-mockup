@@ -12,9 +12,8 @@
     var KUNCI_PROGRES = 'igtpr-tutorial-progres';
     var TUR = window.TUTORIAL_TUR || {};
     var GRUP = [
-        { judul: 'Umum & Operator', sub: 'Pengguna tanpa penugasan khusus dan pengunggah data.', tur: ['umum', 'operator'] },
-        { judul: 'Admin', sub: 'Fungsi Admin sama untuk semua satuan kerja; yang berbeda hanya cakupan datanya. Pilih contoh yang paling mirip dengan akun Anda.',
-            tur: ['admin-direktorat', 'admin-kanwil', 'admin-kantah'] }
+        { judul: 'Umum & Operator', sub: 'Pengguna tanpa penugasan khusus dan pengunggah data.', tur: ['umum', 'operator'] }
+        // Tutorial Admin (admin-direktorat/kanwil/kantah.html) tetap ada, tetapi tidak ditampilkan di halaman ini
     ];
 
     function esc(v) {
@@ -61,7 +60,8 @@
                     var p = progres[kunci];
                     var status = 'Mulai tutorial';
                     var lebar = 0;
-                    if (p && p.selesai) { status = 'Ulangi tutorial'; lebar = 100; }
+                    if (p && p.dilewati) { status = 'Dilewati · Mulai tutorial'; }
+                    else if (p && p.selesai) { status = 'Ulangi tutorial'; lebar = 100; }
                     else if (p && p.idx > 0) { status = 'Lanjutkan langkah ' + (p.idx + 1); lebar = (p.idx + 1) / total * 100; }
                     return '<a class="tut-role is-' + tur.warna + '" href="' + kunci + '.html">'
                         + '<div class="tut-role__kepala"><span class="tut-role__ikon"><i class="' + tur.ikon + '"></i></span>'
@@ -96,11 +96,11 @@
             return 'halaman/' + langkah[i].h + '?tur=' + encodeURIComponent(kunci) + '&langkah=' + i;
         }
 
-        function perbarui(i, selesai) {
+        function perbarui(i, selesai, dilewati) {
             sekarang = Math.min(Math.max(i, 0), total - 1);
             var l = langkah[sekarang];
             document.getElementById('tut-bab').textContent = 'Bab ' + (l.babIdx + 1) + ' dari ' + tur.bab.length + ' · ' + l.babJudul;
-            document.getElementById('tut-hitung').textContent = selesai ? 'Selesai' : 'Langkah ' + (sekarang + 1) + ' / ' + total;
+            document.getElementById('tut-hitung').textContent = dilewati ? 'Dilewati' : (selesai ? 'Selesai' : 'Langkah ' + (sekarang + 1) + ' / ' + total);
             document.getElementById('tut-trek').style.width = (selesai ? 100 : (sekarang + 1) / total * 100) + '%';
             var tombol = materi.querySelectorAll('[data-idx]');
             for (var k = 0; k < tombol.length; k++) {
@@ -110,7 +110,7 @@
                 tombol[k].querySelector('i').className = (n < sekarang || selesai) ? 'ri-checkbox-circle-fill' : (n === sekarang ? 'ri-play-circle-fill' : 'ri-checkbox-blank-circle-line');
                 if (n === sekarang) tombol[k].setAttribute('aria-current', 'step'); else tombol[k].removeAttribute('aria-current');
             }
-            simpanProgres(kunci, { idx: sekarang, total: total, selesai: !!selesai });
+            simpanProgres(kunci, { idx: sekarang, total: total, selesai: !!selesai, dilewati: !!dilewati });
         }
 
         function lompat(i) {
@@ -162,6 +162,7 @@
             if (!d || d.igtTutorial !== 1 || d.tur !== kunci || e.source !== bingkai.contentWindow) return;
             if (d.halaman) halamanBingkai = d.halaman;
             if (d.tipe === 'selesai') perbarui(d.idx, true);
+            else if (d.tipe === 'lewati') perbarui(d.idx, true, true);
             else if (typeof d.idx === 'number') perbarui(d.idx);
         });
         // Langkah awal: ?langkah=N, lalu kemajuan tersimpan, lalu langkah pertama
