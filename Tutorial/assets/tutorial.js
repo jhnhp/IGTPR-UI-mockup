@@ -248,7 +248,7 @@
             + '<div class="tut-kartu__progres" aria-hidden="true"><span style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></span></div>'
             + '<div class="tut-kartu__baris">'
             + '<div class="tut-kartu__kiri"><span class="tut-kartu__hitung">Langkah ' + (i + 1) + ' / ' + n + '</span>'
-            + (!akhir ? '<button type="button" class="tut-lewati" data-tut="lewati" title="Akhiri tutorial dan gunakan mockup secara bebas">Lewati tutorial <i class="ri-skip-forward-line"></i></button>' : '')
+            + (!akhir ? '<button type="button" class="tut-lewati" data-tut="lewati" title="Akhiri tutorial dan tutup panduan">Lewati tutorial <i class="ri-skip-forward-line"></i></button>' : '')
             + '</div>'
             + '<div class="tut-kartu__tombol">'
             + (i > 0 ? '<button type="button" class="tut-tombol" data-tut="mundur"><i class="ri-arrow-left-line"></i> Sebelumnya</button>' : '')

@@ -86,9 +86,9 @@ function tutContoh(kunci) {
    Potongan teks yang dipakai beberapa role
 ---------------------------------------------------- */
 var TUT_TEKS = {
-    tombol: '<p class="tut-kecil">Pindah langkah dengan tombol <strong>Lanjut</strong> atau tombol panah <kbd>&larr;</kbd> <kbd>&rarr;</kbd>. '
-        + 'Klik <strong>Lewati tutorial</strong> untuk mengakhiri panduan dan menggunakan mockup secara langsung. '
-        + 'Tekan <kbd>Esc</kbd> untuk menyembunyikan panduan sementara dan menjelajahi mockup secara mandiri.</p>',
+    tombol: '<p class="tut-kecil">Gunakan tombol <strong>Lanjut</strong> atau tombol panah <kbd>&larr;</kbd> <kbd>&rarr;</kbd> pada keyboard untuk berpindah langkah. '
+        + 'Klik <strong>Lewati tutorial</strong> untuk mengakhiri panduan, atau tekan <kbd>Esc</kbd> untuk menyembunyikannya sementara. '
+        + 'Panduan dapat ditampilkan kembali melalui tombol di bagian bawah layar.</p>',
     caraMasuk: '<ol class="tut-daftar-angka">'
         + '<li>Buka <strong>igtpr.atrbpn.go.id</strong>, lalu klik <strong>Login</strong> di halaman utama.</li>'
         + '<li>Masuk dengan akun <strong>SSO Kementerian ATR/BPN</strong>, yaitu akun ASN yang sama dengan aplikasi internal lainnya.</li>'
@@ -133,8 +133,7 @@ var TUT_TEKS = {
         + '<li>Atribut opsional yang tidak dipetakan otomatis diisi “-” (teks) atau 0 (angka).</li>'
         + '<li>Satu kolom SHP hanya boleh dipasangkan ke satu atribut.</li></ul>',
     baselineBidang: '<div class="tut-catatan"><strong>Data berbasis Bidang</strong> dicocokkan dengan baseline bidang tanah (ID bidang atau persentase tumpang susun). '
-        + 'Apabila tidak sesuai, sistem menampilkan notifikasi <em>Gagal Unggah</em>.</div>',
-    simulasi: '<p class="tut-kecil"><i class="ri-information-line"></i> Pada mockup ini, tombol simpan hanya berupa simulasi dan tidak mengirimkan data apa pun.</p>'
+        + 'Apabila tidak sesuai, sistem menampilkan notifikasi <em>Gagal Unggah</em>.</div>'
 };
 
 function tutStatus(daftar) {
@@ -146,7 +145,7 @@ function tutStatus(daftar) {
 function tutAkhir(ringkas) {
     return '<p>Anda telah mempelajari fungsi utama Geoportal IGT-PR untuk role ini:</p><ul class="tut-daftar tut-daftar--cek">'
         + ringkas.map(function(r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'
-        + '<p class="tut-kecil">Mockup tetap dapat dijelajahi secara bebas. Penjelasan selengkapnya tersedia dalam User Manual Pengembangan Lanjutan Geoportal IGT-PR.</p>'
+        + '<p class="tut-kecil">Penjelasan selengkapnya tersedia dalam User Manual Pengembangan Lanjutan Geoportal IGT-PR.</p>'
         + '<div class="tut-akhir">'
         + '<button type="button" class="tut-tombol" data-tut="ulang"><i class="ri-restart-line"></i> Ulangi dari awal</button>'
         + '<a class="tut-tombol" href="Tutorial/index.html" target="_top" data-tut-biarkan><i class="ri-user-shared-line"></i> Pilih role lain</a>'
@@ -180,13 +179,13 @@ function langkahPetaIgt(dari) {
     return [
         langkahMenu(dari, h, 'Buka Peta IGT',
             '<p><strong>Peta IGT</strong> membuka Layanan Peta Geoportal IGT-PR: yang digunakan untuk menampilkan, menelusuri, dan membandingkan data IGT secara langsung di peta.</p>'
-            + '<p class="tut-kecil">Di aplikasi asli, menu ini membuka <strong>igtpr.atrbpn.go.id/layanan</strong> di tab baru. Dalam tutorial ini, menu tersebut membuka halaman tiruannya.</p>'),
+            + '<p class="tut-kecil">Layanan Peta juga dapat diakses langsung melalui alamat <strong>igtpr.atrbpn.go.id/layanan</strong>.</p>'),
         { h: h, t: '#pm-header > div:first', pos: 'bawah', sebelum: tutPeta(), j: 'Layanan Peta IGT-PR',
             isi: '<p>Halaman ini menggunakan akun SSO yang sama dengan Dashboard sehingga Anda tidak perlu login ulang.</p>'
                 + '<p>Tautan <strong>Dashboard</strong> pada header mengarahkan Anda kembali ke halaman pengelolaan data.</p>' },
         { h: h, t: '#pm-cari-wrap', pos: 'kiri', sebelum: tutPeta(), j: 'Cari lokasi',
             isi: '<p>Ketik nama provinsi, kabupaten/kota, desa, atau dusun di kolom <strong>Cari lokasi</strong>, lalu pilih salah satu saran yang muncul. Peta akan diperbesar ke lokasi tersebut dan diberi penanda.</p>'
-                + '<p class="tut-kecil">Pada mockup, pencarian terbatas pada nama provinsi dan kabupaten/kota, misalnya “Sleman”.</p>' },
+                + '<p class="tut-kecil">Contoh: ketik “Sleman”.</p>' },
         { h: h, t: ['#pm-btn-filter', '#pm-filter-panel'], pos: 'kiri', sebelum: tutPeta('bukaFilter'), j: 'Filter Wilayah Administrasi',
             isi: '<p>Klik ikon di sebelah kiri kolom pencarian untuk membuka filter. Pilih <strong>Provinsi</strong> lalu <strong>Kota/Kabupaten</strong> (opsional), kemudian klik <strong>Terapkan Filter</strong>.</p>'
                 + '<p>Peta akan diperbesar ke wilayah tersebut dan layer hanya menampilkan data di dalamnya. <strong>Reset Filter</strong> mengembalikan tampilan ke seluruh Indonesia.</p>' },
@@ -241,8 +240,7 @@ function langkahPetaIgt(dari) {
                 + '<li><strong>Shapefile</strong>: satu berkas .zip, atau .shp + .dbf + .prj dipilih sekaligus.</li>'
                 + '<li><strong>GeoJSON</strong> (.geojson/.json) atau <strong>GeoPackage</strong> (.gpkg).</li></ul>'
                 + '<p>Setelah diunggah, area ditampilkan di peta dan masuk ke grup <strong>Overlay</strong> pada Layer Management dengan nama berkasnya. '
-                + 'Overlay tersebut dapat disembunyikan, diperbesar, atau dihapus melalui menu ⋮.</p>'
-                + '<p class="tut-kecil">Pada mockup, isi berkas tidak diproses; peta menampilkan area contoh di bagian tengah.</p>' },
+                + 'Overlay tersebut dapat disembunyikan, diperbesar, atau dihapus melalui menu ⋮.</p>' },
         { h: h, t: '#pm-aoi-digitasi', pos: 'atas', sebelum: function() { tutPeta('mulaiAlat', 'digitasi')(); PetaIgt.contohGambar(); }, j: 'Digitasi AOI',
             isi: '<p>Klik peta untuk menambah titik (minimal 3). Klik titik yang telah dibuat untuk menghapusnya. Beri nama area, lalu klik <strong>Simpan Overlay</strong>: '
                 + 'area tersimpan di grup <strong>Overlay</strong> pada Layer Management.</p><p class="tut-kecil">Area contoh telah digambar. Tekan <kbd>Esc</kbd> untuk menyembunyikan panduan dan mencobanya secara langsung.</p>' },
@@ -294,7 +292,7 @@ function langkahPengajuanDerivatif(lengkap) {
             isi: '<p>Pilih <strong>SLD Style</strong> untuk tampilan peta, lalu isi keterangan singkat agar verifikator dapat memahami isi data Anda.</p>' },
         { h: h, modal: 'unggah-derivatif', buka: tutBukaTambah, t: '#crud-modal [data-simpan]', pos: 'atas', j: 'Kirim pengajuan',
             isi: '<p>Klik tombol ini untuk mengunggah data. Status pengajuan menjadi <strong>Menunggu Verifikasi</strong> hingga diperiksa, kemudian berubah menjadi <strong>Disetujui</strong> atau <strong>Ditolak</strong>.</p>'
-                + TUT_TEKS.baselineBidang + TUT_TEKS.simulasi }
+                + TUT_TEKS.baselineBidang }
     ]);
 }
 
@@ -314,7 +312,7 @@ function langkahSelfAssessment(perkenalan) {
             isi: '<p>Atur warna isi, warna garis tepi, kolom referensi, dan jenis kategori simbol untuk meninjau tampilan data Anda di peta.</p>' },
         { h: h, modal: 'self-assessment', buka: tutBukaTambah, t: tutBagianForm(2), pos: 'atas', j: 'Jalankan pemeriksaan',
             isi: '<p>Klik <strong>Cek</strong> pada setiap butir: Sistem Proyeksi, Konsistensi Atribut, Kesesuaian Unsur IGD, Konsistensi Topologi, dan Cakupan Wilayah. '
-                + 'Hasil pemeriksaan menunjukkan bagian yang perlu diperbaiki sebelum data diajukan.</p><p class="tut-kecil">Klik salah satu tombol Cek untuk melihat contoh hasil pemeriksaan.</p>' }
+                + 'Hasil pemeriksaan menunjukkan bagian yang perlu diperbaiki sebelum data diajukan.</p>' }
     ]);
 }
 
@@ -440,7 +438,7 @@ var TUT_OPERATOR = [
             isi: '<p>Sebelum menyimpan, periksa kembali <strong>Ringkasan Data</strong>.</p><div class="tut-catatan"><strong>Khusus data berbasis Bidang:</strong> ID bidang atau geometri harus beririsan (overlap) dengan baseline bidang tanah; '
                 + 'apabila tidak, unggahan akan gagal. Geometri yang tersimpan diambil dari baseline, hanya atribut yang diambil dari unggahan Anda. Data berbasis Kawasan tidak memiliki ketentuan ini.</div>' },
         { h: 'kompilasi-data.html', modal: 'tambah-kompilasi', buka: function() { window.tutWiz && tutWiz.buka(); }, t: '#crud-modal [data-simpan]', pos: 'atas', j: '10. Simpan Data',
-            isi: '<p>Klik <strong>Simpan Data</strong>. Data akan muncul pada daftar dengan status <strong>Terupload</strong> dan menunggu verifikasi oleh Admin/Super Admin.</p>' + TUT_TEKS.simulasi },
+            isi: '<p>Klik <strong>Simpan Data</strong>. Data akan muncul pada daftar dengan status <strong>Terupload</strong> dan menunggu verifikasi oleh Admin/Super Admin.</p>' },
         { h: 'kompilasi-data.html', t: function() { return tutBaris('Zona Nilai Tanah', 'Terupload'); }, pos: 'atas',
             sebelum: function() { tutBukaItem('Zona Nilai Tanah'); }, j: 'Kelola data yang menunggu pemeriksaan',
             isi: '<p>Selama data masih berstatus <strong>Terupload</strong>, Anda dapat:</p><ul class="tut-daftar">'
@@ -506,7 +504,7 @@ function tutBabAdmin() {
         { judul: 'Mulai', langkah: [
             { h: 'index.html', lebar: true, j: 'Selamat datang, Admin',
                 isi: function(tur) {
-                    return '<p>Panduan ini untuk role <strong>Admin</strong>, dengan contoh akun <strong>' + tur.akun + '</strong>.</p>'
+                    return '<p>Panduan ini ditujukan bagi role <strong>Admin</strong> dengan akun <strong>' + tur.akun + '</strong>.</p>'
                         + '<p>Alur dan tampilan Admin hampir sama dengan Super Admin. Perbedaannya, data yang dapat dilihat dan dikelola terbatas pada kewenangan ' + tur.lingkup + '. '
                         + 'Admin juga tidak memiliki menu CMS maupun fitur <em>Edit Data (Super Admin)</em>.</p>' + TUT_TEKS.tombol;
                 } },
@@ -565,7 +563,7 @@ function tutBabAdmin() {
                         ['biru', 'Terupload', 'baru diunggah oleh Operator dan menunggu verifikasi Anda (dalam User Manual disebut “Proses”).'],
                         ['tosca', 'Terkompilasi', 'telah sesuai dengan ketentuan data kompilasi.'],
                         ['merah', 'Revisi Perbaikan', 'dikembalikan ke Operator untuk diperbaiki.']
-                    ]) + '<p class="tut-kecil">Pada aplikasi sebenarnya, daftar hanya memuat data kewenangan ' + tur.lingkup + '. Mockup ini menampilkan contoh data dari beberapa satuan kerja.</p>';
+                    ]) + '<p class="tut-kecil">Daftar hanya memuat data yang menjadi kewenangan ' + tur.lingkup + '.</p>';
                 } },
             { h: 'kompilasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terupload'); }, pos: 'bawah',
                 sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Data menunggu verifikasi',
@@ -580,14 +578,14 @@ function tutBabAdmin() {
             { h: 'kompilasi-data.html', modal: 'verifikasi-kompilasi', buka: function() { tutKlikAksi('Bidang Tanah', 'Terupload', 'verifikasi'); }, t: tutBagianForm(0), j: 'Tinjau data unggahan',
                 isi: '<p>Periksa identitas data: jenis IGT, satuan kerja, tanggal, jenis data, berkas SHP, SLD, dan keterangan dari Operator.</p>' },
             { h: 'kompilasi-data.html', modal: 'verifikasi-kompilasi', buka: function() { tutKlikAksi('Bidang Tanah', 'Terupload', 'verifikasi'); }, t: '#crud-modal .igt-crud-cek', j: 'Periksa butir kompilasi',
-                isi: '<p>Klik <strong>Cek</strong> pada setiap butir pemeriksaan kompilasi: Sistem Proyeksi, Skala / Batas Administrasi Wilayah, Kode Referensi, Meta Data, dan Atribut Data.</p><p class="tut-kecil">Klik salah satu tombol Cek untuk melihat contoh hasil pemeriksaan.</p>' },
+                isi: '<p>Klik <strong>Cek</strong> pada setiap butir pemeriksaan kompilasi: Sistem Proyeksi, Skala / Batas Administrasi Wilayah, Kode Referensi, Meta Data, dan Atribut Data.</p>' },
             { h: 'kompilasi-data.html', modal: 'verifikasi-kompilasi', buka: function() { tutKlikAksi('Bidang Tanah', 'Terupload', 'verifikasi'); },
                 t: ['#crud-modal .igt-crud-form__baris:has(textarea)', '#crud-modal .modal-footer'], pos: 'atas', j: 'Jika data perlu diperbaiki',
                 isi: '<p>Isi <strong>Catatan Revisi</strong>, lalu klik <strong>Revisi</strong>. Data dikembalikan ke Operator dengan status <strong>Revisi Perbaikan</strong>.</p>'
                     + '<div class="tut-catatan">Admin tidak memiliki fitur <em>Edit Data (Super Admin)</em>. Perbaikan data dilakukan oleh Operator dengan mengunggah ulang melalui alur revisi.</div>' },
             { h: 'kompilasi-data.html', modal: 'verifikasi-kompilasi', buka: function() { tutKlikAksi('Bidang Tanah', 'Terupload', 'verifikasi'); }, t: '#crud-modal [data-simpan]', pos: 'atas', j: 'Verifikasi Data',
                 isi: '<p>Apabila seluruh butir telah sesuai, klik <strong>Verifikasi Data</strong>. Setelah muncul notifikasi <em>Data Berhasil Dikompilasi</em>, status berubah menjadi <strong>Terkompilasi</strong> '
-                    + 'dan data secara otomatis masuk ke antrean Integrasi Data.</p>' + TUT_TEKS.simulasi },
+                    + 'dan data secara otomatis masuk ke antrean Integrasi Data.</p>' },
             { h: 'kompilasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terkompilasi').find('[data-komp-aksi="riwayat"], [data-komp-aksi="ba"], [data-komp-aksi="hapus"]'); }, pos: 'kiri',
                 sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Riwayat, Berita Acara & Hapus',
                 isi: '<ul class="tut-daftar">'
@@ -632,7 +630,7 @@ function tutBabAdmin() {
             { h: 'list-data-derivatif.html', t: '.igt-crud-tabel tbody tr:first [data-aksi-index="1"]', pos: 'kiri', klik: true, j: 'Lihat Batch',
                 isi: '<p><i class="ri-map-2-line"></i> <strong>Pratinjau</strong> membuka peta layer. Klik <i class="ri-stack-line"></i> <strong>Lihat Batch</strong> untuk melihat unggahan penyusunnya.</p>' },
             { h: 'list-data-derivatif.html', modal: 'batch', buka: function() { $('.igt-crud-tabel tbody tr:first [data-aksi-index="1"]').trigger('click'); }, t: '#crud-modal .igt-table-wrap', j: 'Rincian batch',
-                isi: '<p>Rincian setiap batch: pengunggah, SLD, jumlah fitur, dan waktu verifikasi. Pada aplikasi sebenarnya, setiap batch dapat dipratinjau, diedit, atau dihapus.</p>' },
+                isi: '<p>Rincian setiap batch: pengunggah, SLD, jumlah fitur, dan waktu verifikasi. Setiap batch dapat dipratinjau, diedit, atau dihapus.</p>' },
             langkahMenu('list-data-derivatif.html', 'unggah-derivatif.html', 'Unggah Data Derivatif (jalur cepat)',
                 '<p>Bagi Admin, menu ini merupakan jalur cepat: data yang menjadi kewenangan Anda langsung ditayangkan tanpa verifikasi tambahan.</p>'),
             { h: 'unggah-derivatif.html', t: '[data-aksi-kepala="tambah"]', pos: 'kiri', klik: true, j: 'Unggah data derivatif',
@@ -656,7 +654,7 @@ function tutBabAdmin() {
                 isi: '<p>Cocokkan pemetaan kolom SHP pengunggah dengan atribut layer derivatif, beserta SLD yang dipakai.</p>' },
             { h: 'verifikasi-derivatif.html', modal: 'periksa', buka: function() { $('.igt-crud-tabel tbody tr:first [data-aksi-index="0"]').trigger('click'); }, t: [tutBagianForm(1), '#crud-modal .modal-footer'],
                 pos: 'atas', j: 'Putuskan verifikasi',
-                isi: '<p>Pilih <strong>Setujui Pengajuan</strong> atau <strong>Tolak Pengajuan</strong>, isi catatan bila diperlukan, lalu klik <strong>Simpan Keputusan Verifikasi</strong>.</p>' + TUT_TEKS.simulasi }
+                isi: '<p>Pilih <strong>Setujui Pengajuan</strong> atau <strong>Tolak Pengajuan</strong>, isi catatan bila diperlukan, lalu klik <strong>Simpan Keputusan Verifikasi</strong>.</p>' }
         ] },
         { judul: 'Selesai', langkah: [
             { h: 'verifikasi-derivatif.html', lebar: true, j: 'Tutorial selesai',
@@ -691,7 +689,7 @@ var TUTORIAL_TUR = {
     },
     'admin-direktorat': {
         peran: 'sppr', nama: 'Admin Direktorat', judul: 'Admin Direktorat', ikon: 'ri-compass-3-line', warna: 'tosca',
-        akun: 'Admin Ditjen SPPR', lingkup: 'direktorat Anda (contoh: tema dan direktorat pengampu di lingkungan Ditjen SPPR)',
+        akun: 'Admin Ditjen SPPR', lingkup: 'direktorat Anda (tema dan direktorat pengampu di lingkungan Ditjen SPPR)',
         kunci: 'Filter SPPR Aktif', penjelasanKunci: 'Angka dan daftar di dashboard otomatis terfilter pada tema dan direktorat pengampu Anda.',
         peta: 'Peta tetap menampilkan seluruh Indonesia, tetapi angka dan daftar IGT hanya untuk tema yang diampu direktorat Anda.',
         ringkas: 'Memverifikasi data kompilasi, integrasi, dan derivatif untuk tema yang diampu direktorat. Contoh: Ditjen SPPR.',
@@ -699,7 +697,7 @@ var TUTORIAL_TUR = {
     },
     'admin-kanwil': {
         peran: 'kanwil-diy', nama: 'Admin Kanwil', judul: 'Admin Kanwil', ikon: 'ri-map-pin-user-line', warna: 'oranye',
-        akun: 'Admin Kanwil BPN D.I. Yogyakarta', lingkup: 'kanwil Anda (contoh: wilayah Provinsi D.I. Yogyakarta)',
+        akun: 'Admin Kanwil BPN D.I. Yogyakarta', lingkup: 'kanwil Anda (wilayah Provinsi D.I. Yogyakarta)',
         kunci: 'Wilayah Terkunci (DIY)', penjelasanKunci: 'Data secara otomatis terfilter pada Provinsi D.I. Yogyakarta; data provinsi lain tidak dapat diakses.',
         peta: 'Peta secara otomatis diperbesar dan dikunci pada Provinsi D.I. Yogyakarta; kabupaten/kota di dalamnya tetap dapat dipilih.',
         ringkas: 'Memverifikasi data dalam wilayah satu provinsi. Contoh: Kanwil BPN D.I. Yogyakarta.',
@@ -707,7 +705,7 @@ var TUTORIAL_TUR = {
     },
     'admin-kantah': {
         peran: 'kantah-gunungkidul', nama: 'Admin Kantah', judul: 'Admin Kantah', ikon: 'ri-building-line', warna: 'hijau',
-        akun: 'Admin Kantah Kabupaten Gunungkidul', lingkup: 'kantah Anda (contoh: wilayah Kabupaten Gunungkidul)',
+        akun: 'Admin Kantah Kabupaten Gunungkidul', lingkup: 'kantah Anda (wilayah Kabupaten Gunungkidul)',
         kunci: 'Wilayah Terkunci (Gunungkidul)', penjelasanKunci: 'Data secara otomatis terfilter pada Kabupaten Gunungkidul; data wilayah lain tidak dapat diakses.',
         peta: 'Peta secara otomatis diperbesar ke Kabupaten Gunungkidul dan pilihan wilayah lain dikunci.',
         ringkas: 'Memverifikasi data dalam wilayah satu kabupaten/kota. Contoh: Kantah Kabupaten Gunungkidul.',
