@@ -243,7 +243,7 @@
             + '</div>'
             + '<h3 class="tut-kartu__judul" id="tut-kartu-judul">' + nilai(s.j) + '</h3>'
             + '<div class="tut-kartu__isi">' + (nilai(s.isi) || '') + '</div>'
-            + (s.klik ? '<div class="tut-kartu__klik"><i class="ri-cursor-line"></i><span>' + esc(s.klikTeks || 'Klik bagian yang disorot untuk mencobanya, atau tekan Lanjut.') + '</span></div>' : '')
+            + (s.klik ? '<div class="tut-kartu__klik"><i class="ri-cursor-line"></i><span>' + esc(s.klikTeks || 'Klik bagian yang disorot, atau tekan Lanjut untuk melanjutkan.') + '</span></div>' : '')
             + '<div class="tut-kartu__kaki">'
             + '<div class="tut-kartu__progres" aria-hidden="true"><span style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></span></div>'
             + '<div class="tut-kartu__baris">'
@@ -449,7 +449,7 @@
 
     // Halaman ini bukan halaman langkah aktif: pengguna sedang menjelajah bebas
     function modeBebas() {
-        tampilkanPil('<i class="ri-compass-discover-line"></i> Menjelajah bebas &middot; <u>Kembali ke langkah ' + (idx + 1) + '</u>', function() { keLangkah(idx); });
+        tampilkanPil('<i class="ri-compass-discover-line"></i> Mode jelajah bebas &middot; <u>Kembali ke langkah ' + (idx + 1) + '</u>', function() { keLangkah(idx); });
     }
 
     /* ----------------------------------------------------
@@ -457,7 +457,7 @@
     ---------------------------------------------------- */
     function bukaHalaman(berkas, kueri, dariKlikLangkah) {
         if (TUTORIAL_HALAMAN.indexOf(berkas) === -1) {
-            toast('Halaman ini tidak termasuk tutorial' + (tur ? ' role ' + tur.nama : '') + '.');
+            toast('Halaman ini tidak termasuk dalam tutorial' + (tur ? ' role ' + tur.nama : '') + '.');
             return;
         }
         var berikut = daftar[idx + 1];

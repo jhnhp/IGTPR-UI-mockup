@@ -211,7 +211,7 @@
             + baris('sld', 'Simbologi (SLD)', true,
                 '<div class="tut-wiz-alat"><button type="button" class="igt-btn" data-wiz="sld"><i class="ri-palette-line"></i> Terapkan SLD</button>'
                 + '<span class="tut-wiz-status" data-wiz="status-sld">Belum diterapkan</span></div>',
-                'SLD dikelola terpusat; Anda tidak perlu mengunggah SLD sendiri.')
+                'SLD dikelola secara terpusat; Anda tidak perlu mengunggah berkas SLD.')
             + '<div class="igt-crud-form__judul">Metadata & Pendukung</div>'
             + baris('metadata', 'Metadata', true,
                 radio('meta', [['berkas', 'Unggah berkas metadata (XML)'], ['cms', 'Isi melalui CMS Metadata']])
