@@ -21,7 +21,7 @@ import re
 TUTORIAL = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TUTORIAL)
 KELUARAN = os.path.join(TUTORIAL, 'halaman')
-VERSI = '20261209b'  # cache-busting aset tutorial (naikkan bila CSS/JS tutorial berubah)
+VERSI = '20261209c'  # cache-busting aset tutorial (naikkan bila CSS/JS tutorial berubah)
 
 # Halaman yang dapat dibuka role non-superadmin (samakan dengan TUTORIAL_HALAMAN di assets/skenario.js)
 HALAMAN = ['index.html', 'kompilasi-data.html', 'integrasi-data.html', 'self-assessment.html',

@@ -159,29 +159,51 @@
         });
     }
 
-    function wadahGulir(el) {
+    // Wadah bergulir terdekat: vertikal (bawaan) atau mendatar (mis. tabel lebar di layar sempit)
+    function wadahGulir(el, mendatar) {
         for (var p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
-            var o = getComputedStyle(p).overflowY;
-            if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2) return p;
+            var o = getComputedStyle(p)[mendatar ? 'overflowX' : 'overflowY'];
+            var lebih = mendatar ? p.scrollWidth > p.clientWidth + 2 : p.scrollHeight > p.clientHeight + 2;
+            if ((o === 'auto' || o === 'scroll') && lebih) return p;
         }
         return null;
     }
 
-    // Gulir agar target terlihat (header mockup tetap di atas setinggi ±72px)
+    // Layar sempit: kartu selebar layar menempel di atas/bawah, tidak di samping target
+    function layarSempit() {
+        return document.documentElement.clientWidth < 576;
+    }
+
+    // Geser wadah mendatar agar target yang tersembunyi di kanan/kiri masuk bidang pandang
+    function gulirMendatar(el) {
+        var wadah = wadahGulir(el, true);
+        if (!wadah) return;
+        var w = wadah.getBoundingClientRect();
+        var b = el.getBoundingClientRect();
+        if (b.left >= w.left && b.right <= w.right) return;
+        wadah.scrollTo({ left: wadah.scrollLeft + b.left - w.left - Math.max(0, (w.width - b.width) / 2), behavior: 'smooth' });
+    }
+
+    // Gulir agar target terlihat (header mockup tetap di atas setinggi ±72px).
+    // Di layar sempit target diletakkan di bagian atas agar tidak tertutup kartu di bawah.
     function gulirKe($el) {
+        var el = $el.filter(function() { return terlihat(this); })[0];
+        if (!el) return;
+        gulirMendatar(el);
         var r = rectGabungan($el);
         if (!r) return;
         var vh = window.innerHeight;
         var atasAman = 84;
-        if (r.top >= atasAman && r.bottom <= vh - 16) return;
-        var el = $el.filter(function() { return terlihat(this); })[0];
-        var wadah = wadahGulir(el);
-        if (wadah) {
-            el.scrollIntoView({ block: (r.bottom - r.top) > vh * 0.6 ? 'start' : 'center', behavior: 'smooth' });
+        var sempit = layarSempit();
+        var batasBawah = sempit ? vh - $kartu.outerHeight() - 26 : vh - 16;
+        if (r.top >= atasAman && r.bottom <= batasBawah) return;
+        var tinggi = r.bottom - r.top;
+        var keAtas = sempit || tinggi > vh - atasAman - 40;
+        if (wadahGulir(el)) {
+            el.scrollIntoView({ block: keAtas || tinggi > vh * 0.6 ? 'start' : 'center', inline: 'nearest', behavior: 'smooth' });
             return;
         }
-        var tinggi = r.bottom - r.top;
-        var y = window.pageYOffset + r.top - (tinggi > vh - atasAman - 40 ? atasAman : Math.max(atasAman, (vh - tinggi) / 2));
+        var y = window.pageYOffset + r.top - (keAtas ? atasAman : Math.max(atasAman, (vh - tinggi) / 2));
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
 
@@ -264,7 +286,7 @@
         $kartu.removeClass('is-tampil');
         clearTimeout(jedaTampil);
         // Kartu dimunculkan setelah gulir halus selesai agar tidak meloncat-loncat
-        jedaTampil = setTimeout(function() { $kartu.addClass('is-tampil'); }, $target.length ? 320 : 60);
+        jedaTampil = setTimeout(function() { $kartu.addClass('is-tampil'); }, !$target.length ? 60 : (layarSempit() ? 550 : 320));
         if (!rafId) loop();
     }
 
@@ -328,10 +350,16 @@
         var jarak = 14;
         var x, y;
 
-        if (!r || vw < 576) {
-            // Tanpa target (atau layar sempit): tengah layar / menempel di bawah
+        if (!r) {
+            // Tanpa target: tengah layar
             x = (vw - w) / 2;
-            y = !r ? (vh - h) / 2 : vh - h - m;
+            y = (vh - h) / 2;
+        } else if (vw < 576) {
+            // Layar sempit: kartu menempel di bawah; pindah ke atas bila di bawah akan menutupi target
+            x = (vw - w) / 2;
+            if (r.bottom + jarak + h <= vh - m) y = vh - h - m;
+            else if (r.top - jarak - h >= m) y = m;
+            else y = r.top >= vh / 2 ? m : vh - h - m;
         } else {
             var urutan = [aktif && aktif.pos, 'bawah', 'atas', 'kanan', 'kiri'].filter(function(p, i, a) { return p && a.indexOf(p) === i; });
             var cx = (r.left + r.right) / 2;

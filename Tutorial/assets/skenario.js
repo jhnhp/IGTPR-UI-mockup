@@ -86,7 +86,7 @@ function tutContoh(kunci) {
    Potongan teks yang dipakai beberapa role
 ---------------------------------------------------- */
 var TUT_TEKS = {
-    tombol: '<p class="tut-kecil">Gunakan tombol <strong>Lanjut</strong> atau tombol panah <kbd>&larr;</kbd> <kbd>&rarr;</kbd> pada keyboard untuk berpindah langkah. '
+    tombol: '<p class="tut-kecil">Klik <strong>Mulai</strong> untuk memulai, lalu gunakan tombol <strong>Lanjut</strong> dan <strong>Sebelumnya</strong> atau tombol panah <kbd>&larr;</kbd> <kbd>&rarr;</kbd> pada keyboard untuk berpindah langkah. '
         + 'Klik <strong>Lewati tutorial</strong> untuk mengakhiri panduan, atau tekan <kbd>Esc</kbd> untuk menyembunyikannya sementara. '
         + 'Panduan dapat ditampilkan kembali melalui tombol di bagian bawah layar.</p>',
     caraMasuk: '<ol class="tut-daftar-angka">'
@@ -106,7 +106,7 @@ var TUT_TEKS = {
     },
     peta: '<ul class="tut-daftar">'
         + '<li>Klik <strong>provinsi</strong> untuk memperbesar dan melihat kabupaten/kota di dalamnya.</li>'
-        + '<li>Klik <strong>kabupaten/kota</strong> untuk melihat rincian di tingkat itu.</li>'
+        + '<li>Klik <strong>kabupaten/kota</strong> untuk melihat rincian di tingkat tersebut.</li>'
         + '<li>Tombol <strong>Seluruh Indonesia</strong> mengembalikan tampilan nasional.</li></ul>',
     detailPeta: '<p>Panel ini merangkum wilayah yang sedang dilihat beserta daftar tema datanya. Saring daftar dengan kolom <strong>Cari</strong>, '
         + 'pilihan <strong>Jenis IGT</strong>, <strong>Wilayah</strong>, dan <strong>Tahun</strong>.</p>'
@@ -138,7 +138,7 @@ var TUT_TEKS = {
 
 function tutStatus(daftar) {
     return '<ul class="tut-status">' + daftar.map(function(s) {
-        return '<li><span class="tut-titik is-' + s[0] + '"></span><div><strong>' + s[1] + '</strong> ' + s[2] + '</div></li>';
+        return '<li><span class="tut-titik is-' + s[0] + '"></span><div><strong>' + s[1] + '</strong>: ' + s[2] + '</div></li>';
     }).join('') + '</ul>';
 }
 
@@ -174,11 +174,16 @@ function tutPeta(nama) {
         if (nama) PetaIgt[nama].apply(null, arg);
     };
 }
+// Daftar kategori katalog: kolom kiri (layar lebar) atau deretan tombol di atas daftar (layar kecil)
+function tutKategoriKatalog() {
+    var $k = $('#pm-katalog-kategori');
+    return $k.is(':visible') ? $k : $k.prev();
+}
 function langkahPetaIgt(dari) {
     var h = 'peta-igt.html';
     return [
         langkahMenu(dari, h, 'Buka Peta IGT',
-            '<p><strong>Peta IGT</strong> membuka Layanan Peta Geoportal IGT-PR: yang digunakan untuk menampilkan, menelusuri, dan membandingkan data IGT secara langsung di peta.</p>'
+            '<p><strong>Peta IGT</strong> membuka Layanan Peta Geoportal IGT-PR, yang digunakan untuk menampilkan, menelusuri, dan membandingkan data IGT secara langsung di peta.</p>'
             + '<p class="tut-kecil">Layanan Peta juga dapat diakses langsung melalui alamat <strong>igtpr.atrbpn.go.id/layanan</strong>.</p>'),
         { h: h, t: '#pm-header > div:first', pos: 'bawah', sebelum: tutPeta(), j: 'Layanan Peta IGT-PR',
             isi: '<p>Halaman ini menggunakan akun SSO yang sama dengan Dashboard sehingga Anda tidak perlu login ulang.</p>'
@@ -214,10 +219,10 @@ function langkahPetaIgt(dari) {
                 + '<li>Ikon di kanan atas digunakan untuk memperbesar tabel.</li></ul>' },
         { h: h, t: '#pm-btn-katalog', pos: 'kanan', klik: true, sebelum: tutPeta('aturLayerMgmt', true), j: 'Data Catalogue',
             isi: '<p>Klik <strong>Data Catalogue</strong> untuk memilih data IGT yang ingin ditampilkan di peta.</p>' },
-        { h: h, t: '#pm-katalog-kategori', pos: 'kanan', sebelum: tutPeta('bukaKatalog'), j: 'Katalog Data',
+        { h: h, t: tutKategoriKatalog, pos: 'kanan', sebelum: tutPeta('bukaKatalog'), j: 'Katalog Data',
             isi: '<p>Katalog berisi data IGT yang tersedia sesuai kewenangan satuan kerja Anda.</p><ul class="tut-daftar">'
-                + '<li>Kolom kiri memuat <strong>kategori</strong> beserta jumlah datanya.</li>'
-                + '<li>Di atas daftar ada pilihan <strong>urutan</strong> dan kolom <strong>pencarian</strong> nama IGT atau ditjen.</li>'
+                + '<li>Daftar <strong>kategori</strong> beserta jumlah datanya tampil di kolom kiri, atau berupa deretan tombol di bagian atas pada layar kecil.</li>'
+                + '<li>Di atas daftar tersedia pilihan <strong>urutan</strong> dan kolom <strong>pencarian</strong> nama IGT atau ditjen.</li>'
                 + '<li>Tombol <strong>Semua / Basis bidang / Basis kawasan</strong> menyaring daftar menurut basis datanya.</li>'
                 + '<li>Data dikelompokkan per ditjen penanggung jawab.</li></ul>' },
         { h: h, t: function() {
@@ -279,7 +284,7 @@ function langkahPengajuanDerivatif(lengkap) {
     if (lengkap) {
         daftar.push({ h: h, t: '.igt-crud-tabel tbody tr:first .igt-aksi', pos: 'kiri', j: 'Aksi pada pengajuan',
             isi: '<ul class="tut-daftar"><li><i class="ri-map-2-line"></i> <strong>Pratinjau</strong>: membuka peta interaktif untuk meninjau sebaran data.</li>'
-                + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus</strong>: membatalkan pengajuan yang masih berstatus Menunggu.</li></ul>' });
+                + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus</strong>: membatalkan pengajuan yang masih berstatus Menunggu Verifikasi.</li></ul>' });
     }
     return daftar.concat([
         { h: h, t: '[data-aksi-kepala="tambah"]', pos: 'kiri', klik: true, j: 'Ajukan data derivatif baru',
@@ -287,7 +292,7 @@ function langkahPengajuanDerivatif(lengkap) {
         { h: h, modal: 'unggah-derivatif', buka: tutBukaTambah, t: '#crud-modal .igt-crud-form__baris:eq(0)', j: 'Pilih layer derivatif',
             isi: '<p>Pilih layer sesuai kewenangan akun Anda. Setiap layer berbasis <strong>Bidang</strong> atau <strong>Kawasan</strong>, dan atributnya telah ditetapkan oleh Super Admin.</p>' },
         { h: h, modal: 'unggah-derivatif', buka: tutBukaTambah, t: ['#crud-modal .igt-crud-form__baris:eq(1)', '#crud-modal .igt-crud-form__catatan'], j: 'Unggah SHP & petakan atribut',
-            isi: '<p>Unggah berkas SHP dalam format ZIP. Sistem akan membaca kolom berkas, kemudian Anda memetakan kolom SHP ke atribut layer, sebagaimana langkah unggah pada Kompilasi Data:</p>' + TUT_TEKS.pemetaanAtribut },
+            isi: '<p>Unggah berkas SHP dalam format ZIP, lalu klik <strong>Periksa / Atur Pemetaan Atribut</strong>. Sistem membaca kolom berkas, kemudian Anda memetakan kolom SHP ke atribut layer:</p>' + TUT_TEKS.pemetaanAtribut },
         { h: h, modal: 'unggah-derivatif', buka: tutBukaTambah, t: ['#crud-modal .igt-crud-form__baris:eq(2)', '#crud-modal .igt-crud-form__baris:eq(3)'], j: 'Pilih SLD & isi keterangan',
             isi: '<p>Pilih <strong>SLD Style</strong> untuk tampilan peta, lalu isi keterangan singkat agar verifikator dapat memahami isi data Anda.</p>' },
         { h: h, modal: 'unggah-derivatif', buka: tutBukaTambah, t: '#crud-modal [data-simpan]', pos: 'atas', j: 'Kirim pengajuan',
@@ -354,7 +359,7 @@ var TUT_UMUM = [
     { judul: 'Unggah Data Derivatif', langkah: [
         langkahMenu('index.html', 'unggah-derivatif.html', 'Buka menu Unggah Data Derivatif',
             '<p>Data derivatif adalah data turunan hasil pengolahan atau analisis lanjutan terhadap data IGT, misalnya kawasan rawan bencana atau sebaran lahan tertentu. '
-            + 'Sebagai Pengguna Umum, Anda dapat <strong>mengajukan</strong> data derivatif untuk diverifikasi Admin/Super Admin, serta melihat data derivatif yang sudah disetujui.</p>')
+            + 'Sebagai Pengguna Umum, Anda dapat <strong>mengajukan</strong> data derivatif untuk diverifikasi Admin/Super Admin, serta melihat data derivatif yang telah disetujui.</p>')
     ].concat(langkahPengajuanDerivatif(true)) },
     { judul: 'Selesai', langkah: [
         { h: 'unggah-derivatif.html', lebar: true, j: 'Tutorial selesai',
@@ -403,11 +408,11 @@ var TUT_OPERATOR = [
         { h: 'kompilasi-data.html', t: '.igt-komp-alat', pos: 'bawah', j: 'Status & penyaring',
             isi: tutStatus([
                 ['biru', 'Terupload', 'data yang baru diunggah dan sedang menunggu pemeriksaan (dalam User Manual disebut “Proses”).'],
-                ['tosca', 'Terkompilasi', 'sudah diverifikasi dan sesuai ketentuan data kompilasi.'],
+                ['tosca', 'Terkompilasi', 'telah diverifikasi dan sesuai dengan ketentuan data kompilasi.'],
                 ['merah', 'Revisi Perbaikan', 'ada catatan yang harus Anda perbaiki.']
             ]) + '<p>Saring daftar dengan tab <strong>Renaksi / Service / Monev / Khusus</strong>, pilihan status, kolom <strong>Cari IGT</strong>, dan tahun renaksi.</p>' },
         { h: 'kompilasi-data.html', t: '.igt-komp-item:first .igt-komp-item__kepala', pos: 'bawah', j: 'Satu baris per jenis IGT',
-            isi: '<p>Setiap baris merangkum satu jenis IGT, yaitu <strong>Data Belum Diproses</strong>, <strong>Target</strong>, <strong>Realisasi</strong>, <strong>Satuan</strong>, dan persentase capaian. '
+            isi: '<p>Setiap baris merangkum satu jenis IGT beserta <strong>Data Belum Diproses</strong>, <strong>Target</strong>, <strong>Realisasi</strong>, <strong>Satuan</strong>, dan persentase capaiannya. '
                 + 'Klik baris untuk menampilkan daftar berkasnya.</p>' },
         { h: 'kompilasi-data.html', t: '#tut-tambah-data', pos: 'kiri', klik: true, j: 'Tambah data baru',
             isi: '<p>Klik <strong>Tambah Data</strong> di kanan atas untuk mulai mengunggah data kompilasi.</p>' },
@@ -443,11 +448,11 @@ var TUT_OPERATOR = [
             sebelum: function() { tutBukaItem('Zona Nilai Tanah'); }, j: 'Kelola data yang menunggu pemeriksaan',
             isi: '<p>Selama data masih berstatus <strong>Terupload</strong>, Anda dapat:</p><ul class="tut-daftar">'
                 + '<li><i class="ri-eye-line"></i> <strong>Detail Data</strong>: melihat isi dan catatan data.</li>'
-                + '<li><i class="ri-history-line"></i> <strong>Riwayat Data</strong>: melihat jejak proses data, yang juga tercatat pada riwayat di akun Admin.</li>'
+                + '<li><i class="ri-history-line"></i> <strong>Riwayat</strong>: melihat jejak proses data, yang juga tercatat pada riwayat di akun Admin.</li>'
                 + '<li><i class="ri-edit-line"></i> <strong>Ubah Data</strong>: memperbaiki atau mengganti berkas.</li></ul>' },
         { h: 'kompilasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terkompilasi'); }, pos: 'bawah',
             sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Setelah berstatus Terkompilasi',
-            isi: '<p>Data yang telah <strong>Terkompilasi</strong> tidak dapat diubah. Aksi yang tersedia hanya Detail Data dan Riwayat Data. '
+            isi: '<p>Data yang telah <strong>Terkompilasi</strong> tidak dapat diubah. Aksi yang tersedia hanya Detail Data dan Riwayat. '
                 + 'Berita Acara yang telah ditandatangani dapat diunduh melalui <i class="ri-file-text-line"></i> atau Riwayat.</p><p>Data terkompilasi diteruskan secara otomatis ke tahap <strong>Integrasi Data</strong>.</p>' },
         { h: 'kompilasi-data.html', t: function() { return tutBaris('Penggunaan Tanah', 'Revisi Perbaikan'); }, pos: 'bawah',
             sebelum: function() { tutBukaItem('Penggunaan Tanah'); }, j: 'Jika data perlu revisi',
@@ -473,10 +478,10 @@ var TUT_OPERATOR = [
             ]) + '<p class="tut-kecil">Apabila pemeriksaan integrasi menemukan ketidaksesuaian, data dikembalikan kepada Anda beserta catatan revisi dan diperbaiki dengan langkah yang sama seperti pada Kompilasi Data.</p>' },
         { h: 'integrasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terintegrasi'); }, pos: 'bawah',
             sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Data Terintegrasi',
-            isi: '<p>Untuk data <strong>Terintegrasi</strong> Anda dapat:</p><ul class="tut-daftar">'
+            isi: '<p>Untuk data <strong>Terintegrasi</strong>, Anda dapat:</p><ul class="tut-daftar">'
                 + '<li><i class="ri-eye-line"></i> melihat <strong>Detail Data</strong>;</li>'
                 + '<li><i class="ri-history-line"></i> membuka <strong>Riwayat</strong> untuk mengunduh Berita Acara;</li>'
-                + '<li><i class="ri-file-download-line"></i> <strong>Download SHP</strong> dan <i class="ri-link"></i> menyalin tautan layanan pada kolom Download.</li></ul>' },
+                + '<li>mengunduh SHP melalui <i class="ri-file-download-line"></i> <strong>Unduh SHP</strong> dan menyalin tautan layanan melalui <i class="ri-link"></i> <strong>Salin Link</strong> pada kolom Download.</li></ul>' },
         { h: 'integrasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terintegrasi').find('[data-komp-aksi="riwayat"]'); }, pos: 'kiri', klik: true,
             sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Lihat riwayat data',
             isi: '<p>Klik <i class="ri-history-line"></i> <strong>Riwayat</strong> untuk melihat jejak proses data ini.</p>' },
@@ -571,7 +576,7 @@ function tutBabAdmin() {
                     + '<li><i class="ri-eye-line"></i> <strong>Detail & Verifikasi Data</strong></li>'
                     + '<li><i class="ri-history-line"></i> <strong>Riwayat</strong>, termasuk Berita Acara</li>'
                     + '<li><i class="ri-file-text-line"></i> <strong>Berita Acara</strong>: mengunduh BA dan mengunggah BA yang telah ditandatangani</li>'
-                    + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus Data</strong> yang tidak diperlukan</li></ul>' },
+                    + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus</strong> data yang tidak diperlukan</li></ul>' },
             { h: 'kompilasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terupload').find('[data-komp-aksi="verifikasi"]'); }, pos: 'kiri', klik: true,
                 sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Buka formulir verifikasi',
                 isi: '<p>Klik <i class="ri-eye-line"></i> untuk meninjau data sebelum melakukan verifikasi.</p>' },
@@ -591,7 +596,7 @@ function tutBabAdmin() {
                 isi: '<ul class="tut-daftar">'
                     + '<li><i class="ri-history-line"></i> <strong>Riwayat</strong>: mengunduh dan mengedit Berita Acara hasil kompilasi.</li>'
                     + '<li><i class="ri-file-text-line"></i> <strong>Berita Acara</strong>: mengunggah BA yang telah ditandatangani.</li>'
-                    + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus Data</strong>: menghapus data yang tidak diperlukan.</li></ul>' }
+                    + '<li><i class="ri-delete-bin-line"></i> <strong>Hapus</strong>: menghapus data yang tidak diperlukan.</li></ul>' }
         ] },
         { judul: 'Integrasi Data', langkah: [
             langkahMenu('kompilasi-data.html', 'integrasi-data.html', 'Buka Integrasi Data',
@@ -617,9 +622,9 @@ function tutBabAdmin() {
                 isi: '<p>Apabila masih terdapat poin yang belum sesuai, isi catatan lalu klik <strong>Revisi</strong>; data akan dikembalikan ke Operator. '
                     + 'Apabila seluruh poin telah sesuai, klik <strong>Verifikasi Data</strong>: status berubah menjadi <strong>Terintegrasi</strong>.</p>' },
             { h: 'integrasi-data.html', t: function() { return tutBaris('Bidang Tanah', 'Terintegrasi').find('[data-komp-aksi="unduh"], [data-komp-aksi="link"]'); }, pos: 'kiri',
-                sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Download SHP & Link View Layer',
-                isi: '<p>Untuk data <strong>Terintegrasi</strong> tersedia <i class="ri-file-download-line"></i> <strong>Download SHP</strong> dan <i class="ri-link"></i> <strong>Link View Layer</strong>. '
-                    + 'Aksi Riwayat (edit BA), Hapus Data, dan unggah BA bertanda tangan juga tetap tersedia.</p>' }
+                sebelum: function() { tutBukaItem('Bidang Tanah'); }, j: 'Unduh SHP & Salin Link',
+                isi: '<p>Untuk data <strong>Terintegrasi</strong> tersedia <i class="ri-file-download-line"></i> <strong>Unduh SHP</strong> dan <i class="ri-link"></i> <strong>Salin Link</strong> untuk menyalin tautan layanan. '
+                    + 'Aksi Riwayat (edit BA), Hapus, dan unggah BA bertanda tangan juga tetap tersedia.</p>' }
         ] },
         { judul: 'Data Derivatif', langkah: [
             langkahMenu('integrasi-data.html', 'list-data-derivatif.html', 'Buka List Data Derivatif',
@@ -637,13 +642,13 @@ function tutBabAdmin() {
                 isi: '<p>Klik tombol ini untuk membuka formulir unggah data derivatif.</p>' },
             { h: 'unggah-derivatif.html', modal: 'unggah-derivatif', buka: tutBukaTambah, t: ['#crud-modal .igt-crud-form__baris:eq(0)', '#crud-modal .igt-crud-form__baris:eq(1)', '#crud-modal .igt-crud-form__catatan'],
                 j: 'Layer, SHP & pemetaan atribut',
-                isi: '<p>Pilih layer derivatif, unggah SHP (ZIP), lalu atur pemetaan atribut dan klik <strong>Terapkan Pemetaan</strong>.</p>' + TUT_TEKS.pemetaanAtribut },
+                isi: '<p>Pilih layer derivatif, unggah SHP (ZIP), lalu klik <strong>Periksa / Atur Pemetaan Atribut</strong> untuk memetakan kolom SHP ke atribut layer.</p>' + TUT_TEKS.pemetaanAtribut },
             { h: 'unggah-derivatif.html', modal: 'unggah-derivatif', buka: tutBukaTambah, t: '#crud-modal [data-simpan]', pos: 'atas', j: 'Unggah dan Tayangkan',
                 isi: '<p>Klik <strong>Unggah dan Tayangkan</strong>. Apabila data sesuai, status langsung menjadi <strong>Disetujui</strong> tanpa menunggu verifikasi.</p>' + TUT_TEKS.baselineBidang },
             langkahMenu('unggah-derivatif.html', 'verifikasi-derivatif.html', 'Buka Verifikasi Derivatif',
                 '<p>Pengajuan data derivatif dari Operator dan Pengguna Umum di satuan kerja Anda masuk ke menu ini untuk diperiksa.</p>'),
             { h: 'verifikasi-derivatif.html', t: '.igt-crud-tabs', pos: 'bawah', j: 'Dua sumber pengajuan',
-                isi: '<p><strong>Pengajuan Internal</strong> berasal dari Operator, Umum, dan Admin; <strong>Layanan Publik</strong> berasal dari masyarakat atau badan usaha melalui portal publik.</p>' },
+                isi: '<p><strong>Pengajuan Internal</strong> berasal dari Operator, Pengguna Umum, dan Admin; <strong>Layanan Publik</strong> berasal dari masyarakat atau badan usaha melalui portal publik.</p>' },
             { h: 'verifikasi-derivatif.html', t: '.igt-crud-tabel', pos: 'atas', j: 'Daftar pengajuan',
                 isi: '<p>Periksa pengunggah, layer, SLD, jumlah fitur, status, dan <strong>Masa Berlaku</strong>. Gunakan pilihan Status di atas tabel untuk menyaring daftar.</p>'
                     + '<div class="tut-catatan">Pengajuan yang belum diverifikasi hingga masa berlakunya habis akan terhapus secara otomatis oleh sistem.</div>' },
@@ -705,7 +710,7 @@ var TUTORIAL_TUR = {
     },
     'admin-kantah': {
         peran: 'kantah-gunungkidul', nama: 'Admin Kantah', judul: 'Admin Kantah', ikon: 'ri-building-line', warna: 'hijau',
-        akun: 'Admin Kantah Kabupaten Gunungkidul', lingkup: 'kantah Anda (wilayah Kabupaten Gunungkidul)',
+        akun: 'Admin Kantah Kab. Gunungkidul', lingkup: 'kantah Anda (wilayah Kabupaten Gunungkidul)',
         kunci: 'Wilayah Terkunci (Gunungkidul)', penjelasanKunci: 'Data secara otomatis terfilter pada Kabupaten Gunungkidul; data wilayah lain tidak dapat diakses.',
         peta: 'Peta secara otomatis diperbesar ke Kabupaten Gunungkidul dan pilihan wilayah lain dikunci.',
         ringkas: 'Memverifikasi data dalam wilayah satu kabupaten/kota. Contoh: Kantah Kabupaten Gunungkidul.',
