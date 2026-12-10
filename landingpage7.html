@@ -378,6 +378,7 @@
         .chip i { color: var(--biru-600); font-size: 16px; }
         .chip--1 { left: 14px; top: 14px; }
         .chip--2 { right: 14px; bottom: 14px; }
+        
 
         /* ---------- Berita ---------- */
         .berita-grid { display: grid; gap: 20px; }
@@ -564,22 +565,25 @@
         .merek__logo { box-shadow: 0 0 0 1px var(--garis), 0 2px 10px rgb(13 27 46 / .06); }
         .tombol-menu { background: var(--permukaan); }
 
-        /* Hero putih */
+        /* Hero putih (diringkas agar kartu Profil tampak di tengah page 1 & 2) */
         .hero {
             color: var(--tinta);
+            padding: calc(var(--header-h) + 28px) 0 36px;
             background:
                 radial-gradient(70% 55% at 50% 0%, rgb(185 219 255 / .55), transparent 70%),
                 radial-gradient(45% 40% at 85% 75%, rgb(243 162 11 / .08), transparent 70%),
                 linear-gradient(180deg, #fff 0%, #fff 55%, var(--biru-50) 100%);
         }
+        @media (min-width: 900px) { .hero { padding: calc(var(--header-h) + 22px) 0 132px; } }
         .hero::before { opacity: .7; background-image: radial-gradient(rgb(24 96 169 / .16) 1px, transparent 1.2px); }
-        .hero h1 { color: var(--navy-900); }
+        .hero h1 { color: var(--navy-900); margin: 4px auto 12px; }
         .hero h1 span:not(.sorot) { background: none; color: inherit; }
         .hero h1 .sorot { background-image: linear-gradient(90deg, var(--biru-600) 0%, var(--biru-500) 55%, var(--amber-500) 100%); }
         /* Judul satu baris dan keterangan dua baris di layar lebar */
         .hero__teks { max-width: 1120px; }
-        .hero h1 { font-size: clamp(30px, 4.6vw, 58px); }
+        .hero h1 { font-size: clamp(28px, 4.3vw, 52px); }
         @media (min-width: 900px) { .hero h1 { white-space: nowrap; } }
+        .hero__aksi { margin-top: 20px; }
         /* Tombol What's New: biru senada judul */
         .tbl--baru {
             position: relative; overflow: hidden; isolation: isolate; color: #fff;
@@ -601,6 +605,7 @@
         .aurora span:nth-child(3) { opacity: .12; }
 
         /* Peta: petak biru bertepi putih di atas latar putih */
+        .peta { max-width: 780px; margin-top: 14px; }
         .peta .prov { --tepi: #fff; stroke-width: .8; }
         .peta .t0 { --isi: rgb(24 96 169 / .22); }
         .peta .t1 { --isi: rgb(24 96 169 / .32); }
@@ -615,9 +620,30 @@
         @keyframes utuh { 0% { filter: none; } 35% { filter: drop-shadow(0 0 14px rgb(243 162 11 / .55)) brightness(1.08); } 100% { filter: none; } }
         .tooltip-peta { background: var(--navy-900); color: #fff; }
 
+        /* Jembatan Profil (Kompilasi, Integrasi, Sinkronisasi) di tengah page 1 & 2 */
+        .bagian--jembatan { padding: 40px 0 64px; }
+        @media (min-width: 900px) {
+            .bagian--jembatan { padding: 0 0 68px; }
+            .jembatan-profil { position: relative; z-index: 3; margin-top: -118px; }
+        }
+        .jembatan-profil__kepala {
+            display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+            gap: 8px 24px; margin-bottom: 18px; max-width: none;
+        }
+        .jembatan-profil__kepala h2 { margin-top: 6px; font-size: clamp(22px, 2.5vw, 32px); }
+        .jembatan-profil__kepala p { margin-top: 0; font-size: 15px; max-width: 44ch; }
+        .bagian--jembatan .langkah { padding: 22px 24px; }
+        .bagian--jembatan .langkah__atas { margin-bottom: 14px; }
+        .bagian--jembatan .langkah__ikon { width: 58px; height: 58px; border-radius: 16px; }
+        .bagian--jembatan .langkah__ikon svg { width: 34px; height: 34px; }
+        .bagian--jembatan .langkah__no { font-size: 36px; }
+        .bagian--jembatan .langkah h3 { font-size: 21px; margin-bottom: 8px; }
+        .bagian--jembatan .langkah p { font-size: 14.5px; }
+        .bagian--jembatan .langkah__kaki { margin-top: 16px; padding-top: 12px; font-size: 13.5px; }
+        @media (min-width: 900px) { .bagian--jembatan .alur::before { top: 52px; } }
 
-        .hero__mitra { background: #fff; border-top-color: var(--garis); }
-        .mitra a { border: 1px solid var(--garis); }
+        .hero__mitra { background: transparent; border-top: 0; margin-top: 32px; padding: 8px 0 0; }
+        .mitra a { border: 1px solid var(--garis); box-shadow: var(--bayang); }
         .mitra a:hover { box-shadow: 0 10px 24px rgb(13 27 46 / .1); border-color: var(--biru-200); }
 
         /* Jasa Akses IGT: kartu terang */
@@ -638,18 +664,1430 @@
         .fitur i { background: var(--biru-100); border-color: var(--biru-200); color: var(--biru-600); }
         .fitur span { color: var(--tinta-3); }
         .volatil__url { color: var(--tinta-3); }
-        .jendela { box-shadow: 0 30px 70px rgb(13 27 46 / .16), 0 0 0 1px var(--garis); }
+        .jendela { box-shadow: 0 30px 70px rgba(11, 13, 15, 0.16), 0 0 0 1px var(--garis); }
 
-        /* Footer terang */
-        .kaki { color: var(--tinta-2); background: var(--permukaan); border-top: 1px solid var(--garis); }
-        .kaki::before { background-image: radial-gradient(rgb(24 96 169 / .14) 1px, transparent 1.2px); }
-        .kaki .merek, .kaki h3 { color: var(--tinta); }
-        .kaki a:hover { color: var(--biru-600); }
-        .kaki li i { color: var(--biru-600); }
-        .kaki__bawah { border-top-color: var(--garis); }
-        .sosmed a { background: #fff; border-color: var(--garis); color: var(--tinta-2); }
-        .sosmed a:hover { background: var(--biru-600); border-color: var(--biru-600); color: #fff; }
-    </style>
+        /* =========================================================
+           Bagian Kontak Kami Hero, Survei, Statistik Pengunjung, Lokasi & Footer
+           ========================================================= */
+        .penutup-bungkus {
+            background: linear-gradient(180deg, #eff5fc 0%, #f4f8fd 55%, #eaf1fa 100%);
+            scroll-margin-top: var(--header-h);
+            padding-bottom: 0;
+        }
+        .kontak-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(108deg, #f8fbff 0%, #eef5fe 52%, #dcebfa 100%);
+            padding: 20px 0 34px;
+        }
+        .kontak-hero .wadah {
+            position: relative;
+            z-index: 2;
+        }
+        .kontak-hero__baris {
+            display: grid;
+            grid-template-columns: 0.96fr 1.04fr;
+            align-items: stretch;
+            gap: 16px;
+        }
+        .kontak-hero__isi {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 2px;
+        }
+        .kontak-hero__visual {
+            position: relative;
+            min-height: 196px;
+            border-radius: 20px;
+            overflow: hidden;
+            pointer-events: none;
+            box-shadow: 0 12px 28px rgba(12, 38, 77, 0.08);
+        }
+        .kontak-hero__sky {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+            background: linear-gradient(180deg, #5da0e8 0%, #8bc0f4 55%, #cde4fb 100%);
+            overflow: hidden;
+        }
+        .kontak-hero__photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .kontak-hero__strip {
+            position: absolute;
+            top: 0;
+            left: 2%;
+            width: 54px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.25));
+            transform: skewX(-20deg);
+        }
+        .kontak-hero__accent {
+            position: absolute;
+            right: -36px;
+            bottom: -18px;
+            width: 170px;
+            height: 128px;
+            border-top-left-radius: 90px;
+            background: linear-gradient(145deg, #1b65c4 0%, #0d3e87 100%);
+            transform: rotate(-16deg);
+            opacity: 0.94;
+            box-shadow: -8px -6px 24px rgba(11, 47, 102, 0.2);
+        }
+        .kontak-hero__aksi {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .kontak-survei-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--biru-600);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(24, 96, 169, 0.24);
+            transition: background-color .2s, transform .2s, box-shadow .2s;
+        }
+        .kontak-survei-btn:hover {
+            background: var(--navy-900);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(10, 35, 66, 0.28);
+        }
+        .kontak-hero__judul {
+            font-family: var(--font-judul);
+            font-size: clamp(26px, 3vw, 35px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+            color: var(--navy-950);
+        }
+        .kontak-hero__judul span { color: var(--biru-600); }
+        .kontak-hero__desk {
+            font-size: 13.8px;
+            line-height: 1.5;
+            color: var(--tinta-2);
+            max-width: 520px;
+            margin-bottom: 12px;
+        }
+        .kontak-hero__garis {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .kontak-hero__garis span:first-child {
+            width: 44px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--biru-600);
+        }
+        .kontak-hero__garis span:last-child {
+            width: 28px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--amber-500);
+        }
+
+        .bagian--penutup {
+            position: relative;
+            z-index: 4;
+            margin-top: -16px;
+            padding: 0 0 28px;
+            background: transparent;
+        }
+
+        /* Kartu Utama Kontak (3 Kolom Terpadu: Informasi Kontak | Statistik Pengunjung | Lokasi Kami) */
+        .kontak-utama {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(218, 230, 245, 0.95);
+            box-shadow: 0 14px 38px rgba(12, 38, 77, 0.08);
+            padding: 20px 22px;
+            display: grid;
+           grid-template-columns: 1.12fr 0.90fr 1.04fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+        .kontak-kolom {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .kontak-kolom--garis {
+            padding-right: 20px;
+            border-right: 1px solid var(--garis);
+        }
+        .kontak-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: var(--font-judul);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy-950);
+            margin-bottom: 3px;
+        }
+        .kontak-heading__bar {
+            width: 4px;
+            height: 18px;
+            border-radius: 4px;
+            background: var(--biru-600);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .kontak-sub {
+            font-size: 12.5px;
+            line-height: 1.4;
+            color: var(--tinta-3);
+            margin-bottom: 12px;
+        }
+
+        /* Grid Informasi Kontak (2x2) */
+        .info-list {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 10px;
+            flex: 1;
+            align-content: start;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px;
+            background: #f6f9fe;
+            border: 1px solid #e7effa;
+            border-radius: 14px;
+            transition: border-color .2s, background-color .2s;
+            min-width: 0;
+        }
+        
+        
+        .info-item:nth-child(n+3) {
+    min-height: 115px;
+        }
+        .info-item:hover { border-color: #c8dcf7; background: #eff5fe; }
+        .info-item__icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--biru-100);
+            color: var(--biru-600);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        /* Menghilangkan lingkaran di belakang ikon informasi kontak */
+.info-item__icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-top: 2px;
+}
+        
+        .info-item > div:last-child { min-width: 0; }
+        .info-item__label { font-size: 12.5px; font-weight: 700; color: var(--navy-950); margin-bottom: 2px; }
+        .info-item__value { font-size: 11.2px; line-height: 1.45; color: var(--tinta-2); }
+        .info-item__value a { text-decoration: none; }
+        .info-item__value--email a { white-space: nowrap; }
+        .info-item__value a:hover { color: var(--biru-600); text-decoration: underline; }
+        /* Baris Telepon dan WhatsApp */
+            .telepon-baris {
+         display: flex;
+         align-items: center;
+         gap: 7px;
+         margin-top: 5px;
+        }
+        .telepon-baris .ri-phone-fill {
+        color: #2468d8;
+        }
+        .telepon-baris .ri-whatsapp-fill {
+        color: #25D366;
+         font-size: 16px;
+        }
+        .telepon-baris a {
+         color: inherit;
+         text-decoration: none;
+        }
+        .telepon-baris a:hover {
+          color: #25D366;
+        }
+        .info-konten-telepon {
+    width: 100%;
+    text-align: left;
+}
+
+.info-konten-telepon .info-item__value {
+    text-align: left !important;
+}
+
+.info-konten-telepon .telepon-baris {
+    display: flex;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    margin: 4px 0;
+}
+        /* Statistik Pengunjung (menggantikan Menu Cepat) */
+        .stat-daftar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .stat-kartu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: #f6f9fe;
+            border: 1px solid #e7effa;
+            border-radius: 14px;
+            transition: transform .18s, border-color .18s, box-shadow .18s, background-color .18s;
+        }
+        .stat-kartu:hover {
+            transform: translateY(-1px);
+            border-color: #c8dcf7;
+            box-shadow: 0 6px 16px rgba(24, 96, 169, 0.08);
+            background: #ffffff;
+        }
+        .stat-kartu__ikon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .stat-kartu__ikon--biru { background: #e5effe; color: #2468d8; }
+        .stat-kartu__ikon--amber { background: #fef5d8; color: #d99306; }
+        .stat-kartu__ikon--hijau { background: #e3f8ec; color: #1fa754; }
+        .stat-kartu__isi { min-width: 0; }
+        .stat-kartu__nilai {
+            font-family: var(--font-judul);
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--navy-950);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-kartu__label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tinta-3);
+            margin-top: 2px;
+        }
+        .stat-kartu__label .titik-hidup { width: 7px; height: 7px; flex-shrink: 0; }
+
+        /* Lokasi Kami */
+        .kartu-peta { display: flex; flex-direction: column; }
+        .peta-lokasi__kepala {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .peta-lokasi__judul {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-judul);
+            font-size: 17.5px;
+            font-weight: 700;
+            color: var(--navy-950);
+            margin-bottom: 2px;
+        }
+        .peta-lokasi__judul i { color: var(--biru-600); font-size: 18px; }
+        .peta-lokasi__sub { font-size: 12.5px; color: var(--tinta-3); }
+        .btn-gmaps {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #d9e4f2;
+            background: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy-950);
+            white-space: nowrap;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(12, 38, 77, 0.05);
+            transition: border-color .2s, transform .2s;
+        }
+        .btn-gmaps:hover { border-color: var(--biru-600); transform: translateY(-1px); }
+        .map-viewport {
+            position: relative;
+            flex: 1;
+            min-height: 210px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #dce6f3;
+            background: #e9eff6;
+        }
+        .map-canvas {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 210px;
+            transition: transform .25s ease;
+            transform-origin: center center;
+        }
+        .map-popup {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            background: #ffffff;
+            padding: 9px 13px;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(12, 38, 77, 0.14);
+            border: 1px solid #e6edf7;
+            font-size: 11.5px;
+            line-height: 1.35;
+            color: var(--navy-950);
+            text-align: center;
+            white-space: nowrap;
+            z-index: 3;
+        }
+        .map-popup strong {
+            display: block;
+            font-family: var(--font-judul);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .map-popup span {
+            color: var(--tinta-3);
+            font-weight: 500;
+        }
+        .map-popup::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            margin-left: -6px;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            transform: rotate(45deg);
+            border-right: 1px solid #e6edf7;
+            border-bottom: 1px solid #e6edf7;
+        }
+        .map-pin {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            z-index: 3;
+            filter: drop-shadow(0 6px 8px rgba(185, 28, 28, 0.35));
+        }
+        .btn-expand-map {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #dce5f2;
+            box-shadow: 0 4px 14px rgba(12, 38, 77, 0.1);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy-950);
+            cursor: pointer;
+        }
+        .btn-expand-map:hover { background: #ffffff; color: var(--biru-600); }
+        .map-zoom-controls {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(12, 38, 77, 0.1);
+        }
+        .map-zoom-controls button {
+            width: 32px;
+            height: 30px;
+            border: 0;
+            background: transparent;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--navy-950);
+            cursor: pointer;
+        }
+        .map-zoom-controls button + button { border-top: 1px solid #e6edf7; }
+        .map-zoom-controls button:hover { background: var(--biru-50); color: var(--biru-600); }
+
+        /* Footer Full-Bleed Modern Navy */
+        .kaki-baru {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(115deg, #061b3d 0%, #0b316b 52%, #114794 100%);
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 32px 0 20px;
+        }
+        .kaki-baru .wadah {
+            position: relative;
+            z-index: 1;
+        }
+        .kaki-baru__hiasan {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.14;
+            z-index: 0;
+        }
+        .kaki-baru__grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.45fr 1.25fr 0.62fr 1.15fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .kaki-baru__kolom {
+            min-width: 0;
+        }
+        .kaki-baru__kolom--garis {
+            padding-left: 26px;
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .kaki-baru .merek { color: #ffffff; margin-bottom: 10px; }
+        .kaki-baru .merek__logo {
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 5px 8px;
+        }
+        .kaki-baru .merek__teks small { opacity: 0.82; }
+        .kaki-baru__copy {
+            font-size: 12.2px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.78);
+        }
+        .kaki-baru__judul {
+            font-family: var(--font-judul);
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .kaki-baru__tautan {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, auto));
+            gap: 9px 22px;
+            justify-content: start;
+        }
+        .kaki-baru__tautan a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12.5px;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, 0.84);
+            text-decoration: none;
+            transition: color .2s, transform .2s;
+        }
+        .kaki-baru__tautan a:hover { color: #ffffff; transform: translateX(2px); }
+        .kaki-baru__tautan i { font-size: 14px; opacity: 0.72; }
+        .kaki-baru__sosmed { display: flex; align-items: center; gap: 10px; }
+        .kaki-baru__sosmed a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            text-decoration: none;
+            transition: transform .2s, background-color .2s, color .2s, border-color .2s;
+        }
+        .kaki-baru__sosmed a:hover {
+            transform: translateY(-2px);
+            background: var(--amber-400);
+            border-color: var(--amber-400);
+            color: var(--navy-950);
+        }
+        .kaki-baru__bantuan-kartu {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 18px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(6px);
+            text-decoration: none;
+            color: #ffffff;
+            transition: background-color .2s, border-color .2s, transform .2s;
+        }
+        .kaki-baru__bantuan-kartu:hover {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(255, 255, 255, 0.42);
+            transform: translateY(-1px);
+        }
+        .kaki-baru__bantuan-kiri {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .kaki-baru__bantuan-kiri i { font-size: 26px; color: #ffffff; flex-shrink: 0; }
+        .kaki-baru__bantuan-kiri strong { display: block; font-family: var(--font-judul); font-size: 14px; font-weight: 700; line-height: 1.25; }
+        .kaki-baru__bantuan-kiri span { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .kaki-baru__bantuan-panah {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--amber-500);
+            color: var(--navy-950);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: background-color .2s;
+        }
+        .kaki-baru__bantuan-kartu:hover .kaki-baru__bantuan-panah { background: var(--amber-400); }
+        .kaki-baru__bawah {
+            position: relative;
+            z-index: 1;
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 16px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        /* Modal Peta Besar */
+        .modal-peta-latar {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 19, 39, 0.58);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 120;
+        }
+        .modal-peta-latar.open { display: flex; }
+        .modal-peta-kotak {
+            width: 100%;
+            max-width: 720px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--bayang-lg);
+        }
+        .modal-peta-kepala {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--garis);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-judul);
+            font-weight: 700;
+        }
+        .modal-peta-tutup {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--permukaan);
+            color: var(--navy-950);
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .modal-peta-isi { padding: 20px; }
+
+        @media (max-width: 1080px) {
+            .stats-bar { grid-template-columns: repeat(3, 1fr); }
+            .survey-box { grid-column: 1 / -1; }
+            .kontak-grid { grid-template-columns: 1fr; }
+            .kaki-baru__shell { flex-direction: column; }
+            .kaki-baru__navy { clip-path: none; border-top-left-radius: 32px; padding: 22px 24px; flex-wrap: wrap; }
+            .kaki-baru__gold { display: none; }
+            .kaki-baru__bantuan { width: 100%; border-top: 3px solid var(--amber-500); }
+        }
+         @media (max-width: 768px) {
+            .kontak-hero { flex-direction: column; align-items: flex-start; min-height: auto; }
+            .kontak-hero__isi { max-width: 100%; }
+            .kontak-hero__visual { width: 100%; opacity: 0.18; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .stat-item:not(:last-child)::after { display: none; }
+            .kartu-kontak--split { grid-template-columns: 1fr; }
+            .kontak-info { padding-right: 0; padding-bottom: 20px; border-right: none; border-bottom: 1px solid var(--garis); }
+            .kaki-baru__batas { display: none; }
+            .peta-lokasi__kepala { flex-direction: column; }
+        }
+    
+        /* ---------- Carousel Jasa Akses IGT / Download QGIS ---------- */
+        .layanan-layout {
+            display: grid;
+            grid-template-columns: minmax(70px, .62fr) 42px minmax(105, 5fr) 42px minmax(105px, .62fr);
+            align-items: stretch;
+            gap: 12px;
+        }
+        .layanan-main { min-width: 0; }
+        .layanan-sisi {
+            position: relative;
+            min-width: 0;
+            min-height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--garis);
+            border-radius: 22px;
+            background: linear-gradient(160deg, #eaf3ff, #fff 55%, #fff4dc);
+            box-shadow: var(--bayang);
+            isolation: isolate;
+        }
+        .layanan-sisi::after {
+            content: ""; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, rgb(5 19 39 / .04), rgb(5 19 39 / .76));
+            pointer-events: none;
+        }
+        .layanan-sisi__konten {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 12px; padding: 12px 8px;
+            text-align: center; opacity: 0; transform: scale(1.04);
+            transition: opacity .55s ease, transform .65s ease;
+        }
+        .layanan-sisi__konten.is-terpilih { opacity: 1; transform: scale(1); }
+        .layanan-sisi__qgis { color: #fff; background: radial-gradient(circle at 50% 25%, rgb(243 162 11 / .3), transparent 38%), linear-gradient(145deg, #12396d, #1860a9 58%, #0a2342); }
+        .layanan-sisi__qgis i { font-size: clamp(34px, 4vw, 58px); filter: drop-shadow(0 8px 15px rgb(0 0 0 / .2)); }
+        .layanan-sisi__qgis strong, .layanan-sisi__igt strong { font-family: var(--font-judul); font-size: clamp(12px, 1.2vw, 16px); line-height: 1.25; }
+        .layanan-sisi__qgis span, .layanan-sisi__igt span { font-size: 11px; line-height: 1.4; opacity: .88; }
+        .layanan-sisi__qgis .layanan-sisi__cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 7px 9px; border-radius: 999px; color: #092b62; background: #fff; font-size: 10px; font-weight: 800; text-decoration: none; }
+        .layanan-sisi__igt { color: #fff; background: #12396d; }
+        .layanan-sisi__igt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: .72; }
+        .layanan-sisi__igt strong, .layanan-sisi__igt span, .layanan-sisi__igt i { position: relative; z-index: 2; }
+        .layanan-sisi__igt i { font-size: clamp(30px, 3.5vw, 48px); }
+        .volatil__panah-wrap { display: flex; align-items: center; justify-content: center; }
+        .volatil.volatil--carousel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+            padding: 36px 24px 24px;
+        }
+        .volatil__slide {
+            grid-area: 1 / 1;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(22px);
+            transition: opacity .55s ease, transform .55s ease, visibility .55s;
+        }
+        .volatil__slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+        .volatil__slide h2 { margin: 14px 0 16px; font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
+        .volatil__slide h2 span { color: var(--biru-600); }
+        .volatil__slide > div > p { color: var(--tinta-2); font-size: 17px; }
+        .volatil__slide .jendela { min-width: 0; }
+        .volatil__slide .jendela__isi { overflow: hidden; }
+        .volatil__kontrol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .volatil__panah {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--garis);
+            border-radius: 50%;
+            color: var(--biru-700);
+            background: #fff;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s, transform .2s;
+        }
+        .volatil__panah:hover { color: #fff; background: var(--biru-600); border-color: var(--biru-600); transform: scale(1.06); }
+        .volatil__titik { display: flex; align-items: center; gap: 8px; }
+        .volatil__titik button {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: 0;
+            border-radius: 99px;
+            background: #c5d2e1;
+            cursor: pointer;
+            transition: width .25s, background .25s;
+        }
+        .volatil__titik button[aria-current="true"] { width: 25px; background: var(--biru-600); }
+        .qgis-preview {
+            min-height: 300px;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            color: #fff;
+            text-align: center;
+            background:
+                radial-gradient(circle at 80% 15%, rgb(243 162 11 / .28), transparent 32%),
+                linear-gradient(145deg, #12396d, #1860a9 58%, #0f2f57);
+        }
+        .qgis-preview__logo {
+            display: grid;
+            place-items: center;
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 18px;
+            border: 1px solid rgb(255 255 255 / .3);
+            border-radius: 28px;
+            background: rgb(255 255 255 / .12);
+            box-shadow: 0 18px 40px rgb(5 19 39 / .25);
+        }
+        .qgis-preview__logo i { font-size: 58px; color: #fff; }
+        .qgis-preview strong { display: block; font-family: var(--font-judul); font-size: 25px; }
+        .qgis-preview p { margin-top: 8px; color: rgb(255 255 255 / .78); font-size: 14px; }
+        .qgis-preview__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+        .qgis-preview__chips span {
+            padding: 6px 10px;
+            border: 1px solid rgb(255 255 255 / .24);
+            border-radius: 999px;
+            background: rgb(255 255 255 / .1);
+            font-size: 11px;
+        }
+        @media (min-width: 960px) {
+            .volatil.volatil--carousel { padding: 48px 42px 30px; }
+            .volatil__slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 42px; }
+        }
+        @media (max-width: 959px) {
+            .layanan-layout { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 8px; }
+            .layanan-sisi { display: none; }
+            .layanan-layout > .volatil__panah-wrap:first-of-type { grid-column: 1; }
+            .layanan-main { grid-column: 2; grid-row: 1; }
+            .layanan-layout > .volatil__panah-wrap:last-of-type { grid-column: 3; }
+        }
+        @media (max-width: 600px) {
+            .volatil.volatil--carousel { padding: 28px 20px 24px; border-radius: 24px; }
+            .volatil__slide { gap: 24px; }
+            .qgis-preview { min-height: 230px; }
+            .volatil__slide .volatil__aksi { align-items: flex-start; }
+            .volatil__slide .volatil__url { overflow-wrap: anywhere; }
+            .layanan-layout { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 5px; }
+            .layanan-layout .volatil__panah { width: 30px; height: 30px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .volatil__slide { transition: none; transform: none; }
+        }
+
+        /* ---------- Modern refresh: layanan IGT & QGIS ---------- */
+        #jasa-akses-igt {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(54px, 7vw, 92px) 0;
+            background: linear-gradient(135deg, #071b36 0%, #0b2d55 48%, #103d70 100%);
+        }
+        #jasa-akses-igt::before,
+        #jasa-akses-igt::after {
+            content: ""; position: absolute; z-index: -1; pointer-events: none;
+            border-radius: 50%; filter: blur(2px);
+        }
+        #jasa-akses-igt::before { width: 520px; height: 520px; top: -300px; right: -80px; background: rgb(53 145 232 / .2); }
+        #jasa-akses-igt::after { width: 440px; height: 440px; bottom: -300px; left: -100px; background: rgb(244 169 54 / .12); }
+        #jasa-akses-igt .wadah { position: relative; }
+        .layanan-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; color: #fff; }
+        .layanan-heading__eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 13px; padding: 7px 13px; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; color: #d9eaff; background: rgb(255 255 255 / .08); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .layanan-heading__eyebrow i { color: #ffc45b; font-size: 15px; }
+        .layanan-heading h2 { margin: 0 0 12px; color: #fff; font-family: var(--font-judul); font-size: clamp(27px, 4vw, 42px); line-height: 1.12; letter-spacing: -.035em; }
+        .layanan-heading p { max-width: 620px; margin: 0 auto; color: #c4d6ea; font-size: 15px; line-height: 1.7; }
+        .layanan-layout { grid-template-columns: minmax(118px, .72fr) 46px minmax(0, 5.2fr) 46px minmax(118px, .72fr); gap: 13px; align-items: center; }
+        .layanan-sisi { min-height: 430px; border: 1px solid rgb(255 255 255 / .22); border-radius: 24px; box-shadow: 0 24px 55px rgb(0 0 0 / .22); background: #102f53; }
+        .layanan-sisi::after { background: linear-gradient(180deg, rgb(4 17 34 / .08) 10%, rgb(4 17 34 / .88) 100%); }
+        .layanan-sisi__konten { justify-content: flex-end; padding: 18px 12px 22px; gap: 11px; }
+        .layanan-sisi__qgis { background: radial-gradient(circle at 50% 24%, rgb(255 195 80 / .38), transparent 32%), linear-gradient(145deg, #164c7d, #0a2342 75%); }
+        .layanan-sisi__qgis::before { content: ""; position: absolute; inset: 12% 12% 34%; border: 1px solid rgb(255 255 255 / .15); border-radius: 22px; background: linear-gradient(145deg, rgb(255 255 255 / .12), transparent), repeating-linear-gradient(45deg, transparent 0 17px, rgb(255 255 255 / .06) 18px 19px); }
+        .layanan-sisi__qgis i { position: relative; z-index: 2; display: grid; place-items: center; width: 70px; height: 70px; border: 1px solid rgb(255 255 255 / .25); border-radius: 22px; background: rgb(255 255 255 / .13); font-size: 38px; }
+        .layanan-sisi__qgis strong, .layanan-sisi__igt strong { font-size: 14px; }
+        .layanan-sisi__qgis span, .layanan-sisi__igt span { font-size: 11px; }
+        .layanan-sisi__qgis .layanan-sisi__cta { padding: 8px 12px; font-size: 10px; }
+        .layanan-sisi__igt img { opacity: .9; }
+        .layanan-sisi__igt i { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid rgb(255 255 255 / .28); border-radius: 20px; background: rgb(255 255 255 / .14); font-size: 32px; }
+        .layanan-main { filter: drop-shadow(0 28px 55px rgb(0 0 0 / .2)); }
+        .volatil.volatil--carousel { min-height: 430px; padding: clamp(26px, 4vw, 48px); border: 1px solid rgb(255 255 255 / .8); border-radius: 30px; background: linear-gradient(135deg, #fff 0%, #f7fbff 100%); box-shadow: 0 2px 0 rgb(255 255 255 / .35) inset; }
+        .volatil__slide { gap: clamp(22px, 3vw, 42px); }
+        .volatil__slide h2 { margin: 13px 0 14px; color: #102c4d; font-size: clamp(27px, 3.1vw, 40px); line-height: 1.12; letter-spacing: -.035em; }
+        .volatil__slide h2 span { color: #1673c8; }
+        .volatil__slide > div > p { max-width: 58ch; color: #536b83; font-size: 14px; line-height: 1.75; }
+        .volatil__slide .fitur { display: grid; gap: 12px; margin: 22px 0; }
+        .volatil__slide .fitur li { display: flex; align-items: flex-start; gap: 12px; }
+        .volatil__slide .fitur li > i { flex: 0 0 36px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #dceaf7; border-radius: 12px; color: #1268b4; background: #edf6ff; font-size: 17px; }
+        .volatil__slide .fitur b { display: block; margin: 1px 0 3px; color: #173653; font-size: 13px; }
+        .volatil__slide .fitur span { display: block; color: #718399; font-size: 12px; line-height: 1.5; }
+        .volatil__slide .label-kecil { display: inline-flex; align-items: center; padding: 7px 11px; border: 1px solid #d7e9fa; border-radius: 999px; color: #1768ad; background: #edf6ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .volatil__slide .volatil__aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .volatil__slide .tbl--besar { min-height: 48px; padding: 0 20px; border-radius: 14px; box-shadow: 0 9px 20px rgb(18 104 180 / .18); font-size: 13px; }
+        .volatil__slide .volatil__url { color: #8293a6; font-size: 11px; }
+        .volatil__slide .jendela { overflow: hidden; border: 1px solid #dce7f2; border-radius: 20px; background: #eaf2fa; box-shadow: 0 18px 38px rgb(21 55 88 / .13); }
+        .volatil__slide .jendela__bar { min-height: 38px; background: #f7faff; }
+        .volatil__slide .jendela__isi { min-height: 260px; }
+        .volatil__slide .jendela__isi img { min-height: 260px; object-fit: cover; }
+        .volatil__slide .chip { border: 1px solid rgb(255 255 255 / .45); border-radius: 10px; box-shadow: 0 7px 18px rgb(0 0 0 / .13); backdrop-filter: blur(12px); }
+        .volatil__panah-wrap { position: relative; z-index: 3; }
+        .volatil__panah { width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .32); color: #fff; background: rgb(255 255 255 / .12); box-shadow: 0 8px 22px rgb(0 0 0 / .12); backdrop-filter: blur(10px); }
+        .volatil__panah:hover { color: #0b2d55; background: #fff; border-color: #fff; transform: translateY(-2px); }
+        .volatil__kontrol { margin-top: 23px; }
+        .volatil__titik button { background: rgb(255 255 255 / .38); }
+        .volatil__titik button[aria-current="true"] { background: #ffc45b; }
+        .qgis-preview { min-height: 300px; border-radius: 18px; background: radial-gradient(circle at 78% 18%, rgb(255 190 70 / .28), transparent 28%), linear-gradient(145deg, #164c7d, #0b2d55 65%, #071b36); }
+        .qgis-preview__logo { border-radius: 26px; background: rgb(255 255 255 / .14); }
+        @media (max-width: 959px) {
+            #jasa-akses-igt { padding: 54px 0; }
+            .layanan-layout { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; }
+            .layanan-sisi { display: none; }
+            .volatil__panah { width: 38px; height: 38px; color: #fff; background: #174d7e; border-color: #174d7e; }
+            .volatil__panah:hover { color: #174d7e; background: #fff; }
+        }
+        @media (max-width: 600px) {
+            .layanan-heading { margin-bottom: 24px; padding: 0 10px; }
+            .layanan-heading p { font-size: 13px; }
+            .layanan-layout { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 5px; }
+            .volatil.volatil--carousel { min-height: 0; padding: 24px 18px; border-radius: 22px; }
+            .volatil__slide h2 { font-size: 27px; }
+            .volatil__slide > div > p { font-size: 13px; }
+            .volatil__slide .fitur { gap: 10px; margin: 18px 0; }
+            .volatil__slide .jendela__isi, .volatil__slide .jendela__isi img { min-height: 190px; }
+            .volatil__slide .volatil__aksi { align-items: flex-start; }
+            .volatil__panah { width: 30px; height: 30px; }
+        }
+
+
+        /* ---------- Refinement: ukuran card utama & panel samping ---------- */
+        .layanan-layout {
+            grid-template-columns: minmax(96px, .58fr) 46px minmax(0, 5.35fr) 46px minmax(96px, .58fr);
+            gap: 12px;
+            align-items: stretch;
+        }
+        .layanan-main { min-width: 0; }
+        .volatil.volatil--carousel {
+            min-height: 0;
+            padding: 36px 24px 24px;
+        }
+        @media (min-width: 960px) {
+            .volatil.volatil--carousel { padding: 48px 42px 30px; }
+        }
+        .layanan-sisi {
+            min-height: 100%;
+            border: 1px solid rgb(255 255 255 / .3);
+            border-radius: 26px;
+            box-shadow: 0 22px 48px rgb(0 0 0 / .28), 0 1px 0 rgb(255 255 255 / .18) inset;
+            background: #0b2d55;
+        }
+        .layanan-sisi::after {
+            background: linear-gradient(180deg, rgb(3 15 31 / .02) 0%, rgb(3 15 31 / .18) 38%, rgb(3 15 31 / .92) 100%);
+        }
+        .layanan-sisi__konten {
+            justify-content: flex-end;
+            padding: 20px 12px 24px;
+            gap: 12px;
+        }
+        .layanan-sisi__qgis {
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 27%, rgb(255 194 74 / .34), transparent 33%),
+                radial-gradient(ellipse at 5% 5%, rgb(47 151 230 / .42), transparent 45%),
+                linear-gradient(155deg, #17649a 0%, #0c3b69 48%, #061d39 100%);
+        }
+        .layanan-sisi__qgis::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: .55;
+            background-image:
+                linear-gradient(rgb(210 236 255 / .13) 1px, transparent 1px),
+                linear-gradient(90deg, rgb(210 236 255 / .13) 1px, transparent 1px);
+            background-size: 22px 22px;
+            mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+        }
+        .layanan-sisi__qgis::after {
+            content: "";
+            position: absolute;
+            width: 155px;
+            height: 155px;
+            top: 13%;
+            left: 50%;
+            transform: translateX(-50%) rotate(-12deg);
+            border: 1px solid rgb(255 255 255 / .2);
+            border-radius: 35px;
+            background: linear-gradient(145deg, rgb(255 255 255 / .16), rgb(255 255 255 / .015));
+            box-shadow: 0 22px 55px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .22);
+        }
+        .layanan-sisi__qgis i {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 76px;
+            height: 76px;
+            border: 1px solid rgb(255 255 255 / .35);
+            border-radius: 24px;
+            color: #fff;
+            background: linear-gradient(145deg, rgb(255 255 255 / .24), rgb(255 255 255 / .08));
+            box-shadow: 0 14px 32px rgb(0 0 0 / .22), inset 0 1px 0 rgb(255 255 255 / .3);
+            font-size: 42px;
+            backdrop-filter: blur(10px);
+        }
+        .layanan-sisi__qgis strong,
+        .layanan-sisi__igt strong {
+            position: relative;
+            z-index: 3;
+            font-size: 14px;
+            letter-spacing: -.01em;
+            text-shadow: 0 2px 12px rgb(0 0 0 / .28);
+        }
+        .layanan-sisi__qgis span,
+        .layanan-sisi__igt span {
+            position: relative;
+            z-index: 3;
+            max-width: 22ch;
+            color: rgb(240 248 255 / .82);
+            font-size: 11px;
+            line-height: 1.55;
+            text-shadow: 0 2px 10px rgb(0 0 0 / .3);
+        }
+        .layanan-sisi__qgis .layanan-sisi__cta {
+            position: relative;
+            z-index: 3;
+            margin-top: 4px;
+            padding: 9px 12px;
+            color: #092b50;
+            background: linear-gradient(135deg, #fff, #dceeff);
+            box-shadow: 0 8px 22px rgb(0 0 0 / .2);
+            font-size: 10px;
+        }
+        .layanan-sisi__igt {
+            overflow: hidden;
+            background: #123b66;
+        }
+        .layanan-sisi__igt img {
+            opacity: .68;
+            filter: saturate(1.15) contrast(1.08);
+            transform: scale(1.04);
+            transition: transform .8s ease, opacity .5s ease;
+        }
+        .layanan-sisi__igt.is-terpilih img { transform: scale(1.12); opacity: .82; }
+        .layanan-sisi__igt i {
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            border: 1px solid rgb(255 255 255 / .35);
+            border-radius: 22px;
+            color: #fff;
+            background: rgb(8 44 78 / .46);
+            box-shadow: 0 12px 28px rgb(0 0 0 / .2), inset 0 1px 0 rgb(255 255 255 / .22);
+            font-size: 34px;
+            backdrop-filter: blur(8px);
+        }
+        @media (max-width: 959px) {
+            .layanan-layout { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; }
+            .volatil.volatil--carousel { min-height: 0; }
+        }
+        @media (max-width: 600px) {
+            .volatil.volatil--carousel { padding: 24px 18px; }
+        }
+
+
+
+        /* ---------- Carousel bertingkat: preview kiri-kanan seperti referensi ---------- */
+        @media (min-width: 960px) {
+            #jasa-akses-igt .wadah {
+                width: min(1760px, calc(100% - 72px));
+                max-width: 1760px;
+            }
+            .layanan-layout {
+                position: relative;
+                display: block;
+                min-height: 590px;
+                padding: 0;
+            }
+            .layanan-main {
+                position: relative;
+                z-index: 3;
+                width: min(930px, 58%);
+                margin: 0 auto;
+            }
+            .volatil.volatil--carousel {
+                min-height: 510px;
+                padding: 48px 42px 30px;
+                border-radius: 28px;
+                box-shadow: 0 28px 70px rgb(0 0 0 / .30), 0 1px 0 rgb(255 255 255 / .9) inset;
+            }
+            .volatil__slide {
+                 gap: 34px; }
+            .volatil__slide .jendela__isi,
+            .volatil__slide .jendela__isi img { min-height: 290px; }
+            .layanan-sisi {
+                position: absolute;
+                top: 50%;
+                z-index: 1;
+                display: block;
+                width: min(350px, 24%);
+                height: 455px;
+                min-height: 0;
+                border-radius: 25px;
+                transform: translateY(-50%);
+                opacity: .92;
+                filter: saturate(.88);
+                box-shadow: 0 22px 55px rgb(0 0 0 / .25);
+            }
+            .layanan-sisi:first-child { left: 0; }
+            .layanan-sisi:last-child { right: 0; }
+            .layanan-sisi__konten { padding: 24px 18px 30px; }
+            .layanan-sisi__qgis {
+                background:
+                    radial-gradient(circle at 50% 24%, rgb(255 197 87 / .55), transparent 28%),
+                    radial-gradient(circle at 12% 85%, rgb(48 171 255 / .35), transparent 40%),
+                    repeating-linear-gradient(135deg, rgb(255 255 255 / .045) 0 1px, transparent 1px 18px),
+                    linear-gradient(145deg, #0b2347 0%, #15518a 54%, #0b2c55 100%);
+            }
+            .layanan-sisi__qgis::before {
+                content: "";
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                top: 17%;
+                left: 50%;
+                border: 1px solid rgb(255 255 255 / .26);
+                border-radius: 34px;
+                background: linear-gradient(145deg, rgb(255 255 255 / .16), rgb(255 255 255 / .025));
+                box-shadow: 0 20px 50px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .18);
+                transform: translateX(-50%) rotate(-8deg);
+            }
+            .layanan-sisi__qgis > i {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                place-items: center;
+                width: 86px;
+                height: 86px;
+                margin-bottom: 12px;
+                border: 1px solid rgb(255 255 255 / .38);
+                border-radius: 26px;
+                background: rgb(255 255 255 / .15);
+                backdrop-filter: blur(12px);
+            }
+            .layanan-sisi__igt {
+                background:
+                    radial-gradient(circle at 70% 20%, rgb(78 196 255 / .3), transparent 35%),
+                    linear-gradient(145deg, #102d54, #17669a);
+            }
+            .layanan-sisi__igt img { opacity: .72; filter: saturate(1.15) contrast(1.08); }
+            .layanan-sisi::after {
+                background: linear-gradient(180deg, rgb(4 20 42 / .04) 0%, rgb(4 20 42 / .12) 42%, rgb(4 20 42 / .88) 100%);
+            }
+            .layanan-sisi__qgis strong, .layanan-sisi__igt strong { font-size: 16px; }
+            .layanan-sisi__qgis span, .layanan-sisi__igt span { font-size: 12px; }
+            .volatil__panah-wrap {
+                position: absolute;
+                top: 66%;
+                z-index: 5;
+                width: 58px;
+                transform: translateY(-50%);
+            }
+            .layanan-layout > .volatil__panah-wrap:nth-child(2) { left: 1.5%; }
+            .layanan-layout > .volatil__panah-wrap:nth-child(4) { right: 1.5%; }
+            .volatil__panah {
+                width: 58px;
+                height: 58px;
+                border: 0;
+                color: #193b5c;
+                background: #fff;
+                box-shadow: 0 10px 28px rgb(0 0 0 / .22);
+                font-size: 25px;
+            }
+            .volatil__kontrol { margin-top: 18px; }
+        }
+        @media (max-width: 959px) {
+            .layanan-layout {
+                display: grid;
+                grid-template-columns: 38px minmax(0, 1fr) 38px;
+                min-height: 0;
+                padding: 0;
+            }
+            .layanan-main { width: auto; margin: 0; grid-column: 2; grid-row: 1; }
+            .layanan-sisi { display: none; }
+            .volatil__panah-wrap { position: static; width: auto; transform: none; }
+            .layanan-layout > .volatil__panah-wrap:nth-child(2) { grid-column: 1; grid-row: 1; }
+            .layanan-layout > .volatil__panah-wrap:nth-child(4) { grid-column: 3; grid-row: 1; }
+        }
+        @media (max-width: 600px) {
+            #jasa-akses-igt .wadah { width: calc(100% - 24px); }
+        }
+
+
+        /* Penyelarasan akhir ukuran card utama dan transparansi preview samping */
+        @media (min-width: 960px) {
+            .layanan-main {
+                width: min(930px, 58%);
+            }
+            .volatil.volatil--carousel {
+                min-height: 455px;
+                padding: 40px 38px 28px;
+            }
+            .layanan-sisi {
+                opacity: .68;
+                transition: opacity .45s ease, filter .45s ease;
+            }
+            .layanan-sisi:hover {
+                opacity: .78;
+            }
+        }
+
+        /* Preview samping memakai isi card asli dari slide yang tidak aktif */
+        @media (min-width: 960px) {
+            .layanan-sisi {
+                background: #fff;
+                overflow: hidden;
+                opacity: .88;
+                filter: none;
+            }
+            .layanan-sisi::after { display: none; }
+            .layanan-sisi__preview {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                background: #fff;
+            }
+            .layanan-sisi__preview .volatil__slide {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+                align-content: start;
+                gap: 0 !important;
+                min-height: 0 !important;
+                height: auto;
+                padding: 0;
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: none !important;
+                transform: none !important;
+                transition: none !important;
+                background: #fff;
+            }
+            .layanan-sisi__preview .volatil__slide > div:first-child {
+                padding: 24px 20px 16px;
+            }
+            .layanan-sisi__preview .volatil__slide .label-kecil { font-size: 10px; }
+            .layanan-sisi__preview .volatil__slide h2 {
+                margin: 9px 0 11px;
+                font-size: clamp(19px, 1.55vw, 25px);
+                line-height: 1.16;
+            }
+            .layanan-sisi__preview .volatil__slide > div > p {
+                margin-bottom: 12px;
+                font-size: 11px;
+                line-height: 1.5;
+            }
+            .layanan-sisi__preview .volatil__slide .fitur {
+                gap: 9px;
+                margin: 10px 0;
+            }
+            .layanan-sisi__preview .volatil__slide .fitur li { gap: 8px; }
+            .layanan-sisi__preview .volatil__slide .fitur li > i { font-size: 17px; }
+            .layanan-sisi__preview .volatil__slide .fitur b { font-size: 10px; }
+            .layanan-sisi__preview .volatil__slide .fitur span { font-size: 9px; line-height: 1.35; }
+            .layanan-sisi__preview .volatil__aksi { gap: 7px; margin-top: 12px; }
+            .layanan-sisi__preview .volatil__aksi .tbl { padding: 8px 10px; font-size: 10px; }
+            .layanan-sisi__preview .volatil__url { font-size: 9px; }
+            .layanan-sisi__preview .jendela {
+                width: 100%;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .layanan-sisi__preview .jendela__bar { padding: 8px 10px; }
+            .layanan-sisi__preview .jendela__bar code { font-size: 8px; }
+            .layanan-sisi__preview .jendela__isi,
+            .layanan-sisi__preview .jendela__isi img { min-height: 185px; height: 185px; }
+            .layanan-sisi__preview .jendela__isi img { object-fit: cover; }
+            .layanan-sisi__preview .qgis-preview { min-height: 185px; padding: 16px; }
+            .layanan-sisi__preview .qgis-preview__logo { width: 58px; height: 58px; margin-bottom: 9px; border-radius: 16px; }
+            .layanan-sisi__preview .qgis-preview__logo i { font-size: 32px; }
+            .layanan-sisi__preview .qgis-preview strong { font-size: 17px; }
+            .layanan-sisi__preview .qgis-preview p { font-size: 10px; }
+            .layanan-sisi__preview .qgis-preview__chips { gap: 4px; margin-top: 10px; }
+            .layanan-sisi__preview .qgis-preview__chips span { padding: 4px 6px; font-size: 8px; }
+        }
+
+
+        /* ---------- Infinite Carousel: seluruh card bergerak kanan ke kiri tanpa mengubah ukuran ---------- */
+        .layanan-layout {
+            position: relative;
+            display: block;
+            --lebar-card-layanan: 100%;
+            --jarak-card-layanan: 0px;
+        }
+        .layanan-viewport {
+            overflow: hidden;
+            width: 100%;
+            padding: 8px 0 18px;
+        }
+        .layanan-track {
+            display: flex;
+            align-items: stretch;
+            gap: var(--jarak-card-layanan);
+            will-change: transform;
+            transition: transform .68s cubic-bezier(.22, .8, .24, 1);
+        }
+        .layanan-track.is-snapping {
+            transition: none !important;
+        }
+        .layanan-track .volatil__slide {
+            grid-area: auto !important;
+            flex: 0 0 var(--lebar-card-layanan);
+            width: var(--lebar-card-layanan);
+            min-width: 0;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+            align-items: center;
+            padding: 28px 20px 24px;
+            border-radius: 24px;
+            border: 1px solid rgb(255 255 255 / .8);
+            background: linear-gradient(135deg, #fff 0%, #f7fbff 100%);
+            box-shadow: 0 20px 45px rgb(0 0 0 / .22), 0 1px 0 rgb(255 255 255 / .9) inset;
+            transition: opacity .55s ease, filter .55s ease, transform .55s ease;
+        }
+        .layanan-track .volatil__slide:not(.is-active) {
+            pointer-events: none;
+        }
+        .layanan-layout .volatil__kontrol {
+            margin-top: 4px;
+        }
+        @media (min-width: 960px) {
+            .layanan-layout {
+                --lebar-card-layanan: min(1080px, calc(100% - 48px));
+                --jarak-card-layanan: 32px;
+                min-height: 0;
+                overflow: visible;
+            }
+            .layanan-viewport {
+                padding: 12px 0 28px;
+            }
+            .layanan-track .volatil__slide {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+                gap: 42px;
+                min-height: 455px;
+                padding: 40px 38px 28px;
+                border-radius: 30px;
+                box-shadow: 0 28px 70px rgb(0 0 0 / .30), 0 1px 0 rgb(255 255 255 / .9) inset;
+            }
+            .layanan-track .volatil__slide:not(.is-active) {
+                opacity: .58;
+                filter: saturate(.82);
+                transform: scale(.97);
+            }
+            .layanan-track .volatil__slide.is-active {
+                opacity: 1;
+                filter: none;
+                transform: scale(1);
+            }
+            .layanan-layout > .volatil__panah-wrap {
+                position: absolute;
+                top: 46%;
+                z-index: 6;
+                width: 58px;
+                transform: translateY(-50%);
+            }
+           .layanan-layout > .volatil__panah-wrap:has(#slide-sebelumnya) {
+        left: 1.5%;
+        right: auto;
+    }
+
+    .layanan-layout > .volatil__panah-wrap:has(#slide-berikutnya) {
+        right: 1.5%;
+        left: auto;
+    }
+            .layanan-layout .volatil__kontrol {
+                margin-top: 0;
+            }
+        }
+        @media (max-width: 959px) {
+            .layanan-layout {
+                display: grid;
+                grid-template-columns: 38px minmax(0, 1fr) 38px;
+                gap: 8px;
+                align-items: center;
+            }
+            .layanan-layout > .volatil__panah-wrap:first-of-type { grid-column: 1; grid-row: 1; }
+            .layanan-viewport { grid-column: 2; grid-row: 1; }
+            .layanan-layout > .volatil__panah-wrap:last-of-type { grid-column: 3; grid-row: 1; }
+            .layanan-layout > .volatil__kontrol { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (max-width: 600px) {
+            .layanan-layout { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 5px; }
+            .layanan-track .volatil__slide { padding: 24px 18px; border-radius: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .layanan-track,
+            .layanan-track .volatil__slide { transition: none !important; }
+        }
+</style>
 </head>
 
 <body>
@@ -774,28 +2212,21 @@
                 </svg>
                 <div class="tooltip-peta" id="tooltip-peta" hidden></div>
             </div>
-
-            <div class="hero__mitra">
-                <div class="wadah">
-                    <div class="mitra">
-                        <a href="https://bhumi.atrbpn.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-bhumi.png" alt="Logo Bhumi ATR/BPN" width="130" height="30"></a>
-                        <a href="https://satupeta.go.id/" target="_blank" rel="noopener" class="omp"><img src="assets/img/landing/mitra-satupeta.png" alt="Logo Satu Peta Indonesia" width="108" height="38"></a>
-                        <a href="https://data.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-satudata.png" alt="Logo Satu Data Indonesia" width="69" height="30"></a>
-                    </div>
-                </div>
-            </div>
         </section>
 
-        <!-- ================= ALUR KERJA ================= -->
-        <section class="bagian bagian--abu" id="alur" aria-labelledby="judul-alur">
+        <!-- ================= ALUR KERJA (PROFIL) ================= -->
+        <section class="bagian bagian--abu bagian--jembatan" id="alur" aria-labelledby="judul-alur">
             <div class="wadah">
-                <div class="kepala-bagian muncul">
-                    <span class="label-kecil">Kebijakan Satu Peta</span>
-                    <h2 id="judul-alur">Tiga tahap menuju <em>satu peta</em> pertanahan dan ruang</h2>
-                    <p>Setiap IGT dari Unit Produksi Kementerian ATR/BPN melewati alur kerja yang sama sebelum dipublikasikan.</p>
-                </div>
+                <div class="jembatan-profil">
+                    <div class="kepala-bagian jembatan-profil__kepala muncul">
+                        <div>
+                            <span class="label-kecil">Kebijakan Satu Peta</span>
+                            <h2 id="judul-alur">Tiga tahap menuju <em>satu peta</em> pertanahan dan ruang</h2>
+                        </div>
+                        <p>Setiap IGT dari Unit Produksi Kementerian ATR/BPN melewati alur kerja yang sama sebelum dipublikasikan.</p>
+                    </div>
 
-                <div class="alur">
+                    <div class="alur">
                     <article class="langkah muncul">
                         <div class="langkah__atas">
                             <div class="langkah__ikon">
@@ -848,44 +2279,112 @@
                         <p>Sinkronisasi bertujuan menyelaraskan IGT di Kementerian ATR/BPN. Proses ini meliputi tiga tahap: identifikasi, klarifikasi, dan validasi.</p>
                         <div class="langkah__kaki"><i class="ri-checkbox-multiple-line" aria-hidden="true"></i> Identifikasi · Klarifikasi · Validasi</div>
                     </article>
+                    </div>
+                </div>
+
+                <div class="hero__mitra">
+                    <div class="mitra">
+                        <a href="https://bhumi.atrbpn.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-bhumi.png" alt="Logo Bhumi ATR/BPN" width="130" height="30"></a>
+                        <a href="https://satupeta.go.id/" target="_blank" rel="noopener" class="omp"><img src="assets/img/landing/mitra-satupeta.png" alt="Logo Satu Peta Indonesia" width="108" height="38"></a>
+                        <a href="https://data.go.id/" target="_blank" rel="noopener"><img src="assets/img/landing/mitra-satudata.png" alt="Logo Satu Data Indonesia" width="69" height="30"></a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= JASA AKSES IGT ================= -->
-        <section class="bagian" id="jasa-akses-igt" aria-labelledby="judul-jasa-akses">
+        <!-- ================= CAROUSEL JASA AKSES IGT & QGIS ================= -->
+        <section class="bagian" id="jasa-akses-igt" aria-label="Informasi layanan IGT dan QGIS">
             <div class="wadah">
-                <div class="volatil muncul">
-                    <div>
-                        <span class="label-kecil">Baru</span>
-                        <h2 id="judul-jasa-akses">Jasa Akses IGT untuk <span>mitra kerja sama</span></h2>
-                        <p>Layanan penyediaan akses terhadap IGT Pertanahan dan Ruang secara digital melalui integrasi sistem,
-                            untuk pengayaan data dan menghasilkan informasi geospasial baru sesuai kebutuhan pemanfaatan.</p>
-                        <ul class="fitur">
-                            <li><i class="ri-global-line" aria-hidden="true"></i><div><b>Integrasi lewat Web Map Service</b><span>Layanan WMS langsung ke sistem Pelaksana Kerja Sama.</span></div></li>
-                            <li><i class="ri-team-line" aria-hidden="true"></i><div><b>Untuk Pelaksana Kerja Sama</b><span>Akses sesuai ketentuan yang berlaku.</span></div></li>
-                            <li><i class="ri-dashboard-3-line" aria-hidden="true"></i><div><b>Satu dasbor pengguna</b><span>Status data IGT, keranjang, dan riwayat transaksi.</span></div></li>
-                        </ul>
-                        <div class="volatil__aksi">
-                            <a href="https://igtpr.atrbpn.go.id/jasaaksesigt" class="tbl tbl--amber tbl--besar" target="_blank" rel="noopener">
-                                Buka Jasa Akses IGT <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
-                            </a>
-                            <span class="volatil__url">igtpr.atrbpn.go.id/jasaaksesigt</span>
+              <div class="layanan-heading">
+                <span class="layanan-heading__eyebrow"><i class="ri-global-line" aria-hidden="true"></i> Layanan digital geospasial</span>
+                <h2>Akses informasi. <span style="color:#ffc45b">Kelola data.</span> Bangun integrasi.</h2>
+                <p>Manfaatkan layanan Geoportal IGT-PR dan perangkat pendukung untuk mengakses serta mengolah informasi geospasial Pertanahan dan Ruang.</p>
+              </div>
+              <div class="layanan-layout" data-active-slide="0">
+                <div class="volatil__panah-wrap">
+                    <button class="volatil__panah" type="button" id="slide-sebelumnya" aria-label="Slide sebelumnya"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+                </div>
+                <div class="layanan-viewport" id="layanan-viewport" aria-roledescription="carousel">
+                  <div class="layanan-track" id="carousel-layanan">
+                    <!-- SLIDE 1: JASA AKSES IGT -->
+                    <article class="volatil volatil--carousel volatil__slide is-active" data-slide="0" aria-hidden="false">
+                        <div>
+                            <span class="label-kecil">Baru</span>
+                            <h2>Jasa Akses IGT untuk <span>mitra kerja sama</span></h2>
+                            <p>Layanan penyediaan akses terhadap IGT Pertanahan dan Ruang secara digital melalui integrasi sistem,
+                                untuk pengayaan data dan menghasilkan informasi geospasial baru sesuai kebutuhan pemanfaatan.</p>
+                            <ul class="fitur">
+                                <li><i class="ri-global-line" aria-hidden="true"></i><div><b>Integrasi lewat Web Map Service</b><span>Layanan WMS langsung ke sistem Pelaksana Kerja Sama.</span></div></li>
+                                <li><i class="ri-team-line" aria-hidden="true"></i><div><b>Untuk Pelaksana Kerja Sama</b><span>Akses sesuai ketentuan yang berlaku.</span></div></li>
+                                <li><i class="ri-dashboard-3-line" aria-hidden="true"></i><div><b>Satu dasbor pengguna</b><span>Status data IGT, keranjang, dan riwayat transaksi.</span></div></li>
+                            </ul>
+                            <div class="volatil__aksi">
+                                <a href="https://igtpr.atrbpn.go.id/jasaaksesigt" class="tbl tbl--amber tbl--besar" target="_blank" rel="noopener">
+                                    Buka Jasa Akses IGT <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                                </a>
+                                <span class="volatil__url">igtpr.atrbpn.go.id/jasaaksesigt</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="jendela" aria-hidden="true">
-                        <div class="jendela__bar"><span></span><span></span><span></span><code>igtpr.atrbpn.go.id/jasaaksesigt</code></div>
-                        <div class="jendela__isi">
-                            <img src="assets/img/landingpage2/bhumi-pola-ruang-jakarta.webp" width="1568" height="689" loading="lazy" alt="">
-                            <span class="chip chip--1"><i class="ri-stack-line"></i> WMS · Pola Ruang</span>
-                            <span class="chip chip--2"><i class="ri-map-pin-2-fill"></i> Bundaran HI, Jakarta · Peta Bhumi ATR/BPN</span>
+                        <div class="jendela" aria-hidden="true">
+                            <div class="jendela__bar"><span></span><span></span><span></span><code>igtpr.atrbpn.go.id/jasaaksesigt</code></div>
+                            <div class="jendela__isi">
+                                <img src="assets/img/landingpage2/bhumi-pola-ruang-jakarta.webp" width="1568" height="689" loading="lazy" alt="">
+                                <span class="chip chip--1"><i class="ri-stack-line"></i> WMS · Pola Ruang</span>
+                                <span class="chip chip--2"><i class="ri-map-pin-2-fill"></i> Bundaran HI, Jakarta · Peta Bhumi ATR/BPN</span>
+                            </div>
                         </div>
+                    </article>
+
+                    <!-- SLIDE 2: DOWNLOAD QGIS -->
+                    <article class="volatil volatil--carousel volatil__slide" data-slide="1" aria-hidden="true">
+                        <div>
+                            <span class="label-kecil">Perangkat pengolahan data</span>
+                            <h2>Kenali <span>QGIS</span> untuk pengolahan data geospasial</h2>
+                            <p>QGIS merupakan aplikasi Sistem Informasi Geografis (SIG) open-source untuk melihat,
+                                mengelola, mengolah, dan menganalisis data geospasial.</p>
+                            <ul class="fitur">
+                                <li><i class="ri-map-2-line" aria-hidden="true"></i><div><b>Visualisasi data spasial</b><span>Tampilkan layer, shapefile, dan data geospasial lainnya.</span></div></li>
+                                <li><i class="ri-edit-2-line" aria-hidden="true"></i><div><b>Pengolahan dan analisis</b><span>Kelola atribut serta lakukan analisis data spasial.</span></div></li>
+                                <li><i class="ri-computer-line" aria-hidden="true"></i><div><b>Gratis dan open-source</b><span>Tersedia untuk Windows, macOS, dan Linux.</span></div></li>
+                            </ul>
+                            <div class="volatil__aksi">
+                                <a href="https://qgis.org/download/" class="tbl tbl--amber tbl--besar" target="_blank" rel="noopener">
+                                    Download QGIS <i class="ri-download-2-line" aria-hidden="true"></i>
+                                </a>
+                                <span class="volatil__url">qgis.org/download</span>
+                            </div>
+                        </div>
+                        <div class="jendela" aria-label="Pratinjau aplikasi QGIS">
+                            <div class="jendela__bar"><span></span><span></span><span></span><code>QGIS · Geographic Information System</code></div>
+                            <div class="jendela__isi qgis-preview">
+                                <img src="assets/img/landingpage2/qgis.png" width="1568" height="689" loading="lazy" alt="">
+                                <div>
+                                    <div class="qgis-preview__logo"><i class="ri-earth-line" aria-hidden="true"></i></div>
+                                    <strong>QGIS Desktop</strong>
+                                    <p>Discover the world of geospatial data</p>
+                                    <div class="qgis-preview__chips">
+                                        <span>Open Source</span><span>GIS Tools</span><span>Spatial Analysis</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                  </div>
+                </div>
+                <div class="volatil__panah-wrap">
+                    <button class="volatil__panah" type="button" id="slide-berikutnya" aria-label="Slide berikutnya"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+                </div>
+                <div class="volatil__kontrol" aria-label="Indikator slide">
+                    <div class="volatil__titik">
+                        <button type="button" data-ke-slide="0" aria-label="Tampilkan slide Jasa Akses IGT" aria-current="true"></button>
+                        <button type="button" data-ke-slide="1" aria-label="Tampilkan slide Download QGIS" aria-current="false"></button>
                     </div>
                 </div>
+              </div>
             </div>
         </section>
 
-        <!-- ================= BERITA ================= -->
+                <!-- ================= BERITA ================= -->
         <section class="bagian bagian--abu" id="berita" aria-labelledby="judul-berita">
             <div class="wadah">
                 <div class="kepala-bagian kepala-bagian--baris muncul">
@@ -952,93 +2451,370 @@
             </div>
         </section>
 
-        <!-- ================= STATISTIK ================= -->
-        <section class="bagian" aria-labelledby="judul-statistik" style="padding-bottom:40px">
+        <!-- ================= KONTAK KAMI, SURVEI, STATISTIK PENGUNJUNG, LOKASI & FOOTER ================= -->
+    <div class="penutup-bungkus" id="kontak">
+        <!-- Hero Survei & Visual Gedung (selaras lebar kartu bawah) -->
+        <div class="kontak-hero">
             <div class="wadah">
-                <div class="statistik muncul">
-                    <div class="statistik__kepala">
-                        <span class="label-kecil">Statistik</span>
-                        <h2 id="judul-statistik" style="margin-top:10px">Statistik Pengunjung</h2>
-                        <p>Kunjungan ke Geoportal IGT-PR</p>
+                <div class="kontak-hero__baris">
+                    <div class="kontak-hero__isi muncul">
+                        <h2 class="kontak-hero__judul" id="judul-kontak-kami">Survei Kepuasan Pelayanan</h2>
+                        <p class="kontak-hero__desk">
+                            Survei ini bertujuan mengukur kepuasan pengguna terhadap layanan Geoportal IGT yang disediakan oleh Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN).
+                        </p>
+                        <div class="kontak-hero__garis" aria-hidden="true">
+                            <span></span><span></span>
+                        </div>
+                        <div class="kontak-hero__aksi">
+                            <a href="https://forms.gle/o7BNz42zvDLetegn9" target="_blank" rel="noopener" class="kontak-survei-btn">
+                                <i class="ri-survey-line" aria-hidden="true"></i>
+                                Buka Survei
+                                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                    <dl class="angka">
-                        <div><dt><span class="titik-hidup" aria-hidden="true"></span> Pengunjung Online</dt><dd data-hitung="6">6</dd></div>
-                        <div><dt><i class="ri-calendar-check-line" aria-hidden="true"></i> Pengunjung Hari Ini</dt><dd data-hitung="28">28</dd></div>
-                        <div><dt><i class="ri-group-line" aria-hidden="true"></i> Total Pengunjung</dt><dd data-hitung="16624">16.624</dd></div>
-                    </dl>
-                </div>
-            </div>
-        </section>
 
-        <!-- ================= SURVEI ================= -->
-        <section class="bagian" aria-labelledby="judul-survei" style="padding-top:40px">
-            <div class="wadah">
-                <div class="survei muncul">
-                    <div>
-                        <span class="label-kecil" style="margin-bottom:12px">Survei</span>
-                        <h2 id="judul-survei">Survei Kepuasan Pelayanan</h2>
-                        <p>Survei ini bertujuan mengukur kepuasan pengguna terhadap layanan Geoportal IGT yang disediakan oleh Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN).</p>
-                        <a href="https://forms.gle/o7BNz42zvDLetegn9" target="_blank" rel="noopener" class="tbl tbl--biru tbl--besar">
-                            <i class="ri-survey-line" aria-hidden="true"></i> Buka Survei
-                        </a>
+                    <div class="kontak-hero__visual muncul" aria-hidden="true">
+                        <div class="kontak-hero__sky">
+                            <!-- Jika memiliki foto gedung asli, ganti SVG di bawah dengan:!-->
+                                 <img class="kontak-hero__photo" src="assets/img/landing/maskot.webp" alt="Gedung Kementerian ATR/BPN"> 
+                            
+                                <defs>
+                                    <linearGradient id="kontakSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3c86de" />
+                                        <stop offset="55%" stop-color="#87c2f7" />
+                                        <stop offset="100%" stop-color="#d7ebfd" />
+                                    </linearGradient>
+                                    <linearGradient id="kontakGlassGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#19558e" />
+                                        <stop offset="50%" stop-color="#2e7cb5" />
+                                        <stop offset="100%" stop-color="#69b1dc" />
+                                    </linearGradient>
+                                    <linearGradient id="kontakFacadeGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#f7fafd" />
+                                        <stop offset="100%" stop-color="#cfdceb" />
+                                    </linearGradient>
+                                </defs>
+                                <rect x="0" y="0" width="800" height="360" fill="url(#kontakSkyGrad)" />
+                                <g fill="rgba(255,255,255,0.78)">
+                                    <ellipse cx="180" cy="48" rx="95" ry="22" />
+                                    <ellipse cx="255" cy="40" rx="68" ry="18" />
+                                    <ellipse cx="520" cy="52" rx="110" ry="24" />
+                                    <ellipse cx="640" cy="64" rx="75" ry="18" />
+                                </g>
+                                <!-- Gedung ATR/BPN modern -->
+                                <g transform="translate(150, 26)">
+                                    <rect x="20" y="34" width="470" height="276" rx="4" fill="url(#kontakFacadeGrad)" stroke="#bfd1e5" />
+                                    <rect x="0" y="22" width="510" height="18" rx="3" fill="#e9f1fa" stroke="#c3d5e9" />
+                                    <!-- Fasad kaca bertingkat -->
+                                    <g fill="url(#kontakGlassGrad)">
+                                        <rect x="38" y="54" width="38" height="236" rx="2" />
+                                        <rect x="92" y="54" width="38" height="236" rx="2" />
+                                        <rect x="146" y="54" width="38" height="236" rx="2" />
+                                        <rect x="200" y="54" width="38" height="236" rx="2" />
+                                        <rect x="254" y="54" width="38" height="236" rx="2" />
+                                        <rect x="308" y="54" width="38" height="236" rx="2" />
+                                        <rect x="362" y="54" width="38" height="236" rx="2" />
+                                        <rect x="416" y="54" width="38" height="236" rx="2" />
+                                    </g>
+                                    <!-- Kisi lantai kaca -->
+                                    <g stroke="rgba(255,255,255,0.48)" stroke-width="2">
+                                        <line x1="34" y1="88" x2="458" y2="88" />
+                                        <line x1="34" y1="122" x2="458" y2="122" />
+                                        <line x1="34" y1="156" x2="458" y2="156" />
+                                        <line x1="34" y1="190" x2="458" y2="190" />
+                                        <line x1="34" y1="224" x2="458" y2="224" />
+                                        <line x1="34" y1="258" x2="458" y2="258" />
+                                    </g>
+                                    <!-- Kanopi lobi depan -->
+                                    <rect x="176" y="226" width="158" height="14" rx="3" fill="#dce7f4" stroke="#b6c9df" />
+                                </g>
+                                <!-- Pepohonan depan gedung -->
+                                <g>
+                                    <circle cx="150" cy="272" r="46" fill="#1e5927" />
+                                    <circle cx="195" cy="248" r="54" fill="#2c7737" />
+                                    <circle cx="242" cy="280" r="44" fill="#23642d" />
+                                    <circle cx="485" cy="284" r="48" fill="#1b4d22" />
+                                    <circle cx="540" cy="252" r="58" fill="#266a30" />
+                                    <circle cx="598" cy="274" r="52" fill="#317e3c" />
+                                    <circle cx="655" cy="288" r="46" fill="#205729" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="kontak-hero__strip"></div>
+                        <div class="kontak-hero__accent"></div>
                     </div>
-                    <img src="assets/img/landing/maskot.webp" width="840" height="297" loading="lazy" alt="Ilustrasi maskot petugas ATR/BPN dan masyarakat">
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="kaki" id="kontak">
-        <div class="wadah">
-            <div class="kaki__grid">
-                <div class="kaki__tentang">
-                    <a href="#beranda" class="merek">
-                        <span class="merek__logo">
-                            <img src="assets/img/landing/logo-atrbpn.png" width="28" height="28" alt="">
-                            <img src="assets/img/landingpage2/logo-geoportal-96.png" width="28" height="28" alt="">
-                        </span>
-                        <span class="merek__teks"><strong>GEOPORTAL IGT-PR</strong><small>Kementerian ATR/BPN</small></span>
-                    </a>
-                    <p>Geoportal IGT-PR diselenggarakan oleh Direktorat Survei dan Pemetaan Tematik selaku Unit Pengelola bekerja sama dengan Unit Kerja eselon II lingkup ATR/BPN selaku Produsen Data Geospasial serta terintegrasi dengan JIG Kementerian ATR/BPN.</p>
-                </div>
-                <div>
-                    <h3>Informasi</h3>
-                    <ul>
-                        <li><a href="#alur">Profil</a></li>
-                        <li><a href="#_">Publikasi</a></li>
-                        <li><a href="#berita">Berita</a></li>
-                        <li><a href="https://igtpr.atrbpn.go.id/jasaaksesigt" target="_blank" rel="noopener">Jasa Akses IGT</a></li>
-                        <li><a href="https://igtpr.atrbpn.go.id/downloads/IGTPR-PLUGIN-QGIS.zip">Download Plugin QGIS</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Kontak</h3>
-                    <ul>
-                        <li><i class="ri-mail-line" aria-hidden="true"></i><a href="mailto:dit.spt@atrbpn.go.id">dit.spt@atrbpn.go.id</a></li>
-                        <li><i class="ri-mail-line" aria-hidden="true"></i><a href="mailto:surat@atrbpn.go.id">surat@atrbpn.go.id</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Alamat</h3>
-                    <ul>
-                        <li><i class="ri-map-pin-line" aria-hidden="true"></i>
-                            <address><a href="https://maps.app.goo.gl/9HKYyCFaiBitpoEF9" target="_blank" rel="noopener">Jl. Kuningan Bar. 1 No.1, RT.1/RW.1, Kuningan Bar., Kec. Mampang Prpt., Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12710</a></address>
-                        </li>
-                        <li><i class="ri-time-line" aria-hidden="true"></i> Senin - Jumat 08:00 - 15:00</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="kaki__bawah">
-                <span>Copyright © 2026 Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional</span>
-                <div class="sosmed">
-                    <a href="https://www.youtube.com/@atrbpntematik3072" target="_blank" rel="noopener" aria-label="YouTube"><i class="ri-youtube-fill" aria-hidden="true"></i></a>
-                    <a href="https://www.instagram.com/p/C1tc4_ZJ3WJ/?igsh=MW92Z3pkODk2djFocw%3D%3D&amp;img_index=1" target="_blank" rel="noopener" aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a>
-                    <a href="https://github.com/tematik-dev" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
-    </footer>
+
+        <section class="bagian bagian--penutup" aria-labelledby="judul-kontak-kami">
+            <div class="wadah">
+                <!-- Kartu Utama Terpadu: Informasi Kontak | Menu Cepat | Lokasi Kami -->
+                <div class="kontak-utama muncul">
+                    <!-- Kolom 1: Informasi Kontak (2x2) -->
+                    <div class="kontak-kolom kontak-kolom--garis" id="informasi-kontak">
+                        <h3 class="kontak-heading">
+                            <span class="kontak-heading__bar" aria-hidden="true"></span>
+                            Informasi Kontak
+                        </h3>
+                        <p class="kontak-sub">
+                            Silakan hubungi kami melalui informasi berikut:
+                        </p>
+
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-item__icon" aria-hidden="true"><i class="ri-map-pin-2-fill"></i></div>
+                                <div>
+                                    <div class="info-item__label">Alamat</div>
+                                    <div class="info-item__value">
+                                        <a href="https://maps.app.goo.gl/9HKYyCFaiBitpoEF9" target="_blank" rel="noopener">
+                                            Jl. Kuningan Bar. 1 No.1, RT.1/RW.1, Kuningan Bar., Kec. Mampang Prpt., Kota Jakarta Selatan, DKI Jakarta 12710
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+    <div class="info-konten-telepon">
+        <div class="info-item__label">Hubungi Kami</div>
+
+        <div class="info-item__value">
+            <div class="telepon-baris">
+                <i class="ri-whatsapp-fill"></i>
+                <a href="https://wa.me/6281110680000"
+                 href="WhatsApp">WhatsApp</a>
+            </div>
+
+            <div class="telepon-baris">
+                <a href="https://wa.me/6281110680000"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    081110680000 
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+                            <div class="info-item">
+                                <div class="info-item__icon" aria-hidden="true"><i class="ri-mail-fill"></i></div>
+                                <div>
+                                    <div class="info-item__label">Email</div>
+                                    <div class="info-item__value info-item__value--email"><a href="mailto:dit.spt@atrbpn.go.id">dit.spt@atrbpn.go.id</a></div>
+                                    <div class="info-item__value info-item__value--email"><a href="mailto:surat@atrbpn.go.id">surat@atrbpn.go.id</a></div>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon" aria-hidden="true"><i class="ri-time-fill"></i></div>
+                                <div>
+                                    <div class="info-item__label">Jam Operasional</div>
+                                    <div class="info-item__value">Senin - Jumat,<br>08.00 – 15.00 WIB</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2: Statistik Pengunjung (menggantikan Menu Cepat) -->
+                    <div class="kontak-kolom kontak-kolom--garis kontak-kolom--statistik">
+                        <h3 class="kontak-heading">
+                            <span class="kontak-heading__bar" aria-hidden="true"></span>
+                            Statistik Pengunjung
+                        </h3>
+                        <p class="kontak-sub">Kunjungan ke Geoportal IGT-PR:</p>
+
+                        <div class="stat-daftar">
+                            <div class="stat-kartu">
+                                <div class="stat-kartu__ikon stat-kartu__ikon--biru" aria-hidden="true"><i class="ri-group-fill"></i></div>
+                                <div class="stat-kartu__isi">
+                                    <div class="stat-kartu__nilai" data-hitung="6">6</div>
+                                    <div class="stat-kartu__label"><span class="titik-hidup" aria-hidden="true"></span> Pengunjung Online</div>
+                                </div>
+                            </div>
+
+                            <div class="stat-kartu">
+                                <div class="stat-kartu__ikon stat-kartu__ikon--amber" aria-hidden="true"><i class="ri-calendar-check-fill"></i></div>
+                                <div class="stat-kartu__isi">
+                                    <div class="stat-kartu__nilai" data-hitung="28">28</div>
+                                    <div class="stat-kartu__label">Pengunjung Hari Ini</div>
+                                </div>
+                            </div>
+
+                            <div class="stat-kartu">
+                                <div class="stat-kartu__ikon stat-kartu__ikon--hijau" aria-hidden="true"><i class="ri-line-chart-line"></i></div>
+                                <div class="stat-kartu__isi">
+                                    <div class="stat-kartu__nilai" data-hitung="16624">16.624</div>
+                                    <div class="stat-kartu__label">Total Pengunjung</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 3: Lokasi Kami -->
+                    <div class="kontak-kolom kontak-kolom--peta kartu-peta">
+                        <div class="peta-lokasi__kepala">
+                            <div>
+                                <h3 class="peta-lokasi__judul">
+                                    <i class="ri-map-pin-2-fill" aria-hidden="true"></i>
+                                    Lokasi Kami
+                                </h3>
+                                <p class="peta-lokasi__sub">Temukan lokasi kantor kami di peta berikut:</p>
+                            </div>
+
+                            <a href="https://maps.app.goo.gl/9HKYyCFaiBitpoEF9" target="_blank" rel="noopener" class="btn-gmaps">
+                                Lihat di Google Maps <i class="ri-external-link-line" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                        <div class="map-viewport">
+                            <div class="map-canvas" id="mapCanvas">
+                                <svg viewBox="0 0 600 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="600" height="360" fill="#eef2f6" />
+                                    <polygon points="0,40 160,20 190,150 30,180" fill="#e2ebd9" />
+                                    <polygon points="360,30 580,10 590,160 390,175" fill="#e3ecf5" />
+                                    <polygon points="150,210 340,190 360,340 140,350" fill="#e4e9f0" />
+                                    <polygon points="410,200 595,185 595,355 400,355" fill="#e1ead9" />
+                                    <g stroke="#ffffff" stroke-linecap="round" fill="none">
+                                        <path d="M-20 80 L620 175" stroke-width="11" />
+                                        <path d="M210 -10 L265 370" stroke-width="10" />
+                                        <path d="M40 340 L480 45" stroke-width="8" />
+                                        <path d="M350 -10 L385 370" stroke-width="7" />
+                                        <path d="M60 220 L590 255" stroke-width="6" />
+                                    </g>
+                                    <g stroke="#f8d27a" stroke-linecap="round" fill="none">
+                                        <path d="M-20 80 L620 175" stroke-width="5" />
+                                        <path d="M210 -10 L265 370" stroke-width="4.5" />
+                                    </g>
+                                    <text x="155" y="196" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1e6ec7">Kuningan City</text>
+                                    <circle cx="168" cy="192" r="9" fill="#1e6ec7" />
+                                    <text x="488" y="218" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1e6ec7">Kota Kasablanka</text>
+                                    <circle cx="502" cy="214" r="9" fill="#1e6ec7" />
+                                    <text x="380" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600" fill="#6b7a90">Kuningan</text>
+                                </svg>
+
+                                <div class="map-popup">
+                                    <strong>Direktorat Jenderal Survei dan<br>Pemetaan Pertanahan dan Ruang</strong>
+                                    <span>Jl. Kuningan Barat No.1, Jakarta Selatan</span>
+                                </div>
+
+                                <div class="map-pin" aria-hidden="true">
+                                    <svg width="34" height="44" viewBox="0 0 24 32">
+                                        <path fill="#dc2626" d="M12 0C5.37 0 0 5.37 0 12c0 8.5 12 20 12 20s12-11.5 12-20c0-6.63-5.37-12-12-12z"/>
+                                        <circle fill="#ffffff" cx="12" cy="12" r="4.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-expand-map" id="btnExpandMap">
+                                <i class="ri-fullscreen-line" aria-hidden="true"></i>
+                                Lihat Peta Lebih Besar
+                            </button>
+
+                            <div class="map-zoom-controls">
+                                <button type="button" id="zoomIn" aria-label="Perbesar peta">+</button>
+                                <button type="button" id="zoomOut" aria-label="Perkecil peta">&minus;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="kaki-baru">
+            <svg class="kaki-baru__hiasan" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2">
+                    <path d="M-20 175 C50 130, 110 205, 180 162 C240 126, 280 185, 350 148" />
+                    <path d="M-20 202 C55 155, 115 230, 190 188 C250 150, 295 208, 370 176" />
+                    <path d="M-20 228 C65 182, 125 250, 205 212" />
+                </g>
+                <g fill="rgba(255,255,255,0.2)">
+                    <rect x="1235" y="162" width="28" height="78" rx="2" />
+                    <rect x="1272" y="140" width="34" height="100" rx="2" />
+                    <polygon points="1328,122 1334,122 1338,200 1324,200" />
+                    <rect x="1318" y="200" width="26" height="40" rx="2" />
+                    <rect x="1356" y="152" width="38" height="88" rx="2" />
+                </g>
+            </svg>
+
+            <div class="wadah">
+                <div class="kaki-baru__grid">
+                    <div class="kaki-baru__kolom">
+                        <a href="#beranda" class="merek">
+                            <span class="merek__logo">
+                                <img src="assets/img/landing/logo-atrbpn.png" width="28" height="28" alt="">
+                                <img src="assets/img/landingpage2/logo-geoportal-96.png" width="28" height="28" alt="">
+                            </span>
+                            <span class="merek__teks">
+                                <strong>Geoportal IGT-PR</strong>
+                                <small>Kementerian ATR/BPN</small>
+                            </span>
+                        </a>
+                        <p class="kaki-baru__copy">
+                            Geoportal IGT-PR diselenggarakan oleh Direktorat Survei dan Pemetaan Tematik selaku Unit Pengelola bekerja sama dengan Unit Kerja eselon II lingkup ATR/BPN selaku Produsen Data Geospasial serta terintegrasi dengan JIG Kementerian ATR/BPN.
+                        </p>
+                    </div>
+
+                    <div class="kaki-baru__kolom kaki-baru__kolom--garis">
+                        <div class="kaki-baru__judul">Link Cepat</div>
+                        <ul class="kaki-baru__tautan">
+                            <li><a href="#alur">Profil <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                            <li><a href="https://igtpr.atrbpn.go.id/jasaaksesigt" target="_blank" rel="noopener">Jasa Akses IGT <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                            <li><a href="#jasa-akses-igt">Publikasi <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                            <li><a href="https://igtpr.atrbpn.go.id/downloads/IGTPR-PLUGIN-QGIS.zip">Download Plugin QGIS <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                            <li><a href="#berita">Berita <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                            <li><a href="https://forms.gle/o7BNz42zvDLetegn9" target="_blank" rel="noopener">Survei Kepuasan <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+
+                    <div class="kaki-baru__kolom kaki-baru__kolom--garis">
+                        <div class="kaki-baru__judul">Ikuti Kami</div>
+                        <div class="kaki-baru__sosmed">
+                            <a href="https://www.youtube.com/@atrbpntematik3072" target="_blank" rel="noopener" aria-label="YouTube"><i class="ri-youtube-fill" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/p/C1tc4_ZJ3WJ/?igsh=MW92Z3pkODk2djFocw%3D%3D&amp;img_index=1" target="_blank" rel="noopener" aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a>
+                            
+                        </div>
+                    </div>
+
+                    <div class="kaki-baru__kolom">
+                        <a href="https://wa.me/628111680000" class="kaki-baru__bantuan-kartu">
+                            <div class="kaki-baru__bantuan-kiri">
+                                <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Butuh bantuan?</strong>
+                                    <span>Tim kami siap membantu Anda.</span>
+                                </div>
+                            </div>
+                            <span class="kaki-baru__bantuan-panah" aria-hidden="true">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="kaki-baru__bawah">
+                    <span>Copyright &copy; 2026 Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional</span>
+                    <span>Direktorat Jenderal Survei dan Pemetaan Pertanahan dan Ruang</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Peta Lebih Besar -->
+    <div class="modal-peta-latar" id="modalPetaLatar" role="dialog" aria-modal="true" aria-labelledby="modalPetaJudul">
+        <div class="modal-peta-kotak">
+            <div class="modal-peta-kepala">
+                <span id="modalPetaJudul">Lokasi Kementerian ATR/BPN — Kuningan Barat</span>
+                <button type="button" class="modal-peta-tutup" id="modalPetaTutup" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-peta-isi">
+                <p style="margin-bottom:12px;color:#5b6b82;font-size:14px;">
+                    Jl. Kuningan Bar. 1 No.1, RT.1/RW.1, Kuningan Bar., Kec. Mampang Prpt., Kota Jakarta Selatan, DKI Jakarta 12710
+                </p>
+                <div id="modalPetaFrame"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
     (function () {
@@ -1182,6 +2958,167 @@
                     el.addEventListener('mouseleave', function () { el.style.transform = ''; });
                 });
             }
+        })();
+
+        /* ---------- Infinite Carousel Jasa Akses IGT dan Download QGIS ---------- */
+        (function () {
+            var track = document.getElementById('carousel-layanan');
+            var viewport = document.getElementById('layanan-viewport');
+            if (!track || !viewport) return;
+
+            var originals = Array.prototype.slice.call(track.querySelectorAll('[data-slide]'));
+            var n = originals.length;
+            if (n < 2) return;
+
+            var dots = Array.prototype.slice.call(document.querySelectorAll('[data-ke-slide]'));
+            var previous = document.getElementById('slide-sebelumnya');
+            var next = document.getElementById('slide-berikutnya');
+            var layout = track.closest('.layanan-layout');
+            var delay = 5000;
+            var interval = null;
+            var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Bangun clone kiri & kanan (2 buffer per sisi) agar selalu mulus bergerak kanan-ke-kiri
+            var leftBuf0 = originals[0].cloneNode(true);
+            var leftBuf1 = originals[n - 1].cloneNode(true);
+            var rightBuf0 = originals[0].cloneNode(true);
+            var rightBuf1 = originals[1 % n].cloneNode(true);
+
+            [leftBuf0, leftBuf1, rightBuf0, rightBuf1].forEach(function (clone) {
+                clone.setAttribute('data-clone', 'true');
+                clone.classList.remove('is-active');
+                clone.setAttribute('aria-hidden', 'true');
+            });
+
+            track.insertBefore(leftBuf1, originals[0]);
+            track.insertBefore(leftBuf0, leftBuf1);
+            track.appendChild(rightBuf0);
+            track.appendChild(rightBuf1);
+
+            var allCards = Array.prototype.slice.call(track.children);
+            var bufferCount = 2;
+            var pos = bufferCount; // mulai di Slide 0 asli
+            var isAnimating = false;
+
+            function syncUI() {
+                var realIndex = ((pos - bufferCount) % n + n) % n;
+                if (layout) layout.setAttribute('data-active-slide', String(realIndex));
+
+                allCards.forEach(function (card, idx) {
+                    var active = idx === pos;
+                    card.classList.toggle('is-active', active);
+                    card.setAttribute('aria-hidden', String(!active));
+                    card.querySelectorAll('a, button').forEach(function (ctrl) {
+                        if (active) ctrl.removeAttribute('tabindex');
+                        else ctrl.setAttribute('tabindex', '-1');
+                    });
+                });
+
+                dots.forEach(function (dot, i) {
+                    dot.setAttribute('aria-current', String(i === realIndex));
+                });
+            }
+
+            function applyTransform(animate) {
+                var activeCard = allCards[pos];
+                if (!activeCard) return;
+
+                var vpWidth = viewport.clientWidth;
+                var cardWidth = activeCard.offsetWidth;
+                var styles = window.getComputedStyle(track);
+                var gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+                var offset = (vpWidth - cardWidth) / 2 - pos * (cardWidth + gap);
+
+                if (!animate || reducedMotion) {
+                    track.classList.add('is-snapping');
+                    track.style.transform = 'translate3d(' + offset + 'px, 0, 0)';
+                    void track.offsetWidth;
+                    track.classList.remove('is-snapping');
+                } else {
+                    track.classList.remove('is-snapping');
+                    track.style.transform = 'translate3d(' + offset + 'px, 0, 0)';
+                }
+            }
+
+            function goToPos(targetPos, animate) {
+                if (isAnimating && animate) return;
+                pos = targetPos;
+                if (animate && !reducedMotion) isAnimating = true;
+                syncUI();
+                applyTransform(animate);
+            }
+
+            track.addEventListener('transitionend', function (e) {
+                if (e.target !== track || e.propertyName !== 'transform') return;
+                isAnimating = false;
+                if (pos >= bufferCount + n) {
+                    pos = bufferCount + (pos - bufferCount) % n;
+                    syncUI();
+                    applyTransform(false);
+                } else if (pos < bufferCount) {
+                    pos = bufferCount + (((pos - bufferCount) % n + n) % n);
+                    syncUI();
+                    applyTransform(false);
+                }
+            });
+
+            function stopAuto() {
+                if (interval) {
+                    clearInterval(interval);
+                    interval = null;
+                }
+            }
+
+            function startAuto() {
+                stopAuto();
+                if (reducedMotion || document.hidden) return;
+                interval = setInterval(function () {
+                    goToPos(pos + 1, true);
+                }, delay);
+            }
+
+            previous.addEventListener('click', function () {
+                goToPos(pos - 1, true);
+                startAuto();
+            });
+
+            next.addEventListener('click', function () {
+                goToPos(pos + 1, true);
+                startAuto();
+            });
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    var targetReal = Number(dot.getAttribute('data-ke-slide'));
+                    var currentReal = ((pos - bufferCount) % n + n) % n;
+                    if (targetReal === currentReal) return;
+                    // Jika ingin selalu bergerak kanan ke kiri ke slide berikutnya:
+                    var forwardDelta = (targetReal - currentReal + n) % n;
+                    goToPos(pos + forwardDelta, true);
+                    startAuto();
+                });
+            });
+
+            viewport.addEventListener('mouseenter', stopAuto);
+            viewport.addEventListener('mouseleave', startAuto);
+            viewport.addEventListener('focusin', stopAuto);
+            viewport.addEventListener('focusout', function (event) {
+                if (!viewport.contains(event.relatedTarget)) startAuto();
+            });
+
+            window.addEventListener('resize', function () {
+                isAnimating = false;
+                applyTransform(false);
+            });
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stopAuto();
+                else startAuto();
+            });
+
+            syncUI();
+            applyTransform(false);
+            startAuto();
         })();
 
         /* Animasi muncul + hitung angka */
